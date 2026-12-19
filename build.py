@@ -59,12 +59,12 @@ PROJECTS = [
          shots=[("surplus.webp", "The overview for a demo couple: ₱70,278 a month put to work, net worth and where pay goes")]),
     dict(id="para", group="Commute", name="Para PH", layout="map", repo=None,
          line="Commute directions for Metro Manila.",
-         goal="Jeepney routes mostly live in people's heads. Para turns traced routes into directions: where to ride, "
-              "where to change and what the fare is. Try it on Para's 51 routes.",
+         goal="Jeepney and bus routes mostly live in people's heads. Para finds the quickest trip across 853 jeepney, bus and "
+              "UV Express routes and three train lines, with each ride's fare. This is its routing engine, running in your browser.",
          trips=[("UP Diliman", [14.6549, 121.0646], "Quiapo Church", [14.5986, 120.9838]),
-                ("Philcoa", [14.6537, 121.0513], "Quiapo Church", [14.5986, 120.9838]),
+                ("Cubao", [14.6196, 121.0530], "Ayala Avenue", [14.5547, 121.0244]),
                 ("Monumento", [14.6542, 120.9838], "Divisoria", [14.6050, 120.9719])],
-         stack="Python, FastAPI, React, Leaflet", runs="Web, in development"),
+         stack="Python, AWS Lambda, React, Leaflet", runs="Web, in development"),
     dict(id="news", group="Commute", name="News Provider", layout="pair", repo="news-provider",
          line="Daily news for the Philippines.",
          goal="Transit, national news, weather and new research are spread over a dozen sites. News Provider groups the same "
@@ -99,8 +99,8 @@ PROJECTS = [
          shots=[("greeter.webp", "The lock screen with today's events, habits, reminders and to-dos under the password box")]),
 ]
 
-ARROW = ('<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/>'
-         '<path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg>')
+ARROW = ('<span class="btn__end" aria-hidden="true"><svg class="m-arrow" viewBox="0 0 12 12"><path class="m-arrow__stem" d="M1 6h8"/>'
+         '<path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></span>')
 MARKDOWN = """<div class="md" role="img" aria-label="The same note saved as a Markdown file with tasks">
 <p class="md__bar">groceries.md</p>
 <pre><span class="md__h"># Saturday</span>
@@ -156,16 +156,104 @@ DAHON = """<div class="frame__img app-mock app-mock--code" role="img" aria-label
 </div>"""
 MOCKS = {"GISA": GISA, "SAHOG": SAHOG, "DAHON": DAHON}
 
+# ---------------------------------------------------------------- chapters, flagships, marginalia
+# each chapter: a full-bleed colour band (jeepney paint), one flagship shown large, the rest as cards
+CHAPTERS = [
+    dict(id="study", n="01", name="Study", color="#fbda26", dark="#7a5e00", sticker="Plain Markdown",
+         premise="Highlights, sources and notes get lost between apps. These keep them together, as plain Markdown on your own computer."),
+    dict(id="money", n="02", name="Money", color="#b3f426", dark="#3a6600", sticker="To the centavo",
+         premise="Budget advice rarely starts from a Filipino payslip. This one does, down to the centavo."),
+    dict(id="commute", n="03", name="Commute", color="#e4572c", dark="#b03a12", sticker="Para po!",
+         premise="Jeepney routes live in people's heads, and transit news is spread over a dozen sites."),
+    dict(id="habits", n="04", name="Habits", color="#ff9ecf", dark="#a8326b", sticker="Don't break the chain",
+         premise="Your calendar, money and habits usually sit on someone else's server. These run on your own PC."),
+]
+CH = {c["name"]: c for c in CHAPTERS}
+FLAGSHIPS = {"adobo", "surplus", "para", "jarvis"}
+NOTES = {
+    "adobo": "six apps, one note per source",
+    "surplus": "tax checked to the centavo",
+    "para": "it's live. try a trip",
+    "jarvis": "the AI runs on this PC, not a server",
+}
+CARD_SHOT = {"sticky": ("sticky.webp", "fit")}
+# the projects that run in a browser are embedded on the page; the rest are desktop apps
+APPS = {
+    "surplus": dict(src="apps/surplus/", label="Run Surplus here", note="The real app with example numbers. What you type stays in this browser."),
+    "gallery": dict(src="apps/idea-gallery/", label="Try Idea Gallery", note="The real front end on a demo vault. Changes stay in this tab."),
+    "news": dict(src="apps/news/", label="Read this edition", note="The edition of 19 December 2026, as News Provider built it."),
+}
+LIVE = APPS.keys() | {"para"}
+
 e = html.escape
+NOTE_ARROW = ('<svg viewBox="0 0 80 64" aria-hidden="true"><path pathLength="1" '
+              'd="M66 4C74 22 62 44 18 54M18 54l13-12M18 54l16 5"/></svg>')
 
 
-def meta_link(p):
+def color(p):
+    return CH[p["group"]]["color"]
+
+
+def chvars(p):
+    c = CH[p["group"]]
+    return f'--ch: {c["color"]}; --chd: {c["dark"]}'
+
+
+def connections(p):
+    """Chips for what a project reads and what reads it, from the system map's edges, plus a way back to the map."""
+    names = {q["id"]: q for q in PROJECTS}
+    chip = lambda verb, q: (f'<a class="cx" href="#{q["id"]}" style="{chvars(q)}"><i aria-hidden="true"></i>'
+                            f'<span class="cx__v">{verb}</span> {e(q["name"])}</a>')
+    out = []
+    for a, b, _ in MAP_EDGES:
+        if b == p["id"] and a in names:
+            out.append(chip("Reads", names[a]))
+        if a == p["id"] and b in names:
+            out.append(chip("Read by", names[b]))
+        if a == p["id"] and b == "vault":
+            out += [chip("Shares notes with", names[o]) for o, t, _ in MAP_EDGES if t == "vault" and o != p["id"]]
+    if not out:
+        out.append('<span class="cx cx--solo"><i aria-hidden="true"></i>Works on its own, for now</span>')
+    out.append(f'<a class="cx cx--map" href="#map" data-focus="{p["id"]}">Find it on the map <span aria-hidden="true">↑</span></a>')
+    return f'<div class="cxs" aria-label="How {e(p["name"])} connects">{"".join(out)}</div>'
+
+
+def kicker(p):
+    i = PROJECTS.index(p) + 1
+    return f'{p["group"].upper()} · {i:02d}/{len(PROJECTS)}'
+
+
+def meta(p):
+    return f'<p class="meta mono">{e(p["stack"].upper().replace(", ", " · "))} <span aria-hidden="true">—</span> {e(p["runs"].upper())}</p>'
+
+
+def runs_where(p):
+    if p["id"] in LIVE:
+        return '<span class="chip chip--live mono"><i aria-hidden="true"></i>Runs on this page</span>'
+    return '<span class="chip mono">Desktop app</span>'
+
+
+def source(p):
     if p["repo"]:
-        link = (f'<a class="link" href="{GH}/{p["repo"]}" aria-label="See the code on GitHub for {e(p["name"])}">See the code on GitHub</a>')
-    else:
-        link = '<p class="proj__private">Private repository</p>'
-    return (f'<dl class="proj__meta"><div><dt>Built with</dt><dd>{e(p["stack"])}</dd></div><div><dt>Runs on</dt><dd>{e(p["runs"])}</dd></div></dl>'
-            f"\n          {link}")
+        return (f'<a class="gh mono" href="{GH}/{p["repo"]}" aria-label="{e(p["name"])} on GitHub">GitHub '
+                f'<span aria-hidden="true">↗</span></a>')
+    return '<span class="chip mono">Source private · in development</span>'
+
+
+def note(p):
+    if p["id"] not in NOTES:
+        return ""
+    return f'<p class="note" data-in>{e(NOTES[p["id"]])}{NOTE_ARROW}</p>'
+
+
+def head(p):
+    return f"""<div class="proj-head">
+        <div class="proj-head__main">
+          <p class="eyebrow kicker" data-scramble><i></i>{kicker(p)}</p>
+          <h2 id="{p["id"]}-h">{e(p["name"])}. <span class="muted">{e(p["line"])}</span></h2>
+        </div>
+        <div class="proj-head__side"><div class="proj-head__links">{runs_where(p)}{source(p)}</div>{note(p)}</div>
+      </div>"""
 
 
 def tabs_body(p):
@@ -178,19 +266,19 @@ def tabs_body(p):
     for n, (k, name, _, (kind, file, alt)) in enumerate(p["apps"]):
         hid = "" if n == 0 else " hidden"
         if kind == "img":
-            from PIL import Image
-            w, h = Image.open(f"img/{file}").size
+            w, h = size(file)
             screens.append(f'<img class="frame__img" id="{pid}-s-{k}" src="img/{file}" alt="{e(alt)}" width="{w}" height="{h}" loading="lazy"{hid}>')
         else:
             screens.append(MOCKS[file].replace('<div class="frame__img', f'<div id="{pid}-s-{k}"{hid} class="frame__img', 1))
     return f"""<div class="grid grid--top">
-        <div class="span-5 proj__text">
+        <div class="span-4 proj__text">
           <p class="proj__goal">{e(p["goal"])}</p>
           <div class="tabs" role="tablist" aria-label="The parts of {e(p["name"])}">{tabs}</div>
           <div class="app-panels">{panels}</div>
-          {meta_link(p)}
+          {meta(p)}
+          {connections(p)}
         </div>
-        <div class="frame frame--photo shot shot--apps span-6 start-7">{"".join(screens)}</div>
+        <div class="frame frame--photo shot shot--apps shot--bleed tilt span-7 start-6" data-in>{"".join(screens)}</div>
       </div>"""
 
 
@@ -198,7 +286,7 @@ def map_body(p):
     import json
     chips = "".join(f'<button class="para-chip" type="button" data-trip=\'{e(json.dumps([dict(label=a, at=ac), dict(label=b, at=bc)]))}\'>{e(a)} to {e(b)}</button>'
                     for a, ac, b, bc in p["trips"])
-    return f"""<div class="grid grid--top para" data-para data-routes="data/para-routes.json" data-leaflet="assets/vendor/leaflet/leaflet.js">
+    return f"""<div class="grid grid--top para" data-para data-net="data/para-net.json" data-leaflet="assets/vendor/leaflet/leaflet.js">
         <div class="span-5 proj__text para-side">
           <p class="proj__goal">{e(p["goal"])}</p>
           <form class="para-form" novalidate>
@@ -206,80 +294,174 @@ def map_body(p):
               <div class="para-field"><label for="para-from">From</label><input id="para-from" name="from" type="text" autocomplete="off" placeholder="Philcoa" required></div>
               <div class="para-field"><label for="para-to">To</label><input id="para-to" name="to" type="text" autocomplete="off" placeholder="Quiapo Church" required></div>
             </div>
-            <button class="btn btn--primary para-go" type="submit">Find a jeepney</button>
+            <button class="btn btn--primary para-go" type="submit">Find a route</button>
           </form>
           <div class="para-chips" aria-label="Example trips">{chips}</div>
+          <ul class="para-key" aria-label="Map colours"><li><i class="k-jeep"></i>Jeepney</li><li><i class="k-bus"></i>Bus</li><li><i class="k-uv"></i>UV Express</li><li><i class="k-rail"></i>Train</li><li><i class="k-walk"></i>Walk</li></ul>
           <p class="para-status" role="status" aria-live="polite">Type two places, tap the map twice, or pick an example.</p>
-          {meta_link(p)}
+          {meta(p)}
+          {connections(p)}
         </div>
-        <div class="span-6 start-7 para-mapwrap"><div class="para-map" role="application" aria-label="Map of Para's jeepney routes in Metro Manila"><img class="para-map__still" src="img/para-still.webp" srcset="img/para-still-600.webp 600w, img/para-still.webp 1200w" sizes="(max-width: 1023px) 100vw, 628px" alt="" width="1200" height="800" loading="lazy"></div><ol class="para-trips" aria-label="Trips"></ol></div>
+        <div class="span-6 start-7 para-mapwrap"><div class="para-map" role="application" aria-label="Map of Para's jeepney, bus and train routes in Metro Manila"><img class="para-map__still" src="img/para-still.webp" srcset="img/para-still-600.webp 628w, img/para-still.webp 1256w" sizes="(max-width: 640px) 628px, (max-width: 1023px) 100vw, 628px" alt="" width="1256" height="1122" loading="lazy"></div><ol class="para-trips" aria-label="Trips"></ol></div>
       </div>"""
 
 
-def text_block(p, cls):
+def split_body(p):
     items = "".join(f"<li>{e(x)}</li>" for x in p["points"])
-    if p["repo"]:
-        link = (f'<a class="link" href="{GH}/{p["repo"]}" aria-label="See the code on GitHub for {e(p["name"])}">See the code on GitHub</a>')
-    else:
-        link = '<p class="proj__private">Private repository</p>'
-    return f"""<div class="{cls} proj__text">
+    file, alt = p["shots"][0]
+    w, h = size(file)
+    return f"""<div class="grid grid--top">
+        <div class="span-4 proj__text">
           <p class="proj__goal">{e(p["goal"])}</p>
           <ul class="proj__points">{items}</ul>
-          <dl class="proj__meta"><div><dt>Built with</dt><dd>{e(p["stack"])}</dd></div><div><dt>Runs on</dt><dd>{e(p["runs"])}</dd></div></dl>
-          {link}
-        </div>"""
+          {meta(p)}
+          {connections(p)}
+        </div>
+        <div class="frame frame--photo shot shot--bleed tilt span-7 start-6{" shot--app" if p["id"] in APPS else ""}" data-in>
+          <img class="frame__img" src="img/{file}" alt="{e(alt)}" width="{w}" height="{h}" loading="lazy">{run_button(p)}
+        </div>
+      </div>"""
 
 
-def shot(file, alt, cls):
-    if file == "MARKDOWN":
-        return f'<div class="frame shot shot--md {cls}">{MARKDOWN}</div>'
-    if file == "sticky.webp":
-        return (f'<div class="frame shot shot--small {cls}"><img src="img/{file}" alt="{e(alt)}" width="380" height="330" loading="lazy"></div>')
+def run_button(p):
+    a = APPS.get(p["id"])
+    if not a:
+        return ""
+    return (f'\n          <div class="run"><button class="run__btn" type="button" data-run="{a["src"]}" data-title="{e(p["name"])}">'
+            f'<span class="run__play" aria-hidden="true"></span>{e(a["label"])}</button>'
+            f'<a class="run__open mono" href="{a["src"]}" target="_blank" rel="noopener">Full screen ↗</a>'
+            f'<p class="run__note">{e(a["note"])}</p></div>')
+
+
+def size(file):
     from PIL import Image
-    w, h = Image.open(f"img/{file}").size
-    return f'<div class="frame frame--photo shot {cls}"><img class="frame__img" src="img/{file}" alt="{e(alt)}" width="{w}" height="{h}" loading="lazy"></div>'
+    return Image.open(f"img/{file}").size
 
 
-def section(p):
-    head = (f'<div class="section-head"><p class="t-label">{p["group"]}</p>'
-            f'<h2 id="{p["id"]}-h">{e(p["name"])}. <span class="muted">{e(p["line"])}</span></h2></div>')
-    ground = " ground-inverse" if p["layout"] in ("wide", "map") else ""
-    if p["layout"] == "tabs":
-        body = tabs_body(p)
-    elif p["layout"] == "map":
-        body = map_body(p)
-    elif p["layout"] == "split":
-        body = f"""<div class="grid grid--top">
-        {text_block(p, "span-5")}
-        {shot(*p["shots"][0], "span-6 start-7")}
-      </div>"""
-    elif p["layout"] == "pair":
-        body = f"""<div class="grid grid--top proj__row">
-        {text_block(p, "span-12 proj__text--row")}
-      </div>
-      <div class="grid proj__pair">
-        {shot(*p["shots"][0], "span-6")}
-        {shot(*p["shots"][1], "span-6 start-7")}
-      </div>"""
-    else:
-        body = f"""<div class="grid grid--top proj__row">
-        {text_block(p, "span-12 proj__text--row")}
-      </div>
-      {shot(*p["shots"][0], "shot--wide")}"""
-    hm = ' style="--hm: 2"' if p["layout"] == "map" else ""
+def flagship(p):
+    body = {"tabs": tabs_body, "map": map_body}.get(p["layout"], split_body)(p)
     return f"""
-  <section class="section proj proj--{p["layout"]}{ground}" id="{p["id"]}" aria-labelledby="{p["id"]}-h"{hm}>
+  <section class="sec proj proj--{p["layout"]}" id="{p["id"]}" data-chapter="{CH[p["group"]]["id"]}" data-node style="{chvars(p)}" aria-labelledby="{p["id"]}-h">
     <div class="wrap">
-      {head}
+      {head(p)}
       {body}
     </div>
   </section>"""
 
 
-def nav_col(group, title):
-    links = "".join(f'<a href="#{p["id"]}">{e(p["name"])}<span>{e(p["line"].rstrip("."))}</span></a>'
-                    for p in PROJECTS if p["group"] in group)
-    return f'<div class="menu-col span-4"><p class="t-label">{title}</p>{links}</div>'
+def card(p, i):
+    file, alt = p["shots"][0] if p["shots"][0][0] != "MARKDOWN" else p["shots"][1]
+    fit = CARD_SHOT.get(p["id"], (None, ""))[1]
+    w, h = size(file)
+    return f"""<article class="pcard" id="{p["id"]}" style="{chvars(p)}; --i: {i}" data-in aria-labelledby="{p["id"]}-h">
+          <div class="pcard__tray{" pcard__tray--fit" if fit else ""}"><img src="img/{file}" alt="{e(alt)}" width="{w}" height="{h}" loading="lazy">{try_button(p)}</div>
+          <div class="pcard__body">
+            <div class="pcard__title"><i class="pcard__icon" aria-hidden="true"></i><h3 id="{p["id"]}-h">{e(p["name"])}</h3><p class="pcard__cat"><i></i>{kicker(p)}</p></div>
+            <p class="pcard__line">{e(p["line"])}</p>
+            <p class="pcard__goal">{e(p["goal"])}</p>
+            {meta(p)}
+            {connections(p)}
+            <div class="pcard__links">{runs_where(p)}{source(p)}</div>
+          </div>
+        </article>"""
+
+
+def try_button(p):
+    a = APPS.get(p["id"])
+    if not a:
+        return ""
+    return (f'<button class="pcard__try" type="button" data-app="{a["src"]}" data-title="{e(p["name"])}" data-note="{e(a["note"])}">'
+            f'<span class="run__play" aria-hidden="true"></span>{e(a["label"])}</button>')
+
+
+def cards(c, ps):
+    if not ps:
+        return ""
+    return f"""
+  <section class="sec cards cards--{len(ps)}" data-chapter="{c["id"]}" aria-label="More {c["name"].lower()} projects">
+    <div class="wrap">
+      <p class="eyebrow"><i></i>Also in {c["name"].lower()}</p>
+      <div class="cards__grid">{"".join(card(p, i) for i, p in enumerate(ps))}</div>
+    </div>
+  </section>"""
+
+
+def chapter(c):
+    ps = [p for p in PROJECTS if p["group"] == c["name"]]
+    n = len(ps)
+    items = "".join(f'<li><a href="#{p["id"]}"><span class="chapter__plus" aria-hidden="true">+</span>{e(p["name"])}'
+                    f'<span class="chapter__line">{e(p["line"])}</span></a></li>' for p in ps)
+    band = f"""
+  <section class="sec chapter" id="{c["id"]}" data-chapter="{c["id"]}" style="--ch: {c["color"]}; --chd: {c["dark"]}" aria-labelledby="{c["id"]}-h">
+    <div class="wrap">
+      <div class="chapter__panel" data-in>
+        <div class="chapter__top"><span class="mono">+{c["n"]}</span><h2 id="{c["id"]}-h">{c["name"]}</h2><span class="mono">{n} project{"s" if n > 1 else ""}</span></div>
+        <div class="chapter__body">
+          <div class="chapter__left"><p class="chapter__p">{e(c["premise"])}</p><p class="sticker chapter__sticker" aria-hidden="true">{e(c["sticker"])}</p></div>
+          <ul class="chapter__list">{items}</ul>
+        </div>
+      </div>
+    </div>
+  </section>"""
+    return band + "".join(flagship(p) for p in ps if p["id"] in FLAGSHIPS) + cards(c, [p for p in ps if p["id"] not in FLAGSHIPS])
+
+
+def marquee():
+    words = ["Local-first", "Open source", "Made in the Philippines", "Plain files"]
+    stickers = [("₱ to the centavo", "#fbda26", -8), ("51 jeepney routes", "#ff9ecf", 6), ("37-day streak", "#b3f426", -5), ("Runs on your PC", "#f5eed6", 7)]
+    run = "".join(f'<span class="marquee__w">{w}</span><b class="sticker" style="--c: {c}; --r: {r}deg">{t}</b>'
+                  for w, (t, c, r) in zip(words, stickers))
+    return f'<div class="marquee__run">{run}</div><div class="marquee__run">{run}</div>'
+
+
+# ---------------------------------------------------------------- the system map: which app reads which
+MAP_NODES = {  # id: (x, y)
+    "adobo": (130, 140), "library": (345, 140), "gallery": (130, 410), "sticky": (345, 410), "vault": (237, 275),
+    "surplus": (605, 140), "para": (585, 360), "news": (610, 430),
+    "jarvis": (875, 275), "habits": (1065, 140), "greeter": (1065, 410),
+}
+MAP_EDGES = [("adobo", "vault", ""), ("library", "vault", ""), ("gallery", "vault", ""), ("sticky", "vault", ""),
+             ("surplus", "jarvis", "money"), ("habits", "jarvis", "habits"), ("jarvis", "greeter", "agenda"),
+             ("habits", "greeter", "streaks")]
+MAP_LABELS = [("Study", 60, 70), ("Money", 520, 70), ("Commute", 500, 310), ("Habits", 990, 70)]
+
+
+def sysmap():
+    names = {p["id"]: p for p in PROJECTS}
+    edges = []
+    for i, (a, b, label) in enumerate(MAP_EDGES):
+        (x1, y1), (x2, y2) = MAP_NODES[a], MAP_NODES[b]
+        mx, my = (x1 + x2) / 2, (y1 + y2) / 2
+        dx, dy = x2 - x1, y2 - y1
+        bend = 0.18 if label != "streaks" else 0.32
+        cx, cy = mx - dy * bend, my + dx * bend
+        d = f"M{x1} {y1}Q{cx:.0f} {cy:.0f} {x2} {y2}"
+        c = CH[names[a]["group"]]["color"]
+        lab = (f'<text class="medge__label" x="{(mx + cx) / 2:.0f}" y="{(my + cy) / 2 + 4:.0f}">{label}</text>' if label else "")
+        edges.append(f'<g class="medge" data-a="{a}" data-b="{b}" style="--c: {c}; --i: {i}"><path class="medge__base" pathLength="1" d="{d}"/>'
+                     f'<path class="medge__flow" pathLength="1" d="{d}"/>{lab}</g>')
+    nodes = []
+    for i, (nid, (x, y)) in enumerate(MAP_NODES.items()):
+        if nid == "vault":
+            label, c, href = "Markdown vault", "#fbda26", None
+        else:
+            p = names[nid]
+            label, c, href = p["name"], color(p), f"#{nid}"
+        w = round(len(label) * 8.2 + 46)
+        inner = (f'<rect x="{x - w / 2:.0f}" y="{y - 20}" width="{w}" height="40" rx="20"/>'
+                 f'<circle cx="{x - w / 2 + 20:.0f}" cy="{y}" r="5"/>'
+                 f'<text x="{x - w / 2 + 34:.0f}" y="{y + 5}">{e(label)}</text>')
+        cls = "mnode mnode--hub" if not href else "mnode"
+        if href:
+            nodes.append(f'<a class="{cls}" href="{href}" data-id="{nid}" style="--c: {c}; --i: {i}">{inner}</a>')
+        else:
+            nodes.append(f'<g class="{cls}" data-id="{nid}" style="--c: {c}; --i: {i}">{inner}</g>')
+    labels = "".join(f'<text class="mlabel" x="{x}" y="{y}" style="--c: {CH[n]["color"]}">{CH[n]["n"]} {n.upper()}</text>'
+                     for n, x, y in MAP_LABELS)
+    aside = '<text class="mnote" x="735" y="402">these two work alone,</text><text class="mnote" x="735" y="430">for now</text>'
+    return f"""<svg viewBox="0 0 1200 500" role="group" aria-label="How the ten projects connect: Adobo Suite, Library, Idea Gallery and Smart Sticky Note share one Markdown vault; Jarvis reads Surplus Planner and Habit Tracker; Personal Greeter reads Jarvis and Habit Tracker; Para PH and News Provider stand alone">
+          {labels}{"".join(edges)}{"".join(nodes)}{aside}
+        </svg>"""
 
 
 def foot_col(group, title):
@@ -291,14 +473,26 @@ page = pathlib.Path("page.html").read_text(encoding="utf-8")
 import random
 rng = random.Random(7)
 cells = []
-for i in range(18 * 7):
-    recent = i >= 18 * 7 - 37          # the last 37 days: a streak, never empty
+COLS, ROWS = 18, 7
+for i in range(COLS * ROWS):
+    col, row = divmod(i, ROWS)
+    d = f' style="--d: {(col + row) * 14}"'
+    if i == COLS * ROWS - 1:                 # today: empty until the visitor checks in
+        cells.append(f'<i class="hcard__today"{d}></i>')
+        continue
+    recent = i >= COLS * ROWS - 38           # the 37 days before today: a streak, never empty
     lvl = rng.choice([1, 2, 3, 4, 4] if recent else [0, 0, 1, 2, 3])
-    cells.append(f'<i data-l="{lvl}"></i>' if lvl else "<i></i>")
+    cells.append(f'<i data-l="{lvl}"{d}></i>' if lvl else f"<i{d}></i>")
 page = page.replace("<!--GRID-->", "".join(cells))
-page = page.replace("<!--PROJECTS-->", "".join(section(p) for p in PROJECTS))
-page = page.replace("<!--NAVCOLS-->", nav_col(["Study"], "Study") + nav_col(["Money", "Commute"], "Money and commute") + nav_col(["Habits"], "Habits"))
+page = page.replace("<!--SYSMAP-->", sysmap())
+page = page.replace("<!--MARQUEE-->", marquee())
+page = page.replace("<!--PROJECTS-->", "".join(chapter(c) for c in CHAPTERS))
 page = page.replace("<!--FOOTCOLS-->", foot_col(["Study"], "Study") + foot_col(["Money", "Commute"], "Money and commute") + foot_col(["Habits"], "Habits"))
 page = page.replace("{ARROW}", ARROW).replace("{EMAIL}", EMAIL).replace("{GH}", GH)
+# stamp the page's own CSS and JS with a hash so a browser never keeps a stale copy
+import hashlib
+for f in ("site.css", "fun.js", "para.js"):
+    v = hashlib.sha1(pathlib.Path(f).read_bytes()).hexdigest()[:8]
+    page = page.replace(f'"{f}"', f'"{f}?v={v}"')
 pathlib.Path("index.html").write_text(page, encoding="utf-8")
 print("index.html", len(page), "bytes")
