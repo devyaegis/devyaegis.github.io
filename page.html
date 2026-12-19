@@ -24,6 +24,8 @@
 <link rel="stylesheet" href="assets/backgrounds/backgrounds.css">
 <link rel="stylesheet" href="assets/layout/layout.css">
 <link rel="stylesheet" href="assets/icons/icon.css">
+<link rel="stylesheet" href="assets/vendor/leaflet/leaflet.css">
+<link rel="preconnect" href="https://tile.openstreetmap.org" crossorigin>
 <style>
 :root {
   --p-bg: #0f1f10; --p-surface: #162a17; --p-ink: #ffffff; --p-muted: #9aa39a;
@@ -116,7 +118,84 @@
   .shot--md .md { font-size: 13px; }
   /* a phone shows the screen's left part at a readable size instead of the whole screen shrunk */
   .shot { --ratio: 80%; }
-  .shot:not(.shot--wide) .frame__img { width: 190%; height: auto; max-width: none; inset: 0 auto auto 0; }
+  .shot:not(.shot--wide) img.frame__img { width: 190%; height: auto; max-width: none; inset: 0 auto auto 0; }
+}
+
+/* Adobo Suite: one tab per part, its screen in a frame that keeps one size */
+.shot--apps { --ratio: 62.5%; }
+.app-panels { min-height: calc(3 * 1.55em); }
+.app-panel p { margin: 0; font-size: 17px; line-height: 1.55; max-width: 46ch; }
+.app-panel b { font-weight: 600; }
+.app-mock { padding: 28px 32px; text-align: left; overflow: hidden; font: 400 14px/1.7 var(--font-mono); }
+.app-mock pre { margin: 0; font: inherit; white-space: pre-wrap; }
+.app-mock__bar { margin: 0 0 20px; font: 400 13px/1 var(--font-mono); color: var(--muted); }
+.app-mock--term, .app-mock--code { background: #0b170c; color: #e6ebe4; }
+.app-mock .t-p, .app-mock .t-k { color: var(--p-accent); }
+.app-mock .t-s { color: #b8c4b4; }
+.app-mock--tree { background: #f4f5f2; color: #16181a; }
+.app-mock--tree .app-mock__bar { color: #5c665d; }
+.app-mock--tree dl { display: grid; grid-template-columns: max-content 1fr; gap: 12px 28px; margin: 0; }
+.app-mock--tree dt { font-weight: 500; }
+.app-mock--tree dt.in { padding-left: 22px; color: #3c463d; }
+.app-mock--tree dd { margin: 0; color: #4f5a50; font-family: var(--font-text); font-size: 15px; }
+
+/* Para PH: the planner beside its map */
+.para-side { gap: var(--s-4); }
+.para-form { display: grid; gap: var(--s-3); }
+.para-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-3); }
+.para-field { display: grid; gap: 6px; }
+.para-field label { color: var(--muted); font-size: var(--t-small); }
+.para-field input { width: 100%; height: 48px; padding: 0 14px; border: 1px solid var(--line-strong); border-radius: var(--r-md);
+  background: var(--bg); color: var(--ink); font: inherit; font-size: 16px; }
+.para-field input:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; border-color: var(--ink); }
+.para-field input::placeholder { color: var(--muted); opacity: 1; }
+.para-go { width: 100%; justify-content: center; }
+.para-chips { display: flex; flex-wrap: wrap; gap: var(--s-2); }
+.para-chip { min-height: 44px; padding: 0 var(--s-4); border: 1px solid var(--line); border-radius: 999px; background: transparent;
+  color: var(--ink); font: 500 var(--t-small)/1 var(--font-text); cursor: pointer; transition: border-color var(--dur) var(--ease), background-color var(--dur) var(--ease); }
+.para-chip:hover { border-color: var(--ink); }
+.para-chip:active { transform: translateY(1px); }
+.para-status { margin: 0; min-height: 1.5em; color: var(--muted); font-size: var(--t-small); }
+.para-trips { position: absolute; z-index: 1; top: 12px; left: 12px; display: grid; align-content: start; gap: var(--s-2);
+  width: min(320px, 52%); max-height: calc(100% - 24px); overflow: auto; margin: 0; padding: var(--s-2); list-style: none;
+  background: rgb(255 255 255 / .96); border-radius: var(--r-md); box-shadow: 0 0 0 1px rgb(0 0 0 / .08), 0 18px 40px -22px rgb(0 0 0 / .45); }
+.para-trips:empty { display: none; }
+.para-trip { display: grid; gap: 4px; width: 100%; min-height: 44px; padding: 12px 14px; border: 1px solid var(--line); border-radius: var(--r-md);
+  background: transparent; color: inherit; font: inherit; text-align: left; cursor: pointer; transition: border-color var(--dur) var(--ease); }
+.para-trip:hover, .para-trip[aria-pressed="true"] { border-color: var(--ink); }
+.para-trip__top { display: flex; justify-content: space-between; color: var(--muted); font-size: var(--t-small); }
+.para-trip__fare { font-size: 20px; font-weight: 500; }
+.para-trip__cut { color: var(--muted); font-size: var(--t-small); }
+.para-steps { display: none; margin: var(--s-2) 0 0; padding-left: 20px; font-size: 14px; line-height: 1.5; }
+.para-steps li + li { margin-top: 4px; }
+.para-trips > .is-open .para-steps { display: block; }
+.para-mapwrap { position: relative; }
+.para-map { position: relative; z-index: 0; isolation: isolate; height: 100%; min-height: 560px; overflow: hidden;
+  border: 1px solid var(--line); border-radius: var(--r-lg); background: #f0f0ee; font: inherit; }
+.para-map__still { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; }
+.para-map .leaflet-control-attribution { margin: 0 8px 8px 0; padding: 2px 8px; border-radius: 6px; background: #fff; color: #3d463e; font-size: 11px; }
+.para-map .leaflet-control-attribution a { color: #0f1f10; text-decoration: underline; }
+.para-map .leaflet-tile-pane { filter: grayscale(1) contrast(.88) brightness(1.04); }
+.para-map canvas { max-width: none; }
+.para-map .leaflet-control-zoom { margin: 12px 12px 0 0; }
+.para-map .leaflet-top.leaflet-left { left: auto; right: 0; }
+.para-pin span { display: inline-block; transform: translate(-50%, calc(-100% - 6px)); padding: 5px 9px; border-radius: 999px;
+  background: #0f1f10; color: #fff; font: 600 12px/1 var(--font-text); white-space: nowrap; box-shadow: 0 4px 10px -4px rgb(0 0 0 / .5); }
+.para-pin span::after { content: ""; position: absolute; left: 50%; bottom: -6px; width: 2px; height: 6px; margin-left: -1px; background: inherit; }
+.para-pin--to span { background: #1f6a1a; }
+@media (max-width: 1023px) {
+  .para-side, .para-mapwrap { grid-column: 1 / -1; }
+  .para-mapwrap { margin-top: var(--s-6); }
+  .para-map { height: 520px; min-height: 0; }
+  .para-trips { position: static; width: auto; max-height: none; margin-top: var(--s-4); padding: 0; background: none; box-shadow: none; }
+}
+@media (max-width: 639px) {
+  .app-mock { padding: 18px; font-size: 11.5px; }
+  .app-panels { min-height: calc(5 * 1.55em); }
+  .app-mock--tree dl { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  .app-mock--tree dd { font-size: 12px; margin-bottom: 8px; }
+  .para-map { height: 640px; }
+  .para-fields { grid-template-columns: minmax(0, 1fr); }
 }
 </style>
 </head>
@@ -206,6 +285,7 @@
 </footer>
 
 <script type="module" src="assets/system.js"></script>
+<script type="module" src="para.js"></script>
 <script type="module" src="assets/motion/motion.js"></script>
 <script type="module" src="assets/layout/layout.js"></script>
 </body>

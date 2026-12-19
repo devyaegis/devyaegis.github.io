@@ -24,6 +24,8 @@
 <link rel="stylesheet" href="assets/backgrounds/backgrounds.css">
 <link rel="stylesheet" href="assets/layout/layout.css">
 <link rel="stylesheet" href="assets/icons/icon.css">
+<link rel="stylesheet" href="assets/vendor/leaflet/leaflet.css">
+<link rel="preconnect" href="https://tile.openstreetmap.org" crossorigin>
 <style>
 :root {
   --p-bg: #0f1f10; --p-surface: #162a17; --p-ink: #ffffff; --p-muted: #9aa39a;
@@ -116,7 +118,84 @@
   .shot--md .md { font-size: 13px; }
   /* a phone shows the screen's left part at a readable size instead of the whole screen shrunk */
   .shot { --ratio: 80%; }
-  .shot:not(.shot--wide) .frame__img { width: 190%; height: auto; max-width: none; inset: 0 auto auto 0; }
+  .shot:not(.shot--wide) img.frame__img { width: 190%; height: auto; max-width: none; inset: 0 auto auto 0; }
+}
+
+/* Adobo Suite: one tab per part, its screen in a frame that keeps one size */
+.shot--apps { --ratio: 62.5%; }
+.app-panels { min-height: calc(3 * 1.55em); }
+.app-panel p { margin: 0; font-size: 17px; line-height: 1.55; max-width: 46ch; }
+.app-panel b { font-weight: 600; }
+.app-mock { padding: 28px 32px; text-align: left; overflow: hidden; font: 400 14px/1.7 var(--font-mono); }
+.app-mock pre { margin: 0; font: inherit; white-space: pre-wrap; }
+.app-mock__bar { margin: 0 0 20px; font: 400 13px/1 var(--font-mono); color: var(--muted); }
+.app-mock--term, .app-mock--code { background: #0b170c; color: #e6ebe4; }
+.app-mock .t-p, .app-mock .t-k { color: var(--p-accent); }
+.app-mock .t-s { color: #b8c4b4; }
+.app-mock--tree { background: #f4f5f2; color: #16181a; }
+.app-mock--tree .app-mock__bar { color: #5c665d; }
+.app-mock--tree dl { display: grid; grid-template-columns: max-content 1fr; gap: 12px 28px; margin: 0; }
+.app-mock--tree dt { font-weight: 500; }
+.app-mock--tree dt.in { padding-left: 22px; color: #3c463d; }
+.app-mock--tree dd { margin: 0; color: #4f5a50; font-family: var(--font-text); font-size: 15px; }
+
+/* Para PH: the planner beside its map */
+.para-side { gap: var(--s-4); }
+.para-form { display: grid; gap: var(--s-3); }
+.para-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-3); }
+.para-field { display: grid; gap: 6px; }
+.para-field label { color: var(--muted); font-size: var(--t-small); }
+.para-field input { width: 100%; height: 48px; padding: 0 14px; border: 1px solid var(--line-strong); border-radius: var(--r-md);
+  background: var(--bg); color: var(--ink); font: inherit; font-size: 16px; }
+.para-field input:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; border-color: var(--ink); }
+.para-field input::placeholder { color: var(--muted); opacity: 1; }
+.para-go { width: 100%; justify-content: center; }
+.para-chips { display: flex; flex-wrap: wrap; gap: var(--s-2); }
+.para-chip { min-height: 44px; padding: 0 var(--s-4); border: 1px solid var(--line); border-radius: 999px; background: transparent;
+  color: var(--ink); font: 500 var(--t-small)/1 var(--font-text); cursor: pointer; transition: border-color var(--dur) var(--ease), background-color var(--dur) var(--ease); }
+.para-chip:hover { border-color: var(--ink); }
+.para-chip:active { transform: translateY(1px); }
+.para-status { margin: 0; min-height: 1.5em; color: var(--muted); font-size: var(--t-small); }
+.para-trips { position: absolute; z-index: 1; top: 12px; left: 12px; display: grid; align-content: start; gap: var(--s-2);
+  width: min(320px, 52%); max-height: calc(100% - 24px); overflow: auto; margin: 0; padding: var(--s-2); list-style: none;
+  background: rgb(255 255 255 / .96); border-radius: var(--r-md); box-shadow: 0 0 0 1px rgb(0 0 0 / .08), 0 18px 40px -22px rgb(0 0 0 / .45); }
+.para-trips:empty { display: none; }
+.para-trip { display: grid; gap: 4px; width: 100%; min-height: 44px; padding: 12px 14px; border: 1px solid var(--line); border-radius: var(--r-md);
+  background: transparent; color: inherit; font: inherit; text-align: left; cursor: pointer; transition: border-color var(--dur) var(--ease); }
+.para-trip:hover, .para-trip[aria-pressed="true"] { border-color: var(--ink); }
+.para-trip__top { display: flex; justify-content: space-between; color: var(--muted); font-size: var(--t-small); }
+.para-trip__fare { font-size: 20px; font-weight: 500; }
+.para-trip__cut { color: var(--muted); font-size: var(--t-small); }
+.para-steps { display: none; margin: var(--s-2) 0 0; padding-left: 20px; font-size: 14px; line-height: 1.5; }
+.para-steps li + li { margin-top: 4px; }
+.para-trips > .is-open .para-steps { display: block; }
+.para-mapwrap { position: relative; }
+.para-map { position: relative; z-index: 0; isolation: isolate; height: 100%; min-height: 560px; overflow: hidden;
+  border: 1px solid var(--line); border-radius: var(--r-lg); background: #f0f0ee; font: inherit; }
+.para-map__still { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; }
+.para-map .leaflet-control-attribution { margin: 0 8px 8px 0; padding: 2px 8px; border-radius: 6px; background: #fff; color: #3d463e; font-size: 11px; }
+.para-map .leaflet-control-attribution a { color: #0f1f10; text-decoration: underline; }
+.para-map .leaflet-tile-pane { filter: grayscale(1) contrast(.88) brightness(1.04); }
+.para-map canvas { max-width: none; }
+.para-map .leaflet-control-zoom { margin: 12px 12px 0 0; }
+.para-map .leaflet-top.leaflet-left { left: auto; right: 0; }
+.para-pin span { display: inline-block; transform: translate(-50%, calc(-100% - 6px)); padding: 5px 9px; border-radius: 999px;
+  background: #0f1f10; color: #fff; font: 600 12px/1 var(--font-text); white-space: nowrap; box-shadow: 0 4px 10px -4px rgb(0 0 0 / .5); }
+.para-pin span::after { content: ""; position: absolute; left: 50%; bottom: -6px; width: 2px; height: 6px; margin-left: -1px; background: inherit; }
+.para-pin--to span { background: #1f6a1a; }
+@media (max-width: 1023px) {
+  .para-side, .para-mapwrap { grid-column: 1 / -1; }
+  .para-mapwrap { margin-top: var(--s-6); }
+  .para-map { height: 520px; min-height: 0; }
+  .para-trips { position: static; width: auto; max-height: none; margin-top: var(--s-4); padding: 0; background: none; box-shadow: none; }
+}
+@media (max-width: 639px) {
+  .app-mock { padding: 18px; font-size: 11.5px; }
+  .app-panels { min-height: calc(5 * 1.55em); }
+  .app-mock--tree dl { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  .app-mock--tree dd { font-size: 12px; margin-bottom: 8px; }
+  .para-map { height: 640px; }
+  .para-fields { grid-template-columns: minmax(0, 1fr); }
 }
 </style>
 </head>
@@ -178,17 +257,57 @@
     </div>
   </section>
 
-  <section class="section proj proj--split" id="adobo" aria-labelledby="adobo-h">
+  <section class="section proj proj--tabs" id="adobo" aria-labelledby="adobo-h">
     <div class="wrap">
       <div class="section-head"><p class="t-label">Study</p><h2 id="adobo-h">Adobo Suite. <span class="muted">Study apps linked by your notes.</span></h2></div>
       <div class="grid grid--top">
         <div class="span-5 proj__text">
-          <p class="proj__goal">Highlights stay stuck in one app and citations get checked by hand. Adobo Suite links a PDF reader, a research writer and a learning hub through one Markdown note per source, all on your own computer.</p>
-          <ul class="proj__points"><li>Kulo reads and edits PDFs and exports highlights</li><li>Hain checks every citation against the source PDF</li><li>Sarsa charts a year of study, like GitHub</li></ul>
+          <p class="proj__goal">Highlights stay stuck in one app and citations get checked by hand. Adobo Suite is six parts that share one Markdown note per source, all on your own computer.</p>
+          <div class="tabs" role="tablist" aria-label="The parts of Adobo Suite"><button class="tab" type="button" role="tab" id="adobo-t-kulo" aria-controls="adobo-p-kulo adobo-s-kulo" aria-selected="true">Kulo</button><button class="tab" type="button" role="tab" id="adobo-t-hain" aria-controls="adobo-p-hain adobo-s-hain" aria-selected="false">Hain</button><button class="tab" type="button" role="tab" id="adobo-t-gisa" aria-controls="adobo-p-gisa adobo-s-gisa" aria-selected="false">Gisa</button><button class="tab" type="button" role="tab" id="adobo-t-sarsa" aria-controls="adobo-p-sarsa adobo-s-sarsa" aria-selected="false">Sarsa</button><button class="tab" type="button" role="tab" id="adobo-t-sahog" aria-controls="adobo-p-sahog adobo-s-sahog" aria-selected="false">Sahog</button><button class="tab" type="button" role="tab" id="adobo-t-dahon" aria-controls="adobo-p-dahon adobo-s-dahon" aria-selected="false">Dahon</button></div>
+          <div class="app-panels"><div class="app-panel" role="tabpanel" id="adobo-p-kulo" aria-labelledby="adobo-t-kulo"><p><b>Kulo</b> reads and edits PDFs, then exports your highlights with their page numbers.</p></div><div class="app-panel" role="tabpanel" id="adobo-p-hain" aria-labelledby="adobo-t-hain" hidden><p><b>Hain</b> is a word processor that checks every quote and page number against the source PDF as you write.</p></div><div class="app-panel" role="tabpanel" id="adobo-p-gisa" aria-labelledby="adobo-t-gisa" hidden><p><b>Gisa</b> turns PDFs and web pages into source notes and answers questions from one source with page numbers, on a local model.</p></div><div class="app-panel" role="tabpanel" id="adobo-p-sarsa" aria-labelledby="adobo-t-sarsa" hidden><p><b>Sarsa</b> treats each skill you learn like a repository: a goal, small lessons and a year of activity.</p></div><div class="app-panel" role="tabpanel" id="adobo-p-sahog" aria-labelledby="adobo-t-sahog" hidden><p><b>Sahog</b> is the starter Obsidian vault that every app reads and writes, kept in sync with GitHub.</p></div><div class="app-panel" role="tabpanel" id="adobo-p-dahon" aria-labelledby="adobo-t-dahon" hidden><p><b>Dahon</b> is the suite&#x27;s own PDF engine: PyMuPDF&#x27;s interface on PDFium and qpdf, so no app needs an AGPL licence.</p></div></div>
           <dl class="proj__meta"><div><dt>Built with</dt><dd>Python, Qt, PDFium</dd></div><div><dt>Runs on</dt><dd>Windows and Linux</dd></div></dl>
           <a class="link" href="https://github.com/devyaegis/Adobo-Suite" aria-label="See the code on GitHub for Adobo Suite">See the code on GitHub</a>
         </div>
-        <div class="frame frame--photo shot span-6 start-7"><img class="frame__img" src="img/adobo.webp" alt="Hain flagging a quote whose page number is wrong, with the cited PDF open at the right page" width="1200" height="750" loading="lazy"></div>
+        <div class="frame frame--photo shot shot--apps span-6 start-7"><img class="frame__img" id="adobo-s-kulo" src="img/kulo.webp" alt="Kulo with a paper on urban heat islands open, two passages highlighted and the notes list beside it" width="1200" height="750" loading="lazy"><img class="frame__img" id="adobo-s-hain" src="img/adobo.webp" alt="Hain flagging a quote whose page number is wrong, with the cited PDF open at the right page" width="1200" height="750" loading="lazy" hidden><div id="adobo-s-gisa" hidden class="frame__img app-mock app-mock--term" role="img" aria-label="Gisa in a terminal: three papers turned into source notes, then searched by word">
+<p class="app-mock__bar">gisa: ~/Vault</p>
+<pre><span class="t-p">$</span> gisa note references/ --no-ai
+Notes folder: ~/Vault/Sources
+• Garcia_Patel_Chen_2021_mobility.pdf
+  → Sources/garcia2021informal.md
+• Lee_2019_remote_work.pdf
+  → Sources/lee2019remote.md
+• Smith_Jones_2020_urban_heat.pdf
+  → Sources/smith2020urban.md
+
+<span class="t-p">$</span> gisa find heat islands
+<span class="t-k">smith2020urban</span> · Smith &amp; Jones (2020) · Urban Heat Islands and Public Health in Southeast Asian Cities
+
+<span class="t-p">$</span> gisa find commute
+<span class="t-k">garcia2021informal</span> · Garcia et al. (2021) · Informal Transport Networks and Commuter Mobility in Metro Manila</pre>
+</div><img class="frame__img" id="adobo-s-sarsa" src="img/sarsa.webp" alt="Sarsa&#x27;s home page with a 34-day streak, guided study sessions and a year of contributions" width="1200" height="750" loading="lazy" hidden><div id="adobo-s-sahog" hidden class="frame__img app-mock app-mock--tree" role="img" aria-label="The folders of a Sahog vault and what each one holds">
+<p class="app-mock__bar">My Vault</p>
+<dl>
+<dt>Sarsa/</dt><dd>Sarsa's data: plain files, readable in Obsidian</dd>
+<dt class="in">skills/&lt;skill&gt;/</dt><dd>goal, lessons, notes, writing and files</dd>
+<dt class="in">activity/</dt><dd>what you did, one file per computer, so syncing never conflicts</dd>
+<dt class="in">reviews/</dt><dd>weekly reviews</dd>
+<dt>Sources/</dt><dd>one note per source, shared by Kulo, Gisa and Hain</dd>
+<dt>Notes/</dt><dd>your own notes and concepts</dd>
+<dt>Daily/</dt><dd>daily notes</dd>
+<dt>Templates/</dt><dd>source note, concept note, daily note</dd>
+</dl>
+</div><div id="adobo-s-dahon" hidden class="frame__img app-mock app-mock--code" role="img" aria-label="Python code that opens a paper with Dahon, searches it and reads its highlights">
+<p class="app-mock__bar">read_paper.py</p>
+<pre><span class="t-k">import</span> dahon <span class="t-k">as</span> pymupdf
+
+<span class="t-k">with</span> pymupdf.open(<span class="t-s">"paper.pdf"</span>) <span class="t-k">as</span> doc:
+    print(doc.page_count, doc.metadata[<span class="t-s">"title"</span>])
+    <span class="t-k">for</span> page <span class="t-k">in</span> doc:
+        page.get_text()
+        page.search_for(<span class="t-s">"heat islands"</span>)
+        <span class="t-k">for</span> a <span class="t-k">in</span> page.annots():
+            a.type, a.rect, a.info[<span class="t-s">"content"</span>]</pre>
+</div></div>
       </div>
     </div>
   </section>
@@ -263,18 +382,26 @@ Jeep to Cubao at 9, back by 12.</pre>
       </div>
     </div>
   </section>
-  <section class="section proj proj--wide ground-inverse" id="para" aria-labelledby="para-h">
+  <section class="section proj proj--map ground-inverse" id="para" aria-labelledby="para-h" style="--hm: 2">
     <div class="wrap">
       <div class="section-head"><p class="t-label">Commute</p><h2 id="para-h">Para PH. <span class="muted">Commute directions for Metro Manila.</span></h2></div>
-      <div class="grid grid--top proj__row">
-        <div class="span-12 proj__text--row proj__text">
-          <p class="proj__goal">Jeepney routes mostly live in people&#x27;s heads. Para turns route data into a map you can ask in plain words: where to ride, where to transfer and what the fare is.</p>
-          <ul class="proj__points"><li>Routes ranked with live traffic from GPS pings</li><li>Fares with the 20% senior and PWD discount</li><li>Maps on OpenStreetMap, so no paid map keys</li></ul>
+      <div class="grid grid--top para" data-para data-routes="data/para-routes.json" data-leaflet="assets/vendor/leaflet/leaflet.js">
+        <div class="span-5 proj__text para-side">
+          <p class="proj__goal">Jeepney routes mostly live in people&#x27;s heads. Para turns traced routes into directions: where to ride, where to change and what the fare is. Try it on Para&#x27;s 51 routes.</p>
+          <form class="para-form" novalidate>
+            <div class="para-fields">
+              <div class="para-field"><label for="para-from">From</label><input id="para-from" name="from" type="text" autocomplete="off" placeholder="Philcoa" required></div>
+              <div class="para-field"><label for="para-to">To</label><input id="para-to" name="to" type="text" autocomplete="off" placeholder="Quiapo Church" required></div>
+            </div>
+            <button class="btn btn--primary para-go" type="submit">Find a jeepney</button>
+          </form>
+          <div class="para-chips" aria-label="Example trips"><button class="para-chip" type="button" data-trip='[{&quot;label&quot;: &quot;UP Diliman&quot;, &quot;at&quot;: [14.6549, 121.0646]}, {&quot;label&quot;: &quot;Quiapo Church&quot;, &quot;at&quot;: [14.5986, 120.9838]}]'>UP Diliman to Quiapo Church</button><button class="para-chip" type="button" data-trip='[{&quot;label&quot;: &quot;Philcoa&quot;, &quot;at&quot;: [14.6537, 121.0513]}, {&quot;label&quot;: &quot;Quiapo Church&quot;, &quot;at&quot;: [14.5986, 120.9838]}]'>Philcoa to Quiapo Church</button><button class="para-chip" type="button" data-trip='[{&quot;label&quot;: &quot;Monumento&quot;, &quot;at&quot;: [14.6542, 120.9838]}, {&quot;label&quot;: &quot;Divisoria&quot;, &quot;at&quot;: [14.605, 120.9719]}]'>Monumento to Divisoria</button></div>
+          <p class="para-status" role="status" aria-live="polite">Type two places, tap the map twice, or pick an example.</p>
           <dl class="proj__meta"><div><dt>Built with</dt><dd>Python, FastAPI, React, Leaflet</dd></div><div><dt>Runs on</dt><dd>Web, in development</dd></div></dl>
           <p class="proj__private">Private repository</p>
         </div>
+        <div class="span-6 start-7 para-mapwrap"><div class="para-map" role="application" aria-label="Map of Para's jeepney routes in Metro Manila"><img class="para-map__still" src="img/para-still.webp" srcset="img/para-still-600.webp 600w, img/para-still.webp 1200w" sizes="(max-width: 1023px) 100vw, 628px" alt="" width="1200" height="800" loading="lazy"></div><ol class="para-trips" aria-label="Trips"></ol></div>
       </div>
-      <div class="frame frame--photo shot shot--wide"><img class="frame__img" src="img/para-routes.webp" alt="The 51 GPS-traced jeepney routes in Para&#x27;s data around Quezon Memorial Circle, drawn as lines" width="1440" height="900" loading="lazy"></div>
     </div>
   </section>
   <section class="section proj proj--pair" id="news" aria-labelledby="news-h">
@@ -367,6 +494,7 @@ Jeep to Cubao at 9, back by 12.</pre>
 </footer>
 
 <script type="module" src="assets/system.js"></script>
+<script type="module" src="para.js"></script>
 <script type="module" src="assets/motion/motion.js"></script>
 <script type="module" src="assets/layout/layout.js"></script>
 </body>
