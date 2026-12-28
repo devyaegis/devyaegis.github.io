@@ -1,0 +1,13 @@
+/* Only in the phone apps: notches, the status bar, and handing the form over */
+:root{--sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px)}
+body{padding:var(--sat) env(safe-area-inset-right,0px) 0 env(safe-area-inset-left,0px)}
+body::before{content:"";position:fixed;z-index:30;inset:0 0 auto;height:var(--sat);background:#fff}
+.top.ed{top:var(--sat)}
+#toast{bottom:calc(22px + var(--sab))}[data-tab=build] #toast{bottom:calc(68px + var(--sab))}
+dialog.pv{padding-top:var(--sat)}
+@media(max-width:860px){.bview{top:calc(104px + var(--sat))}.short+.stage .bview{top:calc(58px + var(--sat))}}
+[data-fill]::before{background:inherit}
+[data-fill] .af{min-height:calc(100dvh - var(--sat) - 64px - var(--sab))}
+.leave{display:block;width:max-content;margin:8px auto calc(12px + var(--sab));padding:10px 16px;font-size:14px;color:var(--ink);background:#fff;border-radius:var(--rad)}
+[data-fill] #toast{display:none}
+@media(max-width:560px){.home{padding-top:22px;gap:40px}.starts{grid-template-columns:1fr 1fr}.start{min-height:92px;padding:14px}.start.blank{grid-column:1/-1}}

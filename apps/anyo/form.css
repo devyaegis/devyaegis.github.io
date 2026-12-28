@@ -1,0 +1,78 @@
+/* Everything a respondent sees. Values come from the brand as --af-* variables. */
+html{-webkit-text-size-adjust:100%}body{margin:0}
+.af{min-height:100dvh;background:var(--af-canvas);color:var(--af-ink);font:var(--af-size)/1.5 var(--af-body);container-type:inline-size;overflow-wrap:anywhere}
+.af.embed{min-height:0;background:transparent}
+.af *,.af *::before{box-sizing:border-box;min-width:0}
+.af [hidden],.af .af-off{display:none!important}
+.af :is(h1,h2,p,fieldset,figure,legend,hr){margin:0;padding:0;border:0}
+.af :is(button,input,select,textarea){font:inherit;color:inherit}
+.af-wrap{max-width:var(--af-width);margin:auto;padding:24px 16px 56px;display:grid;gap:14px}
+.af-logo{display:block;height:var(--af-logo-size);max-width:100%;object-fit:contain;object-position:left;margin:6px 0}
+.af[data-logo=center] .af-logo{margin-inline:auto;object-position:center}.af[data-logo=center] :is(.af-first,.af-foot){text-align:center}
+.af-cover{display:block;width:100%;height:var(--af-cover-h);object-fit:cover;border-radius:var(--af-radius)}
+.af-form{display:grid;gap:14px}
+.af-card{background:var(--af-surface);border-radius:var(--af-radius);padding:24px;position:relative}
+.af-first{overflow:hidden;display:grid;gap:10px;padding-block:28px}
+.af[data-edge=on] .af-first::before{content:"";position:absolute;inset:0 0 auto;height:9px;background:var(--af-primary)}
+.af :is(h1,h2){font-family:var(--af-head);font-weight:var(--af-head-weight);line-height:1.15;text-wrap:balance;letter-spacing:-.012em}
+.af h1{font-size:clamp(1.75em,6cqi,2.35em)}.af h1:focus{outline:none}.af h2{font-size:1.4em}
+.af-text{display:grid;gap:8px}.af p{white-space:pre-line}
+.af-note{font-size:14px;color:var(--af-soft)}
+.af .af-q{display:block;font-weight:600;font-size:1.06em;line-height:1.35;margin-bottom:14px;white-space:pre-line}
+.af-help{color:var(--af-soft);margin:-8px 0 14px;font-size:.94em}
+.af-req,.af-err{color:var(--af-error)}.af-err{font-size:.92em;font-weight:500;margin-top:10px!important}.af-err:empty{display:none}
+.af-problem{background:var(--af-surface);padding:12px 24px!important;border-radius:var(--af-radius)}
+.af .af-in{display:block;width:100%;min-height:46px;max-width:100%;background:transparent;border:0;border-bottom:1.5px solid var(--af-rule);padding:9px 2px;border-radius:0;font-size:max(16px,1em)}
+.af select.af-in{background-color:var(--af-surface);max-width:360px}.af input[type=date].af-in,.af input[type=time].af-in{max-width:220px}
+.af[data-fields=box] .af-in{border:1.5px solid var(--af-rule);border-radius:min(var(--af-radius),14px);padding:10px 13px}
+.af[data-fields=fill] .af-in{background-color:var(--af-fill);border:1.5px solid transparent;border-bottom-color:var(--af-rule);border-radius:min(var(--af-radius),14px);padding:10px 13px}.af[data-fields=fill] .af-in{border-color:var(--af-line)}
+.af .af-in::placeholder{color:var(--af-soft);opacity:1}
+.af textarea.af-in{resize:vertical;field-sizing:content;min-height:80px}
+.af .af-in:focus{outline:2.5px solid var(--af-accent);outline-offset:0;border-color:transparent}
+.af[data-fields=line] .af-in:focus{outline:0;border-color:var(--af-accent);box-shadow:0 1.5px 0 var(--af-accent)}
+.af :is(button,a,.af-pick,.af-scale input,.af-file input):focus-visible{outline:2.5px solid var(--af-accent);outline-offset:3px}
+.af-card.bad .af-in{border-color:var(--af-error)}
+.af-opts{display:grid;gap:2px}
+.af-opt{display:flex;align-items:center;gap:12px;min-height:44px;cursor:pointer;padding:5px 0}
+.af-pick{flex:none;width:20px;height:20px;margin:0;accent-color:var(--af-accent)}
+.af[data-fields=box] .af-opts,.af[data-fields=fill] .af-opts{gap:8px}
+.af[data-fields=box] .af-opt,.af[data-fields=fill] .af-opt{border:1.5px solid var(--af-line);border-radius:min(var(--af-radius),14px);padding:8px 14px}
+.af[data-fields=fill] .af-opt{background:var(--af-fill);border-color:transparent}
+.af:is([data-fields=box],[data-fields=fill]) .af-opt:has(.af-pick:checked){border-color:var(--af-accent);background:var(--af-tint)}
+.af-opt:hover span{text-decoration:underline;text-decoration-color:var(--af-line);text-underline-offset:4px}
+.af-other label{display:flex;gap:12px;align-items:center;min-height:34px;cursor:pointer;flex:none}.af .af-other .af-in{min-height:36px;padding:4px 2px;border:0;border-bottom:1.5px solid var(--af-rule);border-radius:0;background:none}
+.af .af-clear{justify-self:start;background:none;border:0;min-height:40px;padding:0 4px;color:var(--af-soft);font-size:14px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.af-opts:not(:has(.af-pick:checked)) .af-clear{display:none}
+.af-scale{display:flex;gap:6px}.af-scale label{flex:1;display:grid;position:relative;cursor:pointer}
+.af-scale span{display:grid;place-items:center;min-height:46px;border:1.5px solid var(--af-rule);border-radius:min(var(--af-radius),14px);font-weight:600}
+.af-scale input,.af-stars input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.af-scale label:hover input:not(:checked)+span{background:var(--af-tint)}.af-scale :checked+span{background:var(--af-primary);border-color:var(--af-primary);color:var(--af-on-primary)}
+.af :is(.af-scale,.af-stars) input:focus-visible+*{outline:2.5px solid var(--af-accent);outline-offset:3px}
+.af-ends{display:flex;justify-content:space-between;gap:20px;font-size:14px;color:var(--af-soft);margin-top:8px}
+.af-stars{display:flex;flex-wrap:wrap}.af-stars label{position:relative;padding:5px;color:var(--af-rule);cursor:pointer}.af-stars svg{display:block}.af-stars .on{color:var(--af-accent)}.af-stars .on svg{fill:currentColor}
+.af-file{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;position:relative}.af-file input{position:absolute;opacity:0;width:1px;height:1px}.af-file:has(input:focus-visible) .af-btn{outline:2.5px solid var(--af-accent);outline-offset:3px}
+.af .af-btn{display:inline-grid;place-items:center;min-height:48px;padding:10px 24px;border:2px solid var(--af-primary);border-radius:min(var(--af-radius),24px);background:var(--af-primary);color:var(--af-on-primary);font-weight:650;cursor:pointer}
+.af .af-btn:hover{filter:brightness(.92)}.af .af-btn:disabled{opacity:.6;cursor:progress}
+.af .af-ghost{background:transparent;color:var(--af-ink);border-color:var(--af-rule)}
+.af[data-buttons=outline] .af-btn:not(.af-ghost){background:var(--af-surface);color:var(--af-ink);border-color:var(--af-primary)}
+.af-nav{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:4px}.af-nav .af-ghost{background:var(--af-surface)}
+.af-bar{flex:1 1 90px;max-width:200px;height:8px;border-radius:4px;background:var(--af-surface);box-shadow:inset 0 0 0 1px var(--af-line);overflow:hidden;margin-left:auto}.af-bar i{display:block;height:100%;background:var(--af-accent)}
+.af-image{padding:0;overflow:hidden}.af-image img{display:block;width:100%}.af-image figcaption{padding:12px 24px;font-size:14px;color:var(--af-soft)}
+.af .af-rule{height:1.5px;background:var(--af-line);margin:6px 0}
+.af-foot{color:var(--af-on-canvas);font-size:14px;padding:10px 0;white-space:pre-line}.af-foot a{color:var(--af-link);text-underline-offset:3px}
+.af-notice{justify-items:start}.af[data-logo=center] .af-notice{justify-items:center}
+.af-trap{position:absolute;left:-9999px;width:1px;height:1px}
+
+/* One continuous sheet, like a document */
+.af[data-layout=page] .af-form{background:var(--af-surface);border-radius:var(--af-radius);padding:32px 24px;gap:32px;position:relative;overflow:hidden}
+.af[data-layout=page] .af-form .af-card{padding:0;border-radius:0;background:none;overflow:visible}
+.af[data-layout=page][data-edge=on] .af-form{padding-top:44px}.af[data-layout=page][data-edge=on] .af-form .af-first::before{inset:-44px -24px auto}
+.af[data-layout=page] .af-problem{padding:0!important}
+/* One question at a time */
+.af[data-layout=steps]{display:grid}.af[data-layout=steps] .af-wrap{width:100%;align-content:center}
+.af[data-layout=steps] .af-form{background:var(--af-surface);border-radius:var(--af-radius);padding:clamp(24px,7cqi,52px);gap:24px;position:relative;overflow:hidden}
+.af[data-layout=steps] .af-form .af-card{padding:0;border-radius:0;background:none;overflow:visible}
+.af[data-layout=steps] .af-q{font-family:var(--af-head);font-weight:var(--af-head-weight);font-size:clamp(1.25em,4.4cqi,1.65em);line-height:1.25}
+.af[data-layout=steps][data-edge=on] .af-form::before{content:"";position:absolute;inset:0 0 auto;height:9px;background:var(--af-primary)}.af[data-layout=steps] .af-form .af-first::before{display:none}
+.af[data-layout=steps] .af-bar{background:var(--af-fill)}.af[data-layout=steps] .af-problem{padding:0!important}
+@container (max-width:480px){.af-card{padding:20px 18px}.af-first{padding-block:24px}.af-scale{flex-wrap:wrap}.af-scale label{flex:1 0 40px}.af-wrap{padding-inline:12px}}

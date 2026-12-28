@@ -279,7 +279,7 @@ html.fx .chapter__panel :is(h2, .chapter__p, .chapter__list li) { opacity: 0; tr
 html.fx .chapter__panel.in h2 { transition-delay: .35s; }
 html.fx .chapter__panel.in .chapter__p { transition-delay: .5s; }
 html.fx .chapter__panel.in .chapter__list li { transition-delay: calc(.6s + var(--li, 0) * 80ms); }
-.chapter__list li:nth-child(2) { --li: 1; } .chapter__list li:nth-child(3) { --li: 2; } .chapter__list li:nth-child(4) { --li: 3; }
+.chapter__list li:nth-child(2) { --li: 1; } .chapter__list li:nth-child(3) { --li: 2; } .chapter__list li:nth-child(4) { --li: 3; } .chapter__list li:nth-child(5) { --li: 4; }
 html.fx .chapter__panel.in :is(h2, .chapter__p, .chapter__list li) { opacity: 1; translate: 0 0; }
 html.fx .chapter__sticker { scale: 0; transition: scale .5s cubic-bezier(.34, 1.8, .64, 1) 1.1s; }
 html.fx .chapter__panel.in .chapter__sticker { scale: 1; }
@@ -323,7 +323,7 @@ html.fx .shot[data-in].in { clip-path: inset(-12px -12px -12px -12px); opacity: 
 main > section.sec.cards { padding-top: clamp(32px, 4vw, 56px); }
 .cards .eyebrow { margin-bottom: var(--s-5); }
 .cards__grid { display: grid; grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr)); gap: var(--s-7) var(--s-5); }
-.cards--2 { --cols: 2; } .cards--1 { --cols: 1; }
+.cards--2, .cards--4 { --cols: 2; } .cards--1 { --cols: 1; }
 .pcard { display: flex; flex-direction: column; gap: var(--s-4); }
 .pcard__tray { position: relative; aspect-ratio: 16 / 10.5; overflow: hidden; padding: 26px 26px 0; border: 2.5px solid #03200c; border-radius: 16px; background: var(--ch);
   transition: box-shadow .3s var(--ease), translate .3s var(--ease); }

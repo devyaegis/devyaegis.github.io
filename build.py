@@ -49,6 +49,13 @@ PROJECTS = [
          points=["Always on top, drag and resize", "Checklists save as Markdown tasks"],
          stack="Python, Tkinter", runs="Windows, macOS and Linux",
          shots=[("sticky.webp", "A sticky note with a heading, a checklist and two lines of text"), ("MARKDOWN", "")]),
+    dict(id="anyo", group="Study", name="Anyo", layout="pair", repo=None,
+         line="Survey forms in any brand.",
+         goal="Form builders make every survey look the same and keep the answers on their servers. Anyo writes like a document, "
+              "takes on any brand's colours and fonts, and stores the responses with you.",
+         points=["Questions that show only after certain answers", "Charts, a table and CSV export"],
+         stack="JavaScript, Node.js, SQLite", runs="Web, desktop and phone",
+         shots=[("anyo.webp", "Anyo's home page with three example forms, each shown in its own brand")]),
     dict(id="surplus", group="Money", name="Surplus Planner", layout="split", repo="finance-planner",
          line="Savings plans for Filipino pay.",
          goal="Budget apps say spend less. Surplus starts from the life you want to keep, then sends every spare peso to its "
@@ -57,6 +64,13 @@ PROJECTS = [
                  "Tax checked against official calculators to the centavo"],
          stack="JavaScript, Node.js, Discord", runs="Web and phone",
          shots=[("surplus.webp", "The overview for a demo couple: ₱70,278 a month put to work, net worth and where pay goes")]),
+    dict(id="ambag", group="Money", name="Ambag", layout="pair", repo=None,
+         line="Split a bill from its receipt.",
+         goal="Splitting evenly is unfair when one person only had lugaw. Ambag reads the receipt on your device, lets you tap who "
+              "had what, and shows who pays whom, with service charge and Senior or PWD discounts worked out.",
+         points=["Receipts are read on your device, never uploaded", "Shares add up to the centavo"],
+         stack="JavaScript, Tesseract OCR", runs="Web, desktop and phone",
+         shots=[("ambag.webp", "A sample bill split between four people, with who pays whom beside the receipt")]),
     dict(id="para", group="Commute", name="Para PH", layout="map", repo=None,
          line="Commute directions for Metro Manila.",
          goal="Jeepney and bus routes mostly live in people's heads. Para finds the quickest trip across 853 jeepney, bus and "
@@ -160,9 +174,9 @@ MOCKS = {"GISA": GISA, "SAHOG": SAHOG, "DAHON": DAHON}
 # each chapter: a full-bleed colour band (jeepney paint), one flagship shown large, the rest as cards
 CHAPTERS = [
     dict(id="study", n="01", name="Study", color="#fbda26", dark="#7a5e00", sticker="Plain Markdown",
-         premise="Highlights, sources and notes get lost between apps. These keep them together, as plain Markdown on your own computer."),
+         premise="Answers, highlights, sources and notes get lost between apps. These keep them on your own computer, most of them as plain Markdown."),
     dict(id="money", n="02", name="Money", color="#b3f426", dark="#3a6600", sticker="To the centavo",
-         premise="Budget advice rarely starts from a Filipino payslip. This one does, down to the centavo."),
+         premise="Budget advice rarely starts from a Filipino payslip, or a Filipino receipt. These do, down to the centavo."),
     dict(id="commute", n="03", name="Commute", color="#e4572c", dark="#b03a12", sticker="Para po!",
          premise="Jeepney routes live in people's heads, and transit news is spread over a dozen sites."),
     dict(id="habits", n="04", name="Habits", color="#ff9ecf", dark="#a8326b", sticker="Don't break the chain",
@@ -180,6 +194,8 @@ CARD_SHOT = {"sticky": ("sticky.webp", "fit")}
 # the projects that run in a browser are embedded on the page; the rest are desktop apps
 APPS = {
     "surplus": dict(src="apps/surplus/", label="Run Surplus here", note="The real app with example numbers. What you type stays in this browser."),
+    "anyo": dict(src="apps/anyo/", label="Try Anyo", note="The real app with made-up answers. Your changes stay in this browser."),
+    "ambag": dict(src="apps/ambag/", label="Split a sample bill", note="The real app. Bills and receipt photos stay in this browser."),
     "gallery": dict(src="apps/idea-gallery/", label="Try Idea Gallery", note="The real front end on a demo vault. Changes stay in this tab."),
     "news": dict(src="apps/news/", label="Read this edition", note="The edition of 19 December 2026, as News Provider built it."),
 }
@@ -237,7 +253,7 @@ def source(p):
     if p["repo"]:
         return (f'<a class="gh mono" href="{GH}/{p["repo"]}" aria-label="{e(p["name"])} on GitHub">GitHub '
                 f'<span aria-hidden="true">↗</span></a>')
-    return '<span class="chip mono">Source private · in development</span>'
+    return f'<span class="chip mono">Source private{" · in development" if "in development" in p["runs"] else ""}</span>'
 
 
 def note(p):
@@ -416,8 +432,8 @@ def marquee():
 
 # ---------------------------------------------------------------- the system map: which app reads which
 MAP_NODES = {  # id: (x, y)
-    "adobo": (130, 140), "library": (345, 140), "gallery": (130, 410), "sticky": (345, 410), "vault": (237, 275),
-    "surplus": (605, 140), "para": (585, 360), "news": (610, 430),
+    "adobo": (130, 140), "library": (345, 140), "gallery": (130, 410), "sticky": (345, 410), "vault": (237, 275), "anyo": (237, 465),
+    "surplus": (605, 140), "ambag": (570, 215), "para": (585, 360), "news": (610, 430),
     "jarvis": (875, 275), "habits": (1065, 140), "greeter": (1065, 410),
 }
 MAP_EDGES = [("adobo", "vault", ""), ("library", "vault", ""), ("gallery", "vault", ""), ("sticky", "vault", ""),
@@ -447,7 +463,7 @@ def sysmap():
         else:
             p = names[nid]
             label, c, href = p["name"], color(p), f"#{nid}"
-        w = round(len(label) * 8.2 + 46)
+        w = max(98, round(len(label) * 8.2 + 46))
         inner = (f'<rect x="{x - w / 2:.0f}" y="{y - 20}" width="{w}" height="40" rx="20"/>'
                  f'<circle cx="{x - w / 2 + 20:.0f}" cy="{y}" r="5"/>'
                  f'<text x="{x - w / 2 + 34:.0f}" y="{y + 5}">{e(label)}</text>')
@@ -458,8 +474,8 @@ def sysmap():
             nodes.append(f'<g class="{cls}" data-id="{nid}" style="--c: {c}; --i: {i}">{inner}</g>')
     labels = "".join(f'<text class="mlabel" x="{x}" y="{y}" style="--c: {CH[n]["color"]}">{CH[n]["n"]} {n.upper()}</text>'
                      for n, x, y in MAP_LABELS)
-    aside = '<text class="mnote" x="735" y="402">these two work alone,</text><text class="mnote" x="735" y="430">for now</text>'
-    return f"""<svg viewBox="0 0 1200 500" role="group" aria-label="How the ten projects connect: Adobo Suite, Library, Idea Gallery and Smart Sticky Note share one Markdown vault; Jarvis reads Surplus Planner and Habit Tracker; Personal Greeter reads Jarvis and Habit Tracker; Para PH and News Provider stand alone">
+    aside = '<text class="mnote" x="735" y="402">no line? it works alone,</text><text class="mnote" x="735" y="430">for now</text>'
+    return f"""<svg viewBox="0 0 1200 500" role="group" aria-label="How the twelve projects connect: Adobo Suite, Library, Idea Gallery and Smart Sticky Note share one Markdown vault; Jarvis reads Surplus Planner and Habit Tracker; Personal Greeter reads Jarvis and Habit Tracker; Anyo, Ambag, Para PH and News Provider stand alone">
           {labels}{"".join(edges)}{"".join(nodes)}{aside}
         </svg>"""
 

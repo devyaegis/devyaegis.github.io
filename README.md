@@ -1,11 +1,14 @@
 # devyaegis.github.io
 
-Portfolio of Gabriel Cascolan: ten software projects for studying, money, commuting and daily habits.
+Portfolio of Gabriel Cascolan: twelve software projects for studying, money, commuting and daily habits.
 Live at https://devyaegis.github.io.
 
 A static page with no build step on the server. `index.html` is generated from `page.html` and the
 project list in `build.py` (`python build.py`; needs Pillow to read image sizes). Screenshots in `img/`
 use demo data only.
+
+Ambag and Anyo run on the page from copies in `apps/`. `node apps/sync.mjs` refreshes them from their own repos,
+checked out beside this one. Neither has a server: Anyo's demo keeps its forms in the visitor's browser (`apps/anyo/demo.js`).
 
 The Para PH section runs Para's routing engine in the browser (`para.js`): the shortest-trip search
 of its AWS Lambda, ported to JavaScript, on the Lambda's network of 853 jeepney, bus and UV Express
