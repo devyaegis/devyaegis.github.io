@@ -175,7 +175,7 @@ MOCKS = {"GISA": GISA, "SAHOG": SAHOG, "DAHON": DAHON}
 CHAPTERS = [
     dict(id="study", n="01", name="Study", color="#8fc2b9", dark="#006996", sticker="Plain Markdown",
          premise="Answers, highlights, sources and notes get lost between apps. These keep them on your own computer, most of them as plain Markdown."),
-    dict(id="money", n="02", name="Money", color="#e0dcd3", dark="#006996", sticker="To the centavo",
+    dict(id="money", n="02", name="Money", color="#f7e6bc", dark="#006996", sticker="To the centavo",
          premise="Budget advice rarely starts from a Filipino payslip, or a Filipino receipt. These do, down to the centavo."),
     dict(id="commute", n="03", name="Commute", color="#0699ba", dark="#006996", sticker="Para po!",
          premise="Jeepney routes live in people's heads, and transit news is spread over a dozen sites."),
@@ -467,7 +467,7 @@ def work():
 
 def marquee():
     words = ["Local-first", "Open source", "Made in the Philippines", "Plain files"]
-    stickers = [("₱ to the centavo", "#8fc2b9", -8), ("51 jeepney routes", "#20a4b0", 6), ("37-day streak", "#ffffff", -5), ("Runs on your PC", "#e0dcd3", 7)]
+    stickers = [("₱ to the centavo", "#8fc2b9", -8), ("51 jeepney routes", "#20a4b0", 6), ("37-day streak", "#ffffff", -5), ("Runs on your PC", "#f7e6bc", 7)]
     run = "".join(f'<span class="marquee__w">{w}</span><b class="sticker" style="--c: {c}; --r: {r}deg">{t}</b>'
                   for w, (t, c, r) in zip(words, stickers))
     return f'<div class="marquee__run">{run}</div><div class="marquee__run">{run}</div>'

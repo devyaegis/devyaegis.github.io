@@ -10,7 +10,7 @@
 <meta property="og:description" content="Twelve projects for studying, money, commuting and daily habits.">
 <meta property="og:image" content="https://devyaegis.github.io/share.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.svg?v=2" type="image/svg+xml">
 <meta name="theme-color" content="#006996">
 <link rel="canonical" href="https://devyaegis.github.io/">
 <meta name="site-kind" content="software">
@@ -25,14 +25,14 @@
 <link rel="stylesheet" href="assets/layout/layout.css">
 <link rel="stylesheet" href="assets/icons/icon.css">
 <link rel="stylesheet" href="assets/vendor/leaflet/leaflet.css">
-<link rel="stylesheet" href="site.css?v=433f7f8d">
+<link rel="stylesheet" href="site.css?v=ee0a97f2">
 <link rel="preconnect" href="https://tile.openstreetmap.org" crossorigin>
 <style>
 :root {
-  --p-bg: #ffffff; --p-surface: #eeebe5; --p-ink: #003049; --p-muted: #466779;
-  --p-accent: #0699ba; --p-accent-ink: #003049; --p-action: #006996; --p-action-ink: #f3f1ec;
-  --p-inv-bg: #006996; --p-inv-surface: #005c84; --p-inv-ink: #e0dcd3; --p-inv-muted: #f3f1ec;
-  --p-inv-accent: #8fc2b9; --p-inv-accent-ink: #003049; --p-inv-action: #e0dcd3; --p-inv-action-ink: #003049;
+  --p-bg: #ffffff; --p-surface: #fbf3df; --p-ink: #003049; --p-muted: #466779;
+  --p-accent: #0699ba; --p-accent-ink: #003049; --p-action: #006996; --p-action-ink: #fdf6e6;
+  --p-inv-bg: #006996; --p-inv-surface: #005c84; --p-inv-ink: #f7e6bc; --p-inv-muted: #fdf6e6;
+  --p-inv-accent: #8fc2b9; --p-inv-accent-ink: #003049; --p-inv-action: #f7e6bc; --p-inv-action-ink: #003049;
   --font-display: "Urbanist", system-ui, sans-serif;
   --font-text: "Urbanist", system-ui, sans-serif;
   --font-mono: "Geist Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
@@ -54,7 +54,7 @@
 .hcard__row { display: flex; justify-content: space-between; align-items: baseline; font: 500 14px/1.3 var(--font-text); }
 .hcard__row span { color: #466779; font-weight: 400; font-size: 13px; }
 .hcard__grid { display: grid; grid-template-columns: repeat(18, 1fr); grid-auto-flow: column; grid-template-rows: repeat(7, 1fr); gap: 3px; margin-top: 12px; }
-.hcard__grid i { aspect-ratio: 1; border-radius: 2px; background: #e9e6df; }
+.hcard__grid i { aspect-ratio: 1; border-radius: 2px; background: #f3ead2; }
 .hcard__grid i[data-l="1"] { background: #cfe4e0; } .hcard__grid i[data-l="2"] { background: #8fc2b9; }
 .hcard__grid i[data-l="3"] { background: #20a4b0; } .hcard__grid i[data-l="4"] { background: #006996; }
 .hero__proof { font-size: var(--t-small); color: var(--muted); }
@@ -70,10 +70,10 @@
 .app-mock { padding: 28px 32px; text-align: left; overflow: hidden; font: 400 14px/1.7 var(--font-mono); }
 .app-mock pre { margin: 0; font: inherit; white-space: pre-wrap; }
 .app-mock__bar { margin: 0 0 20px; font: 400 13px/1 var(--font-mono); color: var(--muted); }
-.app-mock--term, .app-mock--code { background: #00263a; color: #eeebe5; }
+.app-mock--term, .app-mock--code { background: #00263a; color: #fbf3df; }
 .app-mock .t-p, .app-mock .t-k { color: var(--p-accent); }
 .app-mock .t-s { color: #8fc2b9; }
-.app-mock--tree { background: #f3f1ec; color: #003049; }
+.app-mock--tree { background: #fdf6e6; color: #003049; }
 .app-mock--tree .app-mock__bar { color: #466779; }
 .app-mock--tree dl { display: grid; grid-template-columns: max-content 1fr; gap: 12px 28px; margin: 0; }
 .app-mock--tree dt { font-weight: 500; }
@@ -154,12 +154,12 @@
 <header class="nav nav--centre ground-inverse">
   <div class="wrap nav__bar">
     <a class="skip-link" href="#top">Skip to content</a>
-    <a class="nav__logo" href="#top"><svg class="gc" viewBox="0 0 94 100" width="32" height="34" aria-hidden="true"><path fill="#e0dcd3" d="M94 0H50A50 50 0 0 0 50 100H53V74H50A24 24 0 0 1 50 26H94z"/><path fill="#8fc2b9" d="M58 100V62a18 18 0 0 1 36 0V100z"/></svg><span class="nm">Gabriel<br>Cascolan</span></a>
+    <a class="nav__logo" href="#top"><svg class="gc" viewBox="0 0 94 100" width="32" height="34" aria-hidden="true"><path fill="#f7e6bc" d="M94 0H50A50 50 0 0 0 50 100H53V74H50A24 24 0 0 1 50 26H94z"/><path fill="#8fc2b9" d="M58 100V62a18 18 0 0 1 36 0V100z"/></svg><span class="nm">Gabriel<br>Cascolan</span></a>
     <nav class="nav__links" aria-label="Main">
       <div class="nav__item"><a class="nav__link" href="#about">About</a></div>
       <div class="nav__item"><a class="nav__link" href="#work" data-nav="work"><i class="dot" style="--ch: #ffffff"></i>Work</a></div>
       <div class="nav__item"><a class="nav__link" href="#study" data-nav="study"><i class="dot" style="--ch: #8fc2b9"></i>Study</a></div>
-      <div class="nav__item"><a class="nav__link" href="#money" data-nav="money"><i class="dot" style="--ch: #e0dcd3"></i>Money</a></div>
+      <div class="nav__item"><a class="nav__link" href="#money" data-nav="money"><i class="dot" style="--ch: #f7e6bc"></i>Money</a></div>
       <div class="nav__item"><a class="nav__link" href="#commute" data-nav="commute"><i class="dot" style="--ch: #0699ba"></i>Commute</a></div>
       <div class="nav__item"><a class="nav__link" href="#habits" data-nav="habits"><i class="dot" style="--ch: #20a4b0"></i>Habits</a></div>
     </nav>
@@ -182,7 +182,7 @@
         <svg class="hz__links" aria-hidden="true"></svg>
         <h1 id="hero-h">I study how Filipinos live, then build the tools they're missing.</h1>
           <a class="hz__tag hz__tag--study" href="#study" style="--ch: #8fc2b9; --k: 0" data-tag><svg class="hz__cur" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 2l15 6-6.5 2.2L8 17z"/></svg><span>Study</span></a>
-          <a class="hz__tag hz__tag--money" href="#money" style="--ch: #e0dcd3; --k: 1" data-tag><svg class="hz__cur" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 2l15 6-6.5 2.2L8 17z"/></svg><span>Money</span></a>
+          <a class="hz__tag hz__tag--money" href="#money" style="--ch: #f7e6bc; --k: 1" data-tag><svg class="hz__cur" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 2l15 6-6.5 2.2L8 17z"/></svg><span>Money</span></a>
           <a class="hz__tag hz__tag--commute" href="#commute" style="--ch: #0699ba; --k: 2" data-tag><svg class="hz__cur" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 2l15 6-6.5 2.2L8 17z"/></svg><span>Commute</span></a>
           <a class="hz__tag hz__tag--habits" href="#habits" style="--ch: #20a4b0; --k: 3" data-tag><svg class="hz__cur" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 2l15 6-6.5 2.2L8 17z"/></svg><span>Habits</span></a>
           <a class="hz__tag hz__tag--work" href="#work" style="--ch: #ffffff; --k: 4" data-tag><svg class="hz__cur" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 2l15 6-6.5 2.2L8 17z"/></svg><span>Work</span></a>
@@ -248,14 +248,14 @@
         <p class="sec-head__p">Point at a project to see what it reads and what reads it. Every project below links back here.</p>
       </div>
       <div class="sysmap__scroll"><svg viewBox="0 0 1200 500" role="group" aria-label="How the twelve projects connect: Adobo Suite, Library, Idea Gallery and Smart Sticky Note share one Markdown vault; Jarvis reads Surplus Planner and Habit Tracker; Personal Greeter reads Jarvis and Habit Tracker; Anyo, Ambag, Para PH and News Provider stand alone">
-          <text class="mlabel" x="60" y="70" style="--c: #8fc2b9">01 STUDY</text><text class="mlabel" x="520" y="70" style="--c: #e0dcd3">02 MONEY</text><text class="mlabel" x="500" y="310" style="--c: #0699ba">03 COMMUTE</text><text class="mlabel" x="990" y="70" style="--c: #20a4b0">04 HABITS</text><g class="medge" data-a="adobo" data-b="vault" style="--c: #8fc2b9; --i: 0"><path class="medge__base" pathLength="1" d="M130 140Q159 227 237 275"/><path class="medge__flow" pathLength="1" d="M130 140Q159 227 237 275"/></g><g class="medge" data-a="library" data-b="vault" style="--c: #8fc2b9; --i: 1"><path class="medge__base" pathLength="1" d="M345 140Q267 188 237 275"/><path class="medge__flow" pathLength="1" d="M345 140Q267 188 237 275"/></g><g class="medge" data-a="gallery" data-b="vault" style="--c: #8fc2b9; --i: 2"><path class="medge__base" pathLength="1" d="M130 410Q208 362 237 275"/><path class="medge__flow" pathLength="1" d="M130 410Q208 362 237 275"/></g><g class="medge" data-a="sticky" data-b="vault" style="--c: #8fc2b9; --i: 3"><path class="medge__base" pathLength="1" d="M345 410Q315 323 237 275"/><path class="medge__flow" pathLength="1" d="M345 410Q315 323 237 275"/></g><g class="medge" data-a="surplus" data-b="jarvis" style="--c: #e0dcd3; --i: 4"><path class="medge__base" pathLength="1" d="M605 140Q716 256 875 275"/><path class="medge__flow" pathLength="1" d="M605 140Q716 256 875 275"/><text class="medge__label" x="728" y="236">money</text></g><g class="medge" data-a="habits" data-b="jarvis" style="--c: #20a4b0; --i: 5"><path class="medge__base" pathLength="1" d="M1065 140Q946 173 875 275"/><path class="medge__flow" pathLength="1" d="M1065 140Q946 173 875 275"/><text class="medge__label" x="958" y="194">habits</text></g><g class="medge" data-a="jarvis" data-b="greeter" style="--c: #20a4b0; --i: 6"><path class="medge__base" pathLength="1" d="M875 275Q946 377 1065 410"/><path class="medge__flow" pathLength="1" d="M875 275Q946 377 1065 410"/><text class="medge__label" x="958" y="364">agenda</text></g><g class="medge" data-a="habits" data-b="greeter" style="--c: #20a4b0; --i: 7"><path class="medge__base" pathLength="1" d="M1065 140Q979 275 1065 410"/><path class="medge__flow" pathLength="1" d="M1065 140Q979 275 1065 410"/><text class="medge__label" x="1022" y="279">streaks</text></g><a class="mnode" href="#adobo" data-id="adobo" style="--c: #8fc2b9; --i: 0"><rect x="62" y="120" width="136" height="40" rx="20"/><circle cx="82" cy="140" r="5"/><text x="96" y="145">Adobo Suite</text></a><a class="mnode" href="#library" data-id="library" style="--c: #8fc2b9; --i: 1"><rect x="294" y="120" width="103" height="40" rx="20"/><circle cx="314" cy="140" r="5"/><text x="328" y="145">Library</text></a><a class="mnode" href="#gallery" data-id="gallery" style="--c: #8fc2b9; --i: 2"><rect x="58" y="390" width="144" height="40" rx="20"/><circle cx="78" cy="410" r="5"/><text x="92" y="415">Idea Gallery</text></a><a class="mnode" href="#sticky" data-id="sticky" style="--c: #8fc2b9; --i: 3"><rect x="252" y="390" width="185" height="40" rx="20"/><circle cx="272" cy="410" r="5"/><text x="286" y="415">Smart Sticky Note</text></a><g class="mnode mnode--hub" data-id="vault" style="--c: #8fc2b9; --i: 4"><rect x="156" y="255" width="161" height="40" rx="20"/><circle cx="176" cy="275" r="5"/><text x="190" y="280">Markdown vault</text></g><a class="mnode" href="#anyo" data-id="anyo" style="--c: #8fc2b9; --i: 5"><rect x="188" y="445" width="98" height="40" rx="20"/><circle cx="208" cy="465" r="5"/><text x="222" y="470">Anyo</text></a><a class="mnode" href="#surplus" data-id="surplus" style="--c: #e0dcd3; --i: 6"><rect x="520" y="120" width="169" height="40" rx="20"/><circle cx="540" cy="140" r="5"/><text x="554" y="145">Surplus Planner</text></a><a class="mnode" href="#ambag" data-id="ambag" style="--c: #e0dcd3; --i: 7"><rect x="521" y="195" width="98" height="40" rx="20"/><circle cx="541" cy="215" r="5"/><text x="555" y="220">Ambag</text></a><a class="mnode" href="#para" data-id="para" style="--c: #0699ba; --i: 8"><rect x="534" y="340" width="103" height="40" rx="20"/><circle cx="554" cy="360" r="5"/><text x="568" y="365">Para PH</text></a><a class="mnode" href="#news" data-id="news" style="--c: #0699ba; --i: 9"><rect x="534" y="410" width="153" height="40" rx="20"/><circle cx="554" cy="430" r="5"/><text x="568" y="435">News Provider</text></a><a class="mnode" href="#jarvis" data-id="jarvis" style="--c: #20a4b0; --i: 10"><rect x="826" y="255" width="98" height="40" rx="20"/><circle cx="846" cy="275" r="5"/><text x="860" y="280">Jarvis</text></a><a class="mnode" href="#habits" data-id="habits" style="--c: #20a4b0; --i: 11"><rect x="988" y="120" width="153" height="40" rx="20"/><circle cx="1008" cy="140" r="5"/><text x="1022" y="145">Habit Tracker</text></a><a class="mnode" href="#greeter" data-id="greeter" style="--c: #20a4b0; --i: 12"><rect x="976" y="390" width="177" height="40" rx="20"/><circle cx="996" cy="410" r="5"/><text x="1010" y="415">Personal Greeter</text></a><text class="mnote" x="735" y="402">no line? it works alone,</text><text class="mnote" x="735" y="430">for now</text>
+          <text class="mlabel" x="60" y="70" style="--c: #8fc2b9">01 STUDY</text><text class="mlabel" x="520" y="70" style="--c: #f7e6bc">02 MONEY</text><text class="mlabel" x="500" y="310" style="--c: #0699ba">03 COMMUTE</text><text class="mlabel" x="990" y="70" style="--c: #20a4b0">04 HABITS</text><g class="medge" data-a="adobo" data-b="vault" style="--c: #8fc2b9; --i: 0"><path class="medge__base" pathLength="1" d="M130 140Q159 227 237 275"/><path class="medge__flow" pathLength="1" d="M130 140Q159 227 237 275"/></g><g class="medge" data-a="library" data-b="vault" style="--c: #8fc2b9; --i: 1"><path class="medge__base" pathLength="1" d="M345 140Q267 188 237 275"/><path class="medge__flow" pathLength="1" d="M345 140Q267 188 237 275"/></g><g class="medge" data-a="gallery" data-b="vault" style="--c: #8fc2b9; --i: 2"><path class="medge__base" pathLength="1" d="M130 410Q208 362 237 275"/><path class="medge__flow" pathLength="1" d="M130 410Q208 362 237 275"/></g><g class="medge" data-a="sticky" data-b="vault" style="--c: #8fc2b9; --i: 3"><path class="medge__base" pathLength="1" d="M345 410Q315 323 237 275"/><path class="medge__flow" pathLength="1" d="M345 410Q315 323 237 275"/></g><g class="medge" data-a="surplus" data-b="jarvis" style="--c: #f7e6bc; --i: 4"><path class="medge__base" pathLength="1" d="M605 140Q716 256 875 275"/><path class="medge__flow" pathLength="1" d="M605 140Q716 256 875 275"/><text class="medge__label" x="728" y="236">money</text></g><g class="medge" data-a="habits" data-b="jarvis" style="--c: #20a4b0; --i: 5"><path class="medge__base" pathLength="1" d="M1065 140Q946 173 875 275"/><path class="medge__flow" pathLength="1" d="M1065 140Q946 173 875 275"/><text class="medge__label" x="958" y="194">habits</text></g><g class="medge" data-a="jarvis" data-b="greeter" style="--c: #20a4b0; --i: 6"><path class="medge__base" pathLength="1" d="M875 275Q946 377 1065 410"/><path class="medge__flow" pathLength="1" d="M875 275Q946 377 1065 410"/><text class="medge__label" x="958" y="364">agenda</text></g><g class="medge" data-a="habits" data-b="greeter" style="--c: #20a4b0; --i: 7"><path class="medge__base" pathLength="1" d="M1065 140Q979 275 1065 410"/><path class="medge__flow" pathLength="1" d="M1065 140Q979 275 1065 410"/><text class="medge__label" x="1022" y="279">streaks</text></g><a class="mnode" href="#adobo" data-id="adobo" style="--c: #8fc2b9; --i: 0"><rect x="62" y="120" width="136" height="40" rx="20"/><circle cx="82" cy="140" r="5"/><text x="96" y="145">Adobo Suite</text></a><a class="mnode" href="#library" data-id="library" style="--c: #8fc2b9; --i: 1"><rect x="294" y="120" width="103" height="40" rx="20"/><circle cx="314" cy="140" r="5"/><text x="328" y="145">Library</text></a><a class="mnode" href="#gallery" data-id="gallery" style="--c: #8fc2b9; --i: 2"><rect x="58" y="390" width="144" height="40" rx="20"/><circle cx="78" cy="410" r="5"/><text x="92" y="415">Idea Gallery</text></a><a class="mnode" href="#sticky" data-id="sticky" style="--c: #8fc2b9; --i: 3"><rect x="252" y="390" width="185" height="40" rx="20"/><circle cx="272" cy="410" r="5"/><text x="286" y="415">Smart Sticky Note</text></a><g class="mnode mnode--hub" data-id="vault" style="--c: #8fc2b9; --i: 4"><rect x="156" y="255" width="161" height="40" rx="20"/><circle cx="176" cy="275" r="5"/><text x="190" y="280">Markdown vault</text></g><a class="mnode" href="#anyo" data-id="anyo" style="--c: #8fc2b9; --i: 5"><rect x="188" y="445" width="98" height="40" rx="20"/><circle cx="208" cy="465" r="5"/><text x="222" y="470">Anyo</text></a><a class="mnode" href="#surplus" data-id="surplus" style="--c: #f7e6bc; --i: 6"><rect x="520" y="120" width="169" height="40" rx="20"/><circle cx="540" cy="140" r="5"/><text x="554" y="145">Surplus Planner</text></a><a class="mnode" href="#ambag" data-id="ambag" style="--c: #f7e6bc; --i: 7"><rect x="521" y="195" width="98" height="40" rx="20"/><circle cx="541" cy="215" r="5"/><text x="555" y="220">Ambag</text></a><a class="mnode" href="#para" data-id="para" style="--c: #0699ba; --i: 8"><rect x="534" y="340" width="103" height="40" rx="20"/><circle cx="554" cy="360" r="5"/><text x="568" y="365">Para PH</text></a><a class="mnode" href="#news" data-id="news" style="--c: #0699ba; --i: 9"><rect x="534" y="410" width="153" height="40" rx="20"/><circle cx="554" cy="430" r="5"/><text x="568" y="435">News Provider</text></a><a class="mnode" href="#jarvis" data-id="jarvis" style="--c: #20a4b0; --i: 10"><rect x="826" y="255" width="98" height="40" rx="20"/><circle cx="846" cy="275" r="5"/><text x="860" y="280">Jarvis</text></a><a class="mnode" href="#habits" data-id="habits" style="--c: #20a4b0; --i: 11"><rect x="988" y="120" width="153" height="40" rx="20"/><circle cx="1008" cy="140" r="5"/><text x="1022" y="145">Habit Tracker</text></a><a class="mnode" href="#greeter" data-id="greeter" style="--c: #20a4b0; --i: 12"><rect x="976" y="390" width="177" height="40" rx="20"/><circle cx="996" cy="410" r="5"/><text x="1010" y="415">Personal Greeter</text></a><text class="mnote" x="735" y="402">no line? it works alone,</text><text class="mnote" x="735" y="430">for now</text>
         </svg></div>
       <p class="sysmap__hint mono" aria-hidden="true">Swipe to see all four →</p>
     </div>
   </section>
 
   <section class="sec marquee dome" aria-label="Local-first, open source, made in the Philippines">
-    <div class="marquee__track" aria-hidden="true"><div class="marquee__run"><span class="marquee__w">Local-first</span><b class="sticker" style="--c: #8fc2b9; --r: -8deg">₱ to the centavo</b><span class="marquee__w">Open source</span><b class="sticker" style="--c: #20a4b0; --r: 6deg">51 jeepney routes</b><span class="marquee__w">Made in the Philippines</span><b class="sticker" style="--c: #ffffff; --r: -5deg">37-day streak</b><span class="marquee__w">Plain files</span><b class="sticker" style="--c: #e0dcd3; --r: 7deg">Runs on your PC</b></div><div class="marquee__run"><span class="marquee__w">Local-first</span><b class="sticker" style="--c: #8fc2b9; --r: -8deg">₱ to the centavo</b><span class="marquee__w">Open source</span><b class="sticker" style="--c: #20a4b0; --r: 6deg">51 jeepney routes</b><span class="marquee__w">Made in the Philippines</span><b class="sticker" style="--c: #ffffff; --r: -5deg">37-day streak</b><span class="marquee__w">Plain files</span><b class="sticker" style="--c: #e0dcd3; --r: 7deg">Runs on your PC</b></div></div>
+    <div class="marquee__track" aria-hidden="true"><div class="marquee__run"><span class="marquee__w">Local-first</span><b class="sticker" style="--c: #8fc2b9; --r: -8deg">₱ to the centavo</b><span class="marquee__w">Open source</span><b class="sticker" style="--c: #20a4b0; --r: 6deg">51 jeepney routes</b><span class="marquee__w">Made in the Philippines</span><b class="sticker" style="--c: #ffffff; --r: -5deg">37-day streak</b><span class="marquee__w">Plain files</span><b class="sticker" style="--c: #f7e6bc; --r: 7deg">Runs on your PC</b></div><div class="marquee__run"><span class="marquee__w">Local-first</span><b class="sticker" style="--c: #8fc2b9; --r: -8deg">₱ to the centavo</b><span class="marquee__w">Open source</span><b class="sticker" style="--c: #20a4b0; --r: 6deg">51 jeepney routes</b><span class="marquee__w">Made in the Philippines</span><b class="sticker" style="--c: #ffffff; --r: -5deg">37-day streak</b><span class="marquee__w">Plain files</span><b class="sticker" style="--c: #f7e6bc; --r: 7deg">Runs on your PC</b></div></div>
   </section>
 
   <section class="sec chapter" id="study" data-chapter="study" style="--ch: #8fc2b9; --chd: #006996" aria-labelledby="study-h">
@@ -375,7 +375,7 @@ Notes folder: ~/Vault/Sources
         </article></div>
     </div>
   </section>
-  <section class="sec chapter" id="money" data-chapter="money" style="--ch: #e0dcd3; --chd: #006996" aria-labelledby="money-h">
+  <section class="sec chapter" id="money" data-chapter="money" style="--ch: #f7e6bc; --chd: #006996" aria-labelledby="money-h">
     <div class="wrap">
       <div class="chapter__panel" data-in>
         <div class="chapter__top"><span class="mono">+02</span><h2 id="money-h">Money</h2><span class="mono">2 projects</span></div>
@@ -386,7 +386,7 @@ Notes folder: ~/Vault/Sources
       </div>
     </div>
   </section>
-  <section class="sec proj proj--split" id="surplus" data-chapter="money" data-node style="--ch: #e0dcd3; --chd: #006996" aria-labelledby="surplus-h">
+  <section class="sec proj proj--split" id="surplus" data-chapter="money" data-node style="--ch: #f7e6bc; --chd: #006996" aria-labelledby="surplus-h">
     <div class="wrap">
       <div class="proj-head">
         <div class="proj-head__main">
@@ -412,7 +412,7 @@ Notes folder: ~/Vault/Sources
   <section class="sec cards cards--1" data-chapter="money" aria-label="More money projects">
     <div class="wrap">
       <p class="eyebrow"><i></i>Also in money</p>
-      <div class="cards__grid"><article class="pcard" id="ambag" style="--ch: #e0dcd3; --chd: #006996; --i: 0" data-in aria-labelledby="ambag-h">
+      <div class="cards__grid"><article class="pcard" id="ambag" style="--ch: #f7e6bc; --chd: #006996; --i: 0" data-in aria-labelledby="ambag-h">
           <div class="pcard__tray"><img src="img/ambag.webp" alt="A sample bill split between four people, with who pays whom beside the receipt" width="1200" height="750" loading="lazy"><button class="pcard__try" type="button" data-app="apps/ambag/" data-title="Ambag" data-note="The real app. Bills and receipt photos stay in this browser."><span class="run__play" aria-hidden="true"></span>Split a sample bill</button></div>
           <div class="pcard__body">
             <div class="pcard__title"><i class="pcard__icon" aria-hidden="true"></i><h3 id="ambag-h">Ambag</h3><p class="pcard__cat"><i></i>Money · 07/12</p></div>
@@ -506,7 +506,7 @@ Notes folder: ~/Vault/Sources
           <p class="proj__goal">Cloud assistants keep your calendar, money and habits on someone else&#x27;s server. Jarvis runs a small local model that can only act through a fixed list of tools you can read.</p>
           <ul class="proj__points"><li>Agenda, to-dos and Google Calendar sync</li><li>Money answers from Surplus, habits from Habit Tracker</li><li>Locked-down containers with an allowlist proxy</li></ul>
           <p class="meta mono">Python · Ollama · Docker · Qt <span aria-hidden="true">—</span> Linux</p>
-          <div class="cxs" aria-label="How Jarvis connects"><a class="cx" href="#surplus" style="--ch: #e0dcd3; --chd: #006996"><i aria-hidden="true"></i><span class="cx__v">Reads</span> Surplus Planner</a><a class="cx" href="#habits" style="--ch: #20a4b0; --chd: #006996"><i aria-hidden="true"></i><span class="cx__v">Reads</span> Habit Tracker</a><a class="cx" href="#greeter" style="--ch: #20a4b0; --chd: #006996"><i aria-hidden="true"></i><span class="cx__v">Read by</span> Personal Greeter</a><a class="cx cx--map" href="#map" data-focus="jarvis">Find it on the map <span aria-hidden="true">↑</span></a></div>
+          <div class="cxs" aria-label="How Jarvis connects"><a class="cx" href="#surplus" style="--ch: #f7e6bc; --chd: #006996"><i aria-hidden="true"></i><span class="cx__v">Reads</span> Surplus Planner</a><a class="cx" href="#habits" style="--ch: #20a4b0; --chd: #006996"><i aria-hidden="true"></i><span class="cx__v">Reads</span> Habit Tracker</a><a class="cx" href="#greeter" style="--ch: #20a4b0; --chd: #006996"><i aria-hidden="true"></i><span class="cx__v">Read by</span> Personal Greeter</a><a class="cx cx--map" href="#map" data-focus="jarvis">Find it on the map <span aria-hidden="true">↑</span></a></div>
         </div>
         <div class="frame frame--photo shot shot--bleed tilt span-7 start-6" data-in>
           <img class="frame__img" src="img/jarvis.webp" alt="The Tools view running the seven-day agenda without the AI" width="1200" height="750" loading="lazy">
@@ -555,7 +555,7 @@ Notes folder: ~/Vault/Sources
     <div class="closing__links">
       <div class="grid">
         <div class="span-4 stack-4">
-          <a class="nav__logo" href="#top"><svg class="gc" viewBox="0 0 94 100" width="32" height="34" aria-hidden="true"><path fill="#e0dcd3" d="M94 0H50A50 50 0 0 0 50 100H53V74H50A24 24 0 0 1 50 26H94z"/><path fill="#8fc2b9" d="M58 100V62a18 18 0 0 1 36 0V100z"/></svg><span class="nm">Gabriel<br>Cascolan</span></a>
+          <a class="nav__logo" href="#top"><svg class="gc" viewBox="0 0 94 100" width="32" height="34" aria-hidden="true"><path fill="#f7e6bc" d="M94 0H50A50 50 0 0 0 50 100H53V74H50A24 24 0 0 1 50 26H94z"/><path fill="#8fc2b9" d="M58 100V62a18 18 0 0 1 36 0V100z"/></svg><span class="nm">Gabriel<br>Cascolan</span></a>
           <p class="footer__lede">Sociologist and analyst building software about people and technology.</p>
         </div>
         <div class="span-2 footer__col"><h3>Study</h3><ul><li><a href="#adobo">Adobo Suite</a></li><li><a href="#library">Library</a></li><li><a href="#gallery">Idea Gallery</a></li><li><a href="#sticky">Smart Sticky Note</a></li><li><a href="#anyo">Anyo</a></li></ul></div><div class="span-2 footer__col"><h3>Money and commute</h3><ul><li><a href="#surplus">Surplus Planner</a></li><li><a href="#ambag">Ambag</a></li><li><a href="#para">Para PH</a></li><li><a href="#news">News Provider</a></li></ul></div><div class="span-2 footer__col"><h3>Habits</h3><ul><li><a href="#jarvis">Jarvis</a></li><li><a href="#habits">Habit Tracker</a></li><li><a href="#greeter">Personal Greeter</a></li></ul></div>

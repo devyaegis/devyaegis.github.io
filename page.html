@@ -10,7 +10,7 @@
 <meta property="og:description" content="Twelve projects for studying, money, commuting and daily habits.">
 <meta property="og:image" content="https://devyaegis.github.io/share.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.svg?v=2" type="image/svg+xml">
 <meta name="theme-color" content="#006996">
 <link rel="canonical" href="https://devyaegis.github.io/">
 <meta name="site-kind" content="software">
@@ -29,10 +29,10 @@
 <link rel="preconnect" href="https://tile.openstreetmap.org" crossorigin>
 <style>
 :root {
-  --p-bg: #ffffff; --p-surface: #eeebe5; --p-ink: #003049; --p-muted: #466779;
-  --p-accent: #0699ba; --p-accent-ink: #003049; --p-action: #006996; --p-action-ink: #f3f1ec;
-  --p-inv-bg: #006996; --p-inv-surface: #005c84; --p-inv-ink: #e0dcd3; --p-inv-muted: #f3f1ec;
-  --p-inv-accent: #8fc2b9; --p-inv-accent-ink: #003049; --p-inv-action: #e0dcd3; --p-inv-action-ink: #003049;
+  --p-bg: #ffffff; --p-surface: #fbf3df; --p-ink: #003049; --p-muted: #466779;
+  --p-accent: #0699ba; --p-accent-ink: #003049; --p-action: #006996; --p-action-ink: #fdf6e6;
+  --p-inv-bg: #006996; --p-inv-surface: #005c84; --p-inv-ink: #f7e6bc; --p-inv-muted: #fdf6e6;
+  --p-inv-accent: #8fc2b9; --p-inv-accent-ink: #003049; --p-inv-action: #f7e6bc; --p-inv-action-ink: #003049;
   --font-display: "Urbanist", system-ui, sans-serif;
   --font-text: "Urbanist", system-ui, sans-serif;
   --font-mono: "Geist Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
@@ -54,7 +54,7 @@
 .hcard__row { display: flex; justify-content: space-between; align-items: baseline; font: 500 14px/1.3 var(--font-text); }
 .hcard__row span { color: #466779; font-weight: 400; font-size: 13px; }
 .hcard__grid { display: grid; grid-template-columns: repeat(18, 1fr); grid-auto-flow: column; grid-template-rows: repeat(7, 1fr); gap: 3px; margin-top: 12px; }
-.hcard__grid i { aspect-ratio: 1; border-radius: 2px; background: #e9e6df; }
+.hcard__grid i { aspect-ratio: 1; border-radius: 2px; background: #f3ead2; }
 .hcard__grid i[data-l="1"] { background: #cfe4e0; } .hcard__grid i[data-l="2"] { background: #8fc2b9; }
 .hcard__grid i[data-l="3"] { background: #20a4b0; } .hcard__grid i[data-l="4"] { background: #006996; }
 .hero__proof { font-size: var(--t-small); color: var(--muted); }
@@ -70,10 +70,10 @@
 .app-mock { padding: 28px 32px; text-align: left; overflow: hidden; font: 400 14px/1.7 var(--font-mono); }
 .app-mock pre { margin: 0; font: inherit; white-space: pre-wrap; }
 .app-mock__bar { margin: 0 0 20px; font: 400 13px/1 var(--font-mono); color: var(--muted); }
-.app-mock--term, .app-mock--code { background: #00263a; color: #eeebe5; }
+.app-mock--term, .app-mock--code { background: #00263a; color: #fbf3df; }
 .app-mock .t-p, .app-mock .t-k { color: var(--p-accent); }
 .app-mock .t-s { color: #8fc2b9; }
-.app-mock--tree { background: #f3f1ec; color: #003049; }
+.app-mock--tree { background: #fdf6e6; color: #003049; }
 .app-mock--tree .app-mock__bar { color: #466779; }
 .app-mock--tree dl { display: grid; grid-template-columns: max-content 1fr; gap: 12px 28px; margin: 0; }
 .app-mock--tree dt { font-weight: 500; }
@@ -154,12 +154,12 @@
 <header class="nav nav--centre ground-inverse">
   <div class="wrap nav__bar">
     <a class="skip-link" href="#top">Skip to content</a>
-    <a class="nav__logo" href="#top"><svg class="gc" viewBox="0 0 94 100" width="32" height="34" aria-hidden="true"><path fill="#e0dcd3" d="M94 0H50A50 50 0 0 0 50 100H53V74H50A24 24 0 0 1 50 26H94z"/><path fill="#8fc2b9" d="M58 100V62a18 18 0 0 1 36 0V100z"/></svg><span class="nm">Gabriel<br>Cascolan</span></a>
+    <a class="nav__logo" href="#top"><svg class="gc" viewBox="0 0 94 100" width="32" height="34" aria-hidden="true"><path fill="#f7e6bc" d="M94 0H50A50 50 0 0 0 50 100H53V74H50A24 24 0 0 1 50 26H94z"/><path fill="#8fc2b9" d="M58 100V62a18 18 0 0 1 36 0V100z"/></svg><span class="nm">Gabriel<br>Cascolan</span></a>
     <nav class="nav__links" aria-label="Main">
       <div class="nav__item"><a class="nav__link" href="#about">About</a></div>
       <div class="nav__item"><a class="nav__link" href="#work" data-nav="work"><i class="dot" style="--ch: #ffffff"></i>Work</a></div>
       <div class="nav__item"><a class="nav__link" href="#study" data-nav="study"><i class="dot" style="--ch: #8fc2b9"></i>Study</a></div>
-      <div class="nav__item"><a class="nav__link" href="#money" data-nav="money"><i class="dot" style="--ch: #e0dcd3"></i>Money</a></div>
+      <div class="nav__item"><a class="nav__link" href="#money" data-nav="money"><i class="dot" style="--ch: #f7e6bc"></i>Money</a></div>
       <div class="nav__item"><a class="nav__link" href="#commute" data-nav="commute"><i class="dot" style="--ch: #0699ba"></i>Commute</a></div>
       <div class="nav__item"><a class="nav__link" href="#habits" data-nav="habits"><i class="dot" style="--ch: #20a4b0"></i>Habits</a></div>
     </nav>
@@ -182,7 +182,7 @@
         <svg class="hz__links" aria-hidden="true"></svg>
         <h1 id="hero-h">I study how Filipinos live, then build the tools they're missing.</h1>
           <a class="hz__tag hz__tag--study" href="#study" style="--ch: #8fc2b9; --k: 0" data-tag><svg class="hz__cur" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 2l15 6-6.5 2.2L8 17z"/></svg><span>Study</span></a>
-          <a class="hz__tag hz__tag--money" href="#money" style="--ch: #e0dcd3; --k: 1" data-tag><svg class="hz__cur" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 2l15 6-6.5 2.2L8 17z"/></svg><span>Money</span></a>
+          <a class="hz__tag hz__tag--money" href="#money" style="--ch: #f7e6bc; --k: 1" data-tag><svg class="hz__cur" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 2l15 6-6.5 2.2L8 17z"/></svg><span>Money</span></a>
           <a class="hz__tag hz__tag--commute" href="#commute" style="--ch: #0699ba; --k: 2" data-tag><svg class="hz__cur" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 2l15 6-6.5 2.2L8 17z"/></svg><span>Commute</span></a>
           <a class="hz__tag hz__tag--habits" href="#habits" style="--ch: #20a4b0; --k: 3" data-tag><svg class="hz__cur" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 2l15 6-6.5 2.2L8 17z"/></svg><span>Habits</span></a>
           <a class="hz__tag hz__tag--work" href="#work" style="--ch: #ffffff; --k: 4" data-tag><svg class="hz__cur" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 2l15 6-6.5 2.2L8 17z"/></svg><span>Work</span></a>
@@ -244,7 +244,7 @@
     <div class="closing__links">
       <div class="grid">
         <div class="span-4 stack-4">
-          <a class="nav__logo" href="#top"><svg class="gc" viewBox="0 0 94 100" width="32" height="34" aria-hidden="true"><path fill="#e0dcd3" d="M94 0H50A50 50 0 0 0 50 100H53V74H50A24 24 0 0 1 50 26H94z"/><path fill="#8fc2b9" d="M58 100V62a18 18 0 0 1 36 0V100z"/></svg><span class="nm">Gabriel<br>Cascolan</span></a>
+          <a class="nav__logo" href="#top"><svg class="gc" viewBox="0 0 94 100" width="32" height="34" aria-hidden="true"><path fill="#f7e6bc" d="M94 0H50A50 50 0 0 0 50 100H53V74H50A24 24 0 0 1 50 26H94z"/><path fill="#8fc2b9" d="M58 100V62a18 18 0 0 1 36 0V100z"/></svg><span class="nm">Gabriel<br>Cascolan</span></a>
           <p class="footer__lede">Sociologist and analyst building software about people and technology.</p>
         </div>
         <!--FOOTCOLS-->
