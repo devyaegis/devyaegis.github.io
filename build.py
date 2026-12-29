@@ -184,7 +184,7 @@ CHAPTERS = [
 ]
 # portfolios of paid work, each on its own page in its own folder; add a dict to add a card
 WORK = [
-    dict(id="motorist", name="Motorist", role="Media Campaign Management Executive", place="Singapore", when="Nov 2025 to Dec 2026",
+    dict(id="motorist", name="Motorist", role="Media Campaign Management Executive", place="Singapore", when="Nov 2025 to Dec 2026", color="#e0121c",
          line="One job title. Six jobs.",
          goal="I ran media campaigns at Motorist, and the role grew to cover reporting, car data, client pitches, training guides "
               "and AI prompts. This portfolio walks through all six, with the playbook I wrote for my successor.",
