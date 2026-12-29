@@ -11,13 +11,13 @@
 <meta property="og:image" content="https://devyaegis.github.io/share.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<meta name="theme-color" content="#204c39">
+<meta name="theme-color" content="#006996">
 <link rel="canonical" href="https://devyaegis.github.io/">
 <meta name="site-kind" content="software">
 <meta name="page-type" content="software">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fira+Sans+Condensed:wght@600;700;800&family=Urbanist:wght@400..700&family=Caveat:wght@500..700&family=Geist+Mono:wght@400..500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400..700&family=Geist+Mono:wght@400..500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/system.css">
 <link rel="stylesheet" href="assets/ui/cards.css">
 <link rel="stylesheet" href="assets/motion/motion.css">
@@ -25,21 +25,21 @@
 <link rel="stylesheet" href="assets/layout/layout.css">
 <link rel="stylesheet" href="assets/icons/icon.css">
 <link rel="stylesheet" href="assets/vendor/leaflet/leaflet.css">
-<link rel="stylesheet" href="site.css?v=5f4a96e5">
+<link rel="stylesheet" href="site.css?v=433f7f8d">
 <link rel="preconnect" href="https://tile.openstreetmap.org" crossorigin>
 <style>
 :root {
-  --p-bg: #f5eed6; --p-surface: #ece3c4; --p-ink: #03200c; --p-muted: #56665a;
-  --p-accent: #e4572c; --p-accent-ink: #ffffff; --p-action: #03200c; --p-action-ink: #f5eed6;
-  --p-inv-bg: #204c39; --p-inv-surface: #1a3f2f; --p-inv-ink: #f5eed6; --p-inv-muted: #b8c4ad;
-  --p-inv-accent: #b3f426; --p-inv-accent-ink: #03200c; --p-inv-action: #f5eed6; --p-inv-action-ink: #03200c;
-  --font-display: "Fira Sans Condensed", "Arial Narrow", system-ui, sans-serif;
+  --p-bg: #ffffff; --p-surface: #eeebe5; --p-ink: #003049; --p-muted: #466779;
+  --p-accent: #0699ba; --p-accent-ink: #003049; --p-action: #006996; --p-action-ink: #f3f1ec;
+  --p-inv-bg: #006996; --p-inv-surface: #005c84; --p-inv-ink: #e0dcd3; --p-inv-muted: #f3f1ec;
+  --p-inv-accent: #8fc2b9; --p-inv-accent-ink: #003049; --p-inv-action: #e0dcd3; --p-inv-action-ink: #003049;
+  --font-display: "Urbanist", system-ui, sans-serif;
   --font-text: "Urbanist", system-ui, sans-serif;
   --font-mono: "Geist Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
-  --display-weight: 800;
+  --display-weight: 700;
   --display-tracking: -0.015em;
   --display-tracking-xl: -0.04em;
-  --font-hand: "Caveat", "Segoe Print", cursive;
+  --font-hand: "Urbanist", system-ui, sans-serif;
 }
 </style>
 <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
@@ -50,13 +50,13 @@
 <link rel="modulepreload" href="assets/moments/lib.js">
 <link rel="modulepreload" href="assets/moments/word-highlight/moment.js">
 <style>
-.hcard { background: #fff; color: #16181a; border-radius: 12px; padding: 16px; box-shadow: 0 0 0 1px rgb(0 0 0 / .06), 0 14px 32px -18px rgb(0 0 0 / .45); }
+.hcard { background: #fff; color: #003049; border-radius: 12px; padding: 16px; box-shadow: 0 0 0 1px rgb(0 0 0 / .06), 0 14px 32px -18px rgb(0 0 0 / .45); }
 .hcard__row { display: flex; justify-content: space-between; align-items: baseline; font: 500 14px/1.3 var(--font-text); }
-.hcard__row span { color: #4d554e; font-weight: 400; font-size: 13px; }
+.hcard__row span { color: #466779; font-weight: 400; font-size: 13px; }
 .hcard__grid { display: grid; grid-template-columns: repeat(18, 1fr); grid-auto-flow: column; grid-template-rows: repeat(7, 1fr); gap: 3px; margin-top: 12px; }
-.hcard__grid i { aspect-ratio: 1; border-radius: 2px; background: #e8ebe6; }
-.hcard__grid i[data-l="1"] { background: #b9e3a0; } .hcard__grid i[data-l="2"] { background: #7cc95a; }
-.hcard__grid i[data-l="3"] { background: #3f9a2e; } .hcard__grid i[data-l="4"] { background: #1f6a1a; }
+.hcard__grid i { aspect-ratio: 1; border-radius: 2px; background: #e9e6df; }
+.hcard__grid i[data-l="1"] { background: #cfe4e0; } .hcard__grid i[data-l="2"] { background: #8fc2b9; }
+.hcard__grid i[data-l="3"] { background: #20a4b0; } .hcard__grid i[data-l="4"] { background: #006996; }
 .hero__proof { font-size: var(--t-small); color: var(--muted); }
 
 /* the secondary button on the dark ground: an ink outline so it stands off the page */
@@ -70,15 +70,15 @@
 .app-mock { padding: 28px 32px; text-align: left; overflow: hidden; font: 400 14px/1.7 var(--font-mono); }
 .app-mock pre { margin: 0; font: inherit; white-space: pre-wrap; }
 .app-mock__bar { margin: 0 0 20px; font: 400 13px/1 var(--font-mono); color: var(--muted); }
-.app-mock--term, .app-mock--code { background: #0b170c; color: #e6ebe4; }
+.app-mock--term, .app-mock--code { background: #00263a; color: #eeebe5; }
 .app-mock .t-p, .app-mock .t-k { color: var(--p-accent); }
-.app-mock .t-s { color: #b8c4b4; }
-.app-mock--tree { background: #f4f5f2; color: #16181a; }
-.app-mock--tree .app-mock__bar { color: #5c665d; }
+.app-mock .t-s { color: #8fc2b9; }
+.app-mock--tree { background: #f3f1ec; color: #003049; }
+.app-mock--tree .app-mock__bar { color: #466779; }
 .app-mock--tree dl { display: grid; grid-template-columns: max-content 1fr; gap: 12px 28px; margin: 0; }
 .app-mock--tree dt { font-weight: 500; }
-.app-mock--tree dt.in { padding-left: 22px; color: #3c463d; }
-.app-mock--tree dd { margin: 0; color: #4f5a50; font-family: var(--font-text); font-size: 15px; }
+.app-mock--tree dt.in { padding-left: 22px; color: #2b4f62; }
+.app-mock--tree dd { margin: 0; color: #466779; font-family: var(--font-text); font-size: 15px; }
 
 /* Para PH: the planner beside its map */
 .para-side { gap: var(--s-4); }
@@ -100,8 +100,8 @@
 .para-key li { display: inline-flex; align-items: center; gap: 8px; }
 .para-key i { display: inline-block; width: 18px; height: 5px; border-radius: 3px; }
 .para-key .k-jeep { background: #1f6a1a; } .para-key .k-bus { background: #b0601c; } .para-key .k-uv { background: #2b6693; }
-.para-key .k-rail { height: 7px; background: #03200c; }
-.para-key .k-walk { height: 3px; background: radial-gradient(circle, #03200c 1.3px, transparent 1.6px) 0 50% / 6px 3px repeat-x; }
+.para-key .k-rail { height: 7px; background: #003049; }
+.para-key .k-walk { height: 3px; background: radial-gradient(circle, #003049 1.3px, transparent 1.6px) 0 50% / 6px 3px repeat-x; }
 .para-status { margin: 0; min-height: 1.5em; color: var(--muted); font-size: var(--t-small); }
 .para-trips { position: absolute; z-index: 1; top: 12px; left: 12px; display: grid; align-content: start; gap: var(--s-2);
   width: min(320px, 52%); max-height: calc(100% - 24px); overflow: auto; margin: 0; padding: var(--s-2); list-style: none;
@@ -120,16 +120,16 @@
 .para-map { position: relative; z-index: 0; isolation: isolate; height: 100%; min-height: 560px; overflow: hidden;
   border: 1px solid var(--line); border-radius: var(--r-lg); background: #f0f0ee; font: inherit; }
 .para-map__still { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; }
-.para-map .leaflet-control-attribution { margin: 0 8px 8px 0; padding: 2px 8px; border-radius: 6px; background: #fff; color: #3d463e; font-size: 11px; }
-.para-map .leaflet-control-attribution a { color: #0f1f10; text-decoration: underline; }
+.para-map .leaflet-control-attribution { margin: 0 8px 8px 0; padding: 2px 8px; border-radius: 6px; background: #fff; color: #466779; font-size: 11px; }
+.para-map .leaflet-control-attribution a { color: #003049; text-decoration: underline; }
 .para-map .leaflet-tile-pane { filter: grayscale(1) contrast(.88) brightness(1.04); }
 .para-map canvas { max-width: none; }
 .para-map .leaflet-control-zoom { margin: 12px 12px 0 0; }
 .para-map .leaflet-top.leaflet-left { left: auto; right: 0; }
 .para-pin span { display: inline-block; transform: translate(-50%, calc(-100% - 6px)); padding: 5px 9px; border-radius: 999px;
-  background: #0f1f10; color: #fff; font: 600 12px/1 var(--font-text); white-space: nowrap; box-shadow: 0 4px 10px -4px rgb(0 0 0 / .5); }
+  background: #003049; color: #fff; font: 600 12px/1 var(--font-text); white-space: nowrap; box-shadow: 0 4px 10px -4px rgb(0 0 0 / .5); }
 .para-pin span::after { content: ""; position: absolute; left: 50%; bottom: -6px; width: 2px; height: 6px; margin-left: -1px; background: inherit; }
-.para-pin--to span { background: #1f6a1a; }
+.para-pin--to span { background: #006996; }
 @media (max-width: 1023px) {
   .para-side, .para-mapwrap { grid-column: 1 / -1; }
   .para-mapwrap { margin-top: var(--s-6); }
@@ -148,20 +148,20 @@
 </head>
 <body>
 <!-- type: software (a personal portfolio of the software Gabriel built)
-     look: cream canvas, forest hero/map/close on domes, condensed caps (Fira Sans Condensed), Urbanist text,
-     chunky two-part buttons, one colour per chapter, connection chips on every project
+     look: GC brand. White and sand canvas, deep blue hero/map/close on domes, Urbanist throughout,
+     pill buttons, the doorway mark and wave pattern, one colour per chapter, connection chips on every project
      moments: word-highlight in #about -->
 <header class="nav nav--centre ground-inverse">
   <div class="wrap nav__bar">
     <a class="skip-link" href="#top">Skip to content</a>
-    <a class="nav__logo" href="#top"><span class="mark" data-mark="arc" aria-hidden="true"></span><span>Gabriel<span class="nav__surname"> Cascolan</span></span></a>
+    <a class="nav__logo" href="#top"><svg class="gc" viewBox="0 0 94 100" width="32" height="34" aria-hidden="true"><path fill="#e0dcd3" d="M94 0H50A50 50 0 0 0 50 100H53V74H50A24 24 0 0 1 50 26H94z"/><path fill="#8fc2b9" d="M58 100V62a18 18 0 0 1 36 0V100z"/></svg><span class="nm">Gabriel<br>Cascolan</span></a>
     <nav class="nav__links" aria-label="Main">
       <div class="nav__item"><a class="nav__link" href="#about">About</a></div>
-      <div class="nav__item"><a class="nav__link" href="#work" data-nav="work"><i class="dot" style="--ch: #8fd0ff"></i>Work</a></div>
-      <div class="nav__item"><a class="nav__link" href="#study" data-nav="study"><i class="dot" style="--ch: #fbda26"></i>Study</a></div>
-      <div class="nav__item"><a class="nav__link" href="#money" data-nav="money"><i class="dot" style="--ch: #b3f426"></i>Money</a></div>
-      <div class="nav__item"><a class="nav__link" href="#commute" data-nav="commute"><i class="dot" style="--ch: #e4572c"></i>Commute</a></div>
-      <div class="nav__item"><a class="nav__link" href="#habits" data-nav="habits"><i class="dot" style="--ch: #ff9ecf"></i>Habits</a></div>
+      <div class="nav__item"><a class="nav__link" href="#work" data-nav="work"><i class="dot" style="--ch: #ffffff"></i>Work</a></div>
+      <div class="nav__item"><a class="nav__link" href="#study" data-nav="study"><i class="dot" style="--ch: #8fc2b9"></i>Study</a></div>
+      <div class="nav__item"><a class="nav__link" href="#money" data-nav="money"><i class="dot" style="--ch: #e0dcd3"></i>Money</a></div>
+      <div class="nav__item"><a class="nav__link" href="#commute" data-nav="commute"><i class="dot" style="--ch: #0699ba"></i>Commute</a></div>
+      <div class="nav__item"><a class="nav__link" href="#habits" data-nav="habits"><i class="dot" style="--ch: #20a4b0"></i>Habits</a></div>
     </nav>
     <div class="nav__actions">
       <a class="nav__link" href="https://github.com/devyaegis">GitHub</a>
@@ -181,11 +181,11 @@
       <div class="hz__title">
         <svg class="hz__links" aria-hidden="true"></svg>
         <h1 id="hero-h">I study how Filipinos live, then build the tools they're missing.</h1>
-          <a class="hz__tag hz__tag--study" href="#study" style="--ch: #fbda26; --k: 0" data-tag><svg class="hz__cur" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 2l15 6-6.5 2.2L8 17z"/></svg><span>Study</span></a>
-          <a class="hz__tag hz__tag--money" href="#money" style="--ch: #b3f426; --k: 1" data-tag><svg class="hz__cur" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 2l15 6-6.5 2.2L8 17z"/></svg><span>Money</span></a>
-          <a class="hz__tag hz__tag--commute" href="#commute" style="--ch: #e4572c; --k: 2" data-tag><svg class="hz__cur" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 2l15 6-6.5 2.2L8 17z"/></svg><span>Commute</span></a>
-          <a class="hz__tag hz__tag--habits" href="#habits" style="--ch: #ff9ecf; --k: 3" data-tag><svg class="hz__cur" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 2l15 6-6.5 2.2L8 17z"/></svg><span>Habits</span></a>
-          <a class="hz__tag hz__tag--work" href="#work" style="--ch: #8fd0ff; --k: 4" data-tag><svg class="hz__cur" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 2l15 6-6.5 2.2L8 17z"/></svg><span>Work</span></a>
+          <a class="hz__tag hz__tag--study" href="#study" style="--ch: #8fc2b9; --k: 0" data-tag><svg class="hz__cur" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 2l15 6-6.5 2.2L8 17z"/></svg><span>Study</span></a>
+          <a class="hz__tag hz__tag--money" href="#money" style="--ch: #e0dcd3; --k: 1" data-tag><svg class="hz__cur" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 2l15 6-6.5 2.2L8 17z"/></svg><span>Money</span></a>
+          <a class="hz__tag hz__tag--commute" href="#commute" style="--ch: #0699ba; --k: 2" data-tag><svg class="hz__cur" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 2l15 6-6.5 2.2L8 17z"/></svg><span>Commute</span></a>
+          <a class="hz__tag hz__tag--habits" href="#habits" style="--ch: #20a4b0; --k: 3" data-tag><svg class="hz__cur" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 2l15 6-6.5 2.2L8 17z"/></svg><span>Habits</span></a>
+          <a class="hz__tag hz__tag--work" href="#work" style="--ch: #ffffff; --k: 4" data-tag><svg class="hz__cur" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 2l15 6-6.5 2.2L8 17z"/></svg><span>Work</span></a>
       </div>
       <div class="hz__foot">
         <p class="hz__lead">I'm Gabriel Cascolan. Twelve projects for how people study, spend, commute and keep habits, nine of them open source, and six you can use right on this page.</p>
@@ -225,7 +225,7 @@
             <div class="pcard__title"><i class="pcard__icon" aria-hidden="true"></i><h3 id="motorist-h">Motorist</h3><p class="pcard__cat"><i></i>Singapore</p></div>
             <p class="pcard__line">One job title. Six jobs.</p>
             <p class="pcard__goal">I ran media campaigns at Motorist, and the role grew to cover reporting, car data, client pitches, training guides and AI prompts. This portfolio walks through all six, with the playbook I wrote for my successor.</p>
-            <p class="meta mono">MEDIA CAMPAIGN MANAGEMENT EXECUTIVE <span aria-hidden="true">—</span> NOV 2025 TO DEC 2026</p>
+            <p class="meta mono">Media Campaign Management Executive <span aria-hidden="true">—</span> Nov 2025 to Dec 2026</p>
             <div class="pcard__links"><a class="btn btn--primary" href="motorist/">Open the Motorist portfolio<span class="btn__end" aria-hidden="true"><svg class="m-arrow" viewBox="0 0 12 12"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></span></a></div>
           </div>
         </article><article class="pcard" id="gigil" style="--i: 1; --ch: #ff1fa9" data-in aria-labelledby="gigil-h">
@@ -234,7 +234,7 @@
             <div class="pcard__title"><i class="pcard__icon" aria-hidden="true"></i><h3 id="gigil-h">GIGIL</h3><p class="pcard__cat"><i></i>Philippines</p></div>
             <p class="pcard__line">Everyone was talking. I was listening.</p>
             <p class="pcard__goal">I interned at GIGIL, an ad agency, where I made over 60 trend scans, along with campaign reports and strategy research. This portfolio shows how I tracked trends, listened on Meltwater and studied Times Square for Jollibee.</p>
-            <p class="meta mono">SOCIAL ANALYTICS INTERN <span aria-hidden="true">—</span> 2025</p>
+            <p class="meta mono">Social Analytics Intern <span aria-hidden="true">—</span> 2025</p>
             <div class="pcard__links"><a class="btn btn--primary" href="gigil/">Open the GIGIL portfolio<span class="btn__end" aria-hidden="true"><svg class="m-arrow" viewBox="0 0 12 12"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></span></a></div>
           </div>
         </article></div>
@@ -248,17 +248,17 @@
         <p class="sec-head__p">Point at a project to see what it reads and what reads it. Every project below links back here.</p>
       </div>
       <div class="sysmap__scroll"><svg viewBox="0 0 1200 500" role="group" aria-label="How the twelve projects connect: Adobo Suite, Library, Idea Gallery and Smart Sticky Note share one Markdown vault; Jarvis reads Surplus Planner and Habit Tracker; Personal Greeter reads Jarvis and Habit Tracker; Anyo, Ambag, Para PH and News Provider stand alone">
-          <text class="mlabel" x="60" y="70" style="--c: #fbda26">01 STUDY</text><text class="mlabel" x="520" y="70" style="--c: #b3f426">02 MONEY</text><text class="mlabel" x="500" y="310" style="--c: #e4572c">03 COMMUTE</text><text class="mlabel" x="990" y="70" style="--c: #ff9ecf">04 HABITS</text><g class="medge" data-a="adobo" data-b="vault" style="--c: #fbda26; --i: 0"><path class="medge__base" pathLength="1" d="M130 140Q159 227 237 275"/><path class="medge__flow" pathLength="1" d="M130 140Q159 227 237 275"/></g><g class="medge" data-a="library" data-b="vault" style="--c: #fbda26; --i: 1"><path class="medge__base" pathLength="1" d="M345 140Q267 188 237 275"/><path class="medge__flow" pathLength="1" d="M345 140Q267 188 237 275"/></g><g class="medge" data-a="gallery" data-b="vault" style="--c: #fbda26; --i: 2"><path class="medge__base" pathLength="1" d="M130 410Q208 362 237 275"/><path class="medge__flow" pathLength="1" d="M130 410Q208 362 237 275"/></g><g class="medge" data-a="sticky" data-b="vault" style="--c: #fbda26; --i: 3"><path class="medge__base" pathLength="1" d="M345 410Q315 323 237 275"/><path class="medge__flow" pathLength="1" d="M345 410Q315 323 237 275"/></g><g class="medge" data-a="surplus" data-b="jarvis" style="--c: #b3f426; --i: 4"><path class="medge__base" pathLength="1" d="M605 140Q716 256 875 275"/><path class="medge__flow" pathLength="1" d="M605 140Q716 256 875 275"/><text class="medge__label" x="728" y="236">money</text></g><g class="medge" data-a="habits" data-b="jarvis" style="--c: #ff9ecf; --i: 5"><path class="medge__base" pathLength="1" d="M1065 140Q946 173 875 275"/><path class="medge__flow" pathLength="1" d="M1065 140Q946 173 875 275"/><text class="medge__label" x="958" y="194">habits</text></g><g class="medge" data-a="jarvis" data-b="greeter" style="--c: #ff9ecf; --i: 6"><path class="medge__base" pathLength="1" d="M875 275Q946 377 1065 410"/><path class="medge__flow" pathLength="1" d="M875 275Q946 377 1065 410"/><text class="medge__label" x="958" y="364">agenda</text></g><g class="medge" data-a="habits" data-b="greeter" style="--c: #ff9ecf; --i: 7"><path class="medge__base" pathLength="1" d="M1065 140Q979 275 1065 410"/><path class="medge__flow" pathLength="1" d="M1065 140Q979 275 1065 410"/><text class="medge__label" x="1022" y="279">streaks</text></g><a class="mnode" href="#adobo" data-id="adobo" style="--c: #fbda26; --i: 0"><rect x="62" y="120" width="136" height="40" rx="20"/><circle cx="82" cy="140" r="5"/><text x="96" y="145">Adobo Suite</text></a><a class="mnode" href="#library" data-id="library" style="--c: #fbda26; --i: 1"><rect x="294" y="120" width="103" height="40" rx="20"/><circle cx="314" cy="140" r="5"/><text x="328" y="145">Library</text></a><a class="mnode" href="#gallery" data-id="gallery" style="--c: #fbda26; --i: 2"><rect x="58" y="390" width="144" height="40" rx="20"/><circle cx="78" cy="410" r="5"/><text x="92" y="415">Idea Gallery</text></a><a class="mnode" href="#sticky" data-id="sticky" style="--c: #fbda26; --i: 3"><rect x="252" y="390" width="185" height="40" rx="20"/><circle cx="272" cy="410" r="5"/><text x="286" y="415">Smart Sticky Note</text></a><g class="mnode mnode--hub" data-id="vault" style="--c: #fbda26; --i: 4"><rect x="156" y="255" width="161" height="40" rx="20"/><circle cx="176" cy="275" r="5"/><text x="190" y="280">Markdown vault</text></g><a class="mnode" href="#anyo" data-id="anyo" style="--c: #fbda26; --i: 5"><rect x="188" y="445" width="98" height="40" rx="20"/><circle cx="208" cy="465" r="5"/><text x="222" y="470">Anyo</text></a><a class="mnode" href="#surplus" data-id="surplus" style="--c: #b3f426; --i: 6"><rect x="520" y="120" width="169" height="40" rx="20"/><circle cx="540" cy="140" r="5"/><text x="554" y="145">Surplus Planner</text></a><a class="mnode" href="#ambag" data-id="ambag" style="--c: #b3f426; --i: 7"><rect x="521" y="195" width="98" height="40" rx="20"/><circle cx="541" cy="215" r="5"/><text x="555" y="220">Ambag</text></a><a class="mnode" href="#para" data-id="para" style="--c: #e4572c; --i: 8"><rect x="534" y="340" width="103" height="40" rx="20"/><circle cx="554" cy="360" r="5"/><text x="568" y="365">Para PH</text></a><a class="mnode" href="#news" data-id="news" style="--c: #e4572c; --i: 9"><rect x="534" y="410" width="153" height="40" rx="20"/><circle cx="554" cy="430" r="5"/><text x="568" y="435">News Provider</text></a><a class="mnode" href="#jarvis" data-id="jarvis" style="--c: #ff9ecf; --i: 10"><rect x="826" y="255" width="98" height="40" rx="20"/><circle cx="846" cy="275" r="5"/><text x="860" y="280">Jarvis</text></a><a class="mnode" href="#habits" data-id="habits" style="--c: #ff9ecf; --i: 11"><rect x="988" y="120" width="153" height="40" rx="20"/><circle cx="1008" cy="140" r="5"/><text x="1022" y="145">Habit Tracker</text></a><a class="mnode" href="#greeter" data-id="greeter" style="--c: #ff9ecf; --i: 12"><rect x="976" y="390" width="177" height="40" rx="20"/><circle cx="996" cy="410" r="5"/><text x="1010" y="415">Personal Greeter</text></a><text class="mnote" x="735" y="402">no line? it works alone,</text><text class="mnote" x="735" y="430">for now</text>
+          <text class="mlabel" x="60" y="70" style="--c: #8fc2b9">01 STUDY</text><text class="mlabel" x="520" y="70" style="--c: #e0dcd3">02 MONEY</text><text class="mlabel" x="500" y="310" style="--c: #0699ba">03 COMMUTE</text><text class="mlabel" x="990" y="70" style="--c: #20a4b0">04 HABITS</text><g class="medge" data-a="adobo" data-b="vault" style="--c: #8fc2b9; --i: 0"><path class="medge__base" pathLength="1" d="M130 140Q159 227 237 275"/><path class="medge__flow" pathLength="1" d="M130 140Q159 227 237 275"/></g><g class="medge" data-a="library" data-b="vault" style="--c: #8fc2b9; --i: 1"><path class="medge__base" pathLength="1" d="M345 140Q267 188 237 275"/><path class="medge__flow" pathLength="1" d="M345 140Q267 188 237 275"/></g><g class="medge" data-a="gallery" data-b="vault" style="--c: #8fc2b9; --i: 2"><path class="medge__base" pathLength="1" d="M130 410Q208 362 237 275"/><path class="medge__flow" pathLength="1" d="M130 410Q208 362 237 275"/></g><g class="medge" data-a="sticky" data-b="vault" style="--c: #8fc2b9; --i: 3"><path class="medge__base" pathLength="1" d="M345 410Q315 323 237 275"/><path class="medge__flow" pathLength="1" d="M345 410Q315 323 237 275"/></g><g class="medge" data-a="surplus" data-b="jarvis" style="--c: #e0dcd3; --i: 4"><path class="medge__base" pathLength="1" d="M605 140Q716 256 875 275"/><path class="medge__flow" pathLength="1" d="M605 140Q716 256 875 275"/><text class="medge__label" x="728" y="236">money</text></g><g class="medge" data-a="habits" data-b="jarvis" style="--c: #20a4b0; --i: 5"><path class="medge__base" pathLength="1" d="M1065 140Q946 173 875 275"/><path class="medge__flow" pathLength="1" d="M1065 140Q946 173 875 275"/><text class="medge__label" x="958" y="194">habits</text></g><g class="medge" data-a="jarvis" data-b="greeter" style="--c: #20a4b0; --i: 6"><path class="medge__base" pathLength="1" d="M875 275Q946 377 1065 410"/><path class="medge__flow" pathLength="1" d="M875 275Q946 377 1065 410"/><text class="medge__label" x="958" y="364">agenda</text></g><g class="medge" data-a="habits" data-b="greeter" style="--c: #20a4b0; --i: 7"><path class="medge__base" pathLength="1" d="M1065 140Q979 275 1065 410"/><path class="medge__flow" pathLength="1" d="M1065 140Q979 275 1065 410"/><text class="medge__label" x="1022" y="279">streaks</text></g><a class="mnode" href="#adobo" data-id="adobo" style="--c: #8fc2b9; --i: 0"><rect x="62" y="120" width="136" height="40" rx="20"/><circle cx="82" cy="140" r="5"/><text x="96" y="145">Adobo Suite</text></a><a class="mnode" href="#library" data-id="library" style="--c: #8fc2b9; --i: 1"><rect x="294" y="120" width="103" height="40" rx="20"/><circle cx="314" cy="140" r="5"/><text x="328" y="145">Library</text></a><a class="mnode" href="#gallery" data-id="gallery" style="--c: #8fc2b9; --i: 2"><rect x="58" y="390" width="144" height="40" rx="20"/><circle cx="78" cy="410" r="5"/><text x="92" y="415">Idea Gallery</text></a><a class="mnode" href="#sticky" data-id="sticky" style="--c: #8fc2b9; --i: 3"><rect x="252" y="390" width="185" height="40" rx="20"/><circle cx="272" cy="410" r="5"/><text x="286" y="415">Smart Sticky Note</text></a><g class="mnode mnode--hub" data-id="vault" style="--c: #8fc2b9; --i: 4"><rect x="156" y="255" width="161" height="40" rx="20"/><circle cx="176" cy="275" r="5"/><text x="190" y="280">Markdown vault</text></g><a class="mnode" href="#anyo" data-id="anyo" style="--c: #8fc2b9; --i: 5"><rect x="188" y="445" width="98" height="40" rx="20"/><circle cx="208" cy="465" r="5"/><text x="222" y="470">Anyo</text></a><a class="mnode" href="#surplus" data-id="surplus" style="--c: #e0dcd3; --i: 6"><rect x="520" y="120" width="169" height="40" rx="20"/><circle cx="540" cy="140" r="5"/><text x="554" y="145">Surplus Planner</text></a><a class="mnode" href="#ambag" data-id="ambag" style="--c: #e0dcd3; --i: 7"><rect x="521" y="195" width="98" height="40" rx="20"/><circle cx="541" cy="215" r="5"/><text x="555" y="220">Ambag</text></a><a class="mnode" href="#para" data-id="para" style="--c: #0699ba; --i: 8"><rect x="534" y="340" width="103" height="40" rx="20"/><circle cx="554" cy="360" r="5"/><text x="568" y="365">Para PH</text></a><a class="mnode" href="#news" data-id="news" style="--c: #0699ba; --i: 9"><rect x="534" y="410" width="153" height="40" rx="20"/><circle cx="554" cy="430" r="5"/><text x="568" y="435">News Provider</text></a><a class="mnode" href="#jarvis" data-id="jarvis" style="--c: #20a4b0; --i: 10"><rect x="826" y="255" width="98" height="40" rx="20"/><circle cx="846" cy="275" r="5"/><text x="860" y="280">Jarvis</text></a><a class="mnode" href="#habits" data-id="habits" style="--c: #20a4b0; --i: 11"><rect x="988" y="120" width="153" height="40" rx="20"/><circle cx="1008" cy="140" r="5"/><text x="1022" y="145">Habit Tracker</text></a><a class="mnode" href="#greeter" data-id="greeter" style="--c: #20a4b0; --i: 12"><rect x="976" y="390" width="177" height="40" rx="20"/><circle cx="996" cy="410" r="5"/><text x="1010" y="415">Personal Greeter</text></a><text class="mnote" x="735" y="402">no line? it works alone,</text><text class="mnote" x="735" y="430">for now</text>
         </svg></div>
       <p class="sysmap__hint mono" aria-hidden="true">Swipe to see all four →</p>
     </div>
   </section>
 
   <section class="sec marquee dome" aria-label="Local-first, open source, made in the Philippines">
-    <div class="marquee__track" aria-hidden="true"><div class="marquee__run"><span class="marquee__w">Local-first</span><b class="sticker" style="--c: #fbda26; --r: -8deg">₱ to the centavo</b><span class="marquee__w">Open source</span><b class="sticker" style="--c: #ff9ecf; --r: 6deg">51 jeepney routes</b><span class="marquee__w">Made in the Philippines</span><b class="sticker" style="--c: #b3f426; --r: -5deg">37-day streak</b><span class="marquee__w">Plain files</span><b class="sticker" style="--c: #f5eed6; --r: 7deg">Runs on your PC</b></div><div class="marquee__run"><span class="marquee__w">Local-first</span><b class="sticker" style="--c: #fbda26; --r: -8deg">₱ to the centavo</b><span class="marquee__w">Open source</span><b class="sticker" style="--c: #ff9ecf; --r: 6deg">51 jeepney routes</b><span class="marquee__w">Made in the Philippines</span><b class="sticker" style="--c: #b3f426; --r: -5deg">37-day streak</b><span class="marquee__w">Plain files</span><b class="sticker" style="--c: #f5eed6; --r: 7deg">Runs on your PC</b></div></div>
+    <div class="marquee__track" aria-hidden="true"><div class="marquee__run"><span class="marquee__w">Local-first</span><b class="sticker" style="--c: #8fc2b9; --r: -8deg">₱ to the centavo</b><span class="marquee__w">Open source</span><b class="sticker" style="--c: #20a4b0; --r: 6deg">51 jeepney routes</b><span class="marquee__w">Made in the Philippines</span><b class="sticker" style="--c: #ffffff; --r: -5deg">37-day streak</b><span class="marquee__w">Plain files</span><b class="sticker" style="--c: #e0dcd3; --r: 7deg">Runs on your PC</b></div><div class="marquee__run"><span class="marquee__w">Local-first</span><b class="sticker" style="--c: #8fc2b9; --r: -8deg">₱ to the centavo</b><span class="marquee__w">Open source</span><b class="sticker" style="--c: #20a4b0; --r: 6deg">51 jeepney routes</b><span class="marquee__w">Made in the Philippines</span><b class="sticker" style="--c: #ffffff; --r: -5deg">37-day streak</b><span class="marquee__w">Plain files</span><b class="sticker" style="--c: #e0dcd3; --r: 7deg">Runs on your PC</b></div></div>
   </section>
 
-  <section class="sec chapter" id="study" data-chapter="study" style="--ch: #fbda26; --chd: #7a5e00" aria-labelledby="study-h">
+  <section class="sec chapter" id="study" data-chapter="study" style="--ch: #8fc2b9; --chd: #006996" aria-labelledby="study-h">
     <div class="wrap">
       <div class="chapter__panel" data-in>
         <div class="chapter__top"><span class="mono">+01</span><h2 id="study-h">Study</h2><span class="mono">5 projects</span></div>
@@ -269,11 +269,11 @@
       </div>
     </div>
   </section>
-  <section class="sec proj proj--tabs" id="adobo" data-chapter="study" data-node style="--ch: #fbda26; --chd: #7a5e00" aria-labelledby="adobo-h">
+  <section class="sec proj proj--tabs" id="adobo" data-chapter="study" data-node style="--ch: #8fc2b9; --chd: #006996" aria-labelledby="adobo-h">
     <div class="wrap">
       <div class="proj-head">
         <div class="proj-head__main">
-          <p class="eyebrow kicker" data-scramble><i></i>STUDY · 01/12</p>
+          <p class="eyebrow kicker" data-scramble><i></i>Study · 01/12</p>
           <h2 id="adobo-h">Adobo Suite. <span class="muted">Study apps linked by your notes.</span></h2>
         </div>
         <div class="proj-head__side"><div class="proj-head__links"><span class="chip mono">Desktop app</span><a class="gh mono" href="https://github.com/devyaegis/Adobo-Suite" aria-label="Adobo Suite on GitHub">GitHub <span aria-hidden="true">↗</span></a></div><p class="note" data-in>six apps, one note per source<svg viewBox="0 0 80 64" aria-hidden="true"><path pathLength="1" d="M66 4C74 22 62 44 18 54M18 54l13-12M18 54l16 5"/></svg></p></div>
@@ -283,8 +283,8 @@
           <p class="proj__goal">Highlights stay stuck in one app and citations get checked by hand. Adobo Suite is six parts that share one Markdown note per source, all on your own computer.</p>
           <div class="tabs" role="tablist" aria-label="The parts of Adobo Suite"><button class="tab" type="button" role="tab" id="adobo-t-kulo" aria-controls="adobo-p-kulo adobo-s-kulo" aria-selected="true">Kulo</button><button class="tab" type="button" role="tab" id="adobo-t-hain" aria-controls="adobo-p-hain adobo-s-hain" aria-selected="false">Hain</button><button class="tab" type="button" role="tab" id="adobo-t-gisa" aria-controls="adobo-p-gisa adobo-s-gisa" aria-selected="false">Gisa</button><button class="tab" type="button" role="tab" id="adobo-t-sarsa" aria-controls="adobo-p-sarsa adobo-s-sarsa" aria-selected="false">Sarsa</button><button class="tab" type="button" role="tab" id="adobo-t-sahog" aria-controls="adobo-p-sahog adobo-s-sahog" aria-selected="false">Sahog</button><button class="tab" type="button" role="tab" id="adobo-t-dahon" aria-controls="adobo-p-dahon adobo-s-dahon" aria-selected="false">Dahon</button></div>
           <div class="app-panels"><div class="app-panel" role="tabpanel" id="adobo-p-kulo" aria-labelledby="adobo-t-kulo"><p><b>Kulo</b> reads and edits PDFs, then exports your highlights with their page numbers.</p></div><div class="app-panel" role="tabpanel" id="adobo-p-hain" aria-labelledby="adobo-t-hain" hidden><p><b>Hain</b> is a word processor that checks every quote and page number against the source PDF as you write.</p></div><div class="app-panel" role="tabpanel" id="adobo-p-gisa" aria-labelledby="adobo-t-gisa" hidden><p><b>Gisa</b> turns PDFs and web pages into source notes and answers questions from one source with page numbers, on a local model.</p></div><div class="app-panel" role="tabpanel" id="adobo-p-sarsa" aria-labelledby="adobo-t-sarsa" hidden><p><b>Sarsa</b> treats each skill you learn like a repository: a goal, small lessons and a year of activity.</p></div><div class="app-panel" role="tabpanel" id="adobo-p-sahog" aria-labelledby="adobo-t-sahog" hidden><p><b>Sahog</b> is the starter Obsidian vault that every app reads and writes, kept in sync with GitHub.</p></div><div class="app-panel" role="tabpanel" id="adobo-p-dahon" aria-labelledby="adobo-t-dahon" hidden><p><b>Dahon</b> is the suite&#x27;s own PDF engine: PyMuPDF&#x27;s interface on PDFium and qpdf, so no app needs an AGPL licence.</p></div></div>
-          <p class="meta mono">PYTHON · QT · PDFIUM <span aria-hidden="true">—</span> WINDOWS AND LINUX</p>
-          <div class="cxs" aria-label="How Adobo Suite connects"><a class="cx" href="#library" style="--ch: #fbda26; --chd: #7a5e00"><i aria-hidden="true"></i><span class="cx__v">Shares notes with</span> Library</a><a class="cx" href="#gallery" style="--ch: #fbda26; --chd: #7a5e00"><i aria-hidden="true"></i><span class="cx__v">Shares notes with</span> Idea Gallery</a><a class="cx" href="#sticky" style="--ch: #fbda26; --chd: #7a5e00"><i aria-hidden="true"></i><span class="cx__v">Shares notes with</span> Smart Sticky Note</a><a class="cx cx--map" href="#map" data-focus="adobo">Find it on the map <span aria-hidden="true">↑</span></a></div>
+          <p class="meta mono">Python · Qt · PDFium <span aria-hidden="true">—</span> Windows and Linux</p>
+          <div class="cxs" aria-label="How Adobo Suite connects"><a class="cx" href="#library" style="--ch: #8fc2b9; --chd: #006996"><i aria-hidden="true"></i><span class="cx__v">Shares notes with</span> Library</a><a class="cx" href="#gallery" style="--ch: #8fc2b9; --chd: #006996"><i aria-hidden="true"></i><span class="cx__v">Shares notes with</span> Idea Gallery</a><a class="cx" href="#sticky" style="--ch: #8fc2b9; --chd: #006996"><i aria-hidden="true"></i><span class="cx__v">Shares notes with</span> Smart Sticky Note</a><a class="cx cx--map" href="#map" data-focus="adobo">Find it on the map <span aria-hidden="true">↑</span></a></div>
         </div>
         <div class="frame frame--photo shot shot--apps shot--bleed tilt span-7 start-6" data-in><img class="frame__img" id="adobo-s-kulo" src="img/kulo.webp" alt="Kulo with a paper on urban heat islands open, two passages highlighted and the notes list beside it" width="1200" height="750" loading="lazy"><img class="frame__img" id="adobo-s-hain" src="img/adobo.webp" alt="Hain flagging a quote whose page number is wrong, with the cited PDF open at the right page" width="1200" height="750" loading="lazy" hidden><div id="adobo-s-gisa" hidden class="frame__img app-mock app-mock--term" role="img" aria-label="Gisa in a terminal: three papers turned into source notes, then searched by word">
 <p class="app-mock__bar">gisa: ~/Vault</p>
@@ -332,50 +332,50 @@ Notes folder: ~/Vault/Sources
   <section class="sec cards cards--4" data-chapter="study" aria-label="More study projects">
     <div class="wrap">
       <p class="eyebrow"><i></i>Also in study</p>
-      <div class="cards__grid"><article class="pcard" id="library" style="--ch: #fbda26; --chd: #7a5e00; --i: 0" data-in aria-labelledby="library-h">
+      <div class="cards__grid"><article class="pcard" id="library" style="--ch: #8fc2b9; --chd: #006996; --i: 0" data-in aria-labelledby="library-h">
           <div class="pcard__tray"><img src="img/library-search.webp" alt="Searching the word jeepney finds a note and two PDFs, each with the matching passage" width="1200" height="750" loading="lazy"></div>
           <div class="pcard__body">
-            <div class="pcard__title"><i class="pcard__icon" aria-hidden="true"></i><h3 id="library-h">Library</h3><p class="pcard__cat"><i></i>STUDY · 02/12</p></div>
+            <div class="pcard__title"><i class="pcard__icon" aria-hidden="true"></i><h3 id="library-h">Library</h3><p class="pcard__cat"><i></i>Study · 02/12</p></div>
             <p class="pcard__line">A desktop app for every document.</p>
             <p class="pcard__goal">A file manager finds documents by name. Library reads PDFs, ebooks, Office files and Obsidian notes once, draws covers, and searches the text itself, offline.</p>
-            <p class="meta mono">PYTHON · QT · SQLITE <span aria-hidden="true">—</span> LINUX AND WINDOWS</p>
-            <div class="cxs" aria-label="How Library connects"><a class="cx" href="#adobo" style="--ch: #fbda26; --chd: #7a5e00"><i aria-hidden="true"></i><span class="cx__v">Shares notes with</span> Adobo Suite</a><a class="cx" href="#gallery" style="--ch: #fbda26; --chd: #7a5e00"><i aria-hidden="true"></i><span class="cx__v">Shares notes with</span> Idea Gallery</a><a class="cx" href="#sticky" style="--ch: #fbda26; --chd: #7a5e00"><i aria-hidden="true"></i><span class="cx__v">Shares notes with</span> Smart Sticky Note</a><a class="cx cx--map" href="#map" data-focus="library">Find it on the map <span aria-hidden="true">↑</span></a></div>
+            <p class="meta mono">Python · Qt · SQLite <span aria-hidden="true">—</span> Linux and Windows</p>
+            <div class="cxs" aria-label="How Library connects"><a class="cx" href="#adobo" style="--ch: #8fc2b9; --chd: #006996"><i aria-hidden="true"></i><span class="cx__v">Shares notes with</span> Adobo Suite</a><a class="cx" href="#gallery" style="--ch: #8fc2b9; --chd: #006996"><i aria-hidden="true"></i><span class="cx__v">Shares notes with</span> Idea Gallery</a><a class="cx" href="#sticky" style="--ch: #8fc2b9; --chd: #006996"><i aria-hidden="true"></i><span class="cx__v">Shares notes with</span> Smart Sticky Note</a><a class="cx cx--map" href="#map" data-focus="library">Find it on the map <span aria-hidden="true">↑</span></a></div>
             <div class="pcard__links"><span class="chip mono">Desktop app</span><a class="gh mono" href="https://github.com/devyaegis/library" aria-label="Library on GitHub">GitHub <span aria-hidden="true">↗</span></a></div>
           </div>
-        </article><article class="pcard" id="gallery" style="--ch: #fbda26; --chd: #7a5e00; --i: 1" data-in aria-labelledby="gallery-h">
+        </article><article class="pcard" id="gallery" style="--ch: #8fc2b9; --chd: #006996; --i: 1" data-in aria-labelledby="gallery-h">
           <div class="pcard__tray"><img src="img/gallery.webp" alt="A board of twelve autumn references in the hand-drawn style, each with a description and source link" width="1200" height="750" loading="lazy"><button class="pcard__try" type="button" data-app="apps/idea-gallery/" data-title="Idea Gallery" data-note="The real front end on a demo vault. Changes stay in this tab."><span class="run__play" aria-hidden="true"></span>Try Idea Gallery</button></div>
           <div class="pcard__body">
-            <div class="pcard__title"><i class="pcard__icon" aria-hidden="true"></i><h3 id="gallery-h">Idea Gallery</h3><p class="pcard__cat"><i></i>STUDY · 03/12</p></div>
+            <div class="pcard__title"><i class="pcard__icon" aria-hidden="true"></i><h3 id="gallery-h">Idea Gallery</h3><p class="pcard__cat"><i></i>Study · 03/12</p></div>
             <p class="pcard__line">Mood boards from image folders.</p>
             <p class="pcard__goal">Saved references lose their source and their notes. Idea Gallery turns any folder of images into a board where each image keeps its link, tags and notes in a Markdown file beside it.</p>
-            <p class="meta mono">JAVASCRIPT · NODE.JS <span aria-hidden="true">—</span> OBSIDIAN AND THE BROWSER</p>
-            <div class="cxs" aria-label="How Idea Gallery connects"><a class="cx" href="#adobo" style="--ch: #fbda26; --chd: #7a5e00"><i aria-hidden="true"></i><span class="cx__v">Shares notes with</span> Adobo Suite</a><a class="cx" href="#library" style="--ch: #fbda26; --chd: #7a5e00"><i aria-hidden="true"></i><span class="cx__v">Shares notes with</span> Library</a><a class="cx" href="#sticky" style="--ch: #fbda26; --chd: #7a5e00"><i aria-hidden="true"></i><span class="cx__v">Shares notes with</span> Smart Sticky Note</a><a class="cx cx--map" href="#map" data-focus="gallery">Find it on the map <span aria-hidden="true">↑</span></a></div>
+            <p class="meta mono">JavaScript · Node.js <span aria-hidden="true">—</span> Obsidian and the browser</p>
+            <div class="cxs" aria-label="How Idea Gallery connects"><a class="cx" href="#adobo" style="--ch: #8fc2b9; --chd: #006996"><i aria-hidden="true"></i><span class="cx__v">Shares notes with</span> Adobo Suite</a><a class="cx" href="#library" style="--ch: #8fc2b9; --chd: #006996"><i aria-hidden="true"></i><span class="cx__v">Shares notes with</span> Library</a><a class="cx" href="#sticky" style="--ch: #8fc2b9; --chd: #006996"><i aria-hidden="true"></i><span class="cx__v">Shares notes with</span> Smart Sticky Note</a><a class="cx cx--map" href="#map" data-focus="gallery">Find it on the map <span aria-hidden="true">↑</span></a></div>
             <div class="pcard__links"><span class="chip chip--live mono"><i aria-hidden="true"></i>Runs on this page</span><a class="gh mono" href="https://github.com/devyaegis/idea-gallery" aria-label="Idea Gallery on GitHub">GitHub <span aria-hidden="true">↗</span></a></div>
           </div>
-        </article><article class="pcard" id="sticky" style="--ch: #fbda26; --chd: #7a5e00; --i: 2" data-in aria-labelledby="sticky-h">
+        </article><article class="pcard" id="sticky" style="--ch: #8fc2b9; --chd: #006996; --i: 2" data-in aria-labelledby="sticky-h">
           <div class="pcard__tray pcard__tray--fit"><img src="img/sticky.webp" alt="A sticky note with a heading, a checklist and two lines of text" width="380" height="330" loading="lazy"></div>
           <div class="pcard__body">
-            <div class="pcard__title"><i class="pcard__icon" aria-hidden="true"></i><h3 id="sticky-h">Smart Sticky Note</h3><p class="pcard__cat"><i></i>STUDY · 04/12</p></div>
+            <div class="pcard__title"><i class="pcard__icon" aria-hidden="true"></i><h3 id="sticky-h">Smart Sticky Note</h3><p class="pcard__cat"><i></i>Study · 04/12</p></div>
             <p class="pcard__line">Sticky notes that save to Markdown.</p>
             <p class="pcard__goal">Sticky notes stay trapped in their app. This one saves each note as a Markdown file with real checkboxes, the first step toward a simple note system for studying.</p>
-            <p class="meta mono">PYTHON · TKINTER <span aria-hidden="true">—</span> WINDOWS, MACOS AND LINUX</p>
-            <div class="cxs" aria-label="How Smart Sticky Note connects"><a class="cx" href="#adobo" style="--ch: #fbda26; --chd: #7a5e00"><i aria-hidden="true"></i><span class="cx__v">Shares notes with</span> Adobo Suite</a><a class="cx" href="#library" style="--ch: #fbda26; --chd: #7a5e00"><i aria-hidden="true"></i><span class="cx__v">Shares notes with</span> Library</a><a class="cx" href="#gallery" style="--ch: #fbda26; --chd: #7a5e00"><i aria-hidden="true"></i><span class="cx__v">Shares notes with</span> Idea Gallery</a><a class="cx cx--map" href="#map" data-focus="sticky">Find it on the map <span aria-hidden="true">↑</span></a></div>
+            <p class="meta mono">Python · Tkinter <span aria-hidden="true">—</span> Windows, macOS and Linux</p>
+            <div class="cxs" aria-label="How Smart Sticky Note connects"><a class="cx" href="#adobo" style="--ch: #8fc2b9; --chd: #006996"><i aria-hidden="true"></i><span class="cx__v">Shares notes with</span> Adobo Suite</a><a class="cx" href="#library" style="--ch: #8fc2b9; --chd: #006996"><i aria-hidden="true"></i><span class="cx__v">Shares notes with</span> Library</a><a class="cx" href="#gallery" style="--ch: #8fc2b9; --chd: #006996"><i aria-hidden="true"></i><span class="cx__v">Shares notes with</span> Idea Gallery</a><a class="cx cx--map" href="#map" data-focus="sticky">Find it on the map <span aria-hidden="true">↑</span></a></div>
             <div class="pcard__links"><span class="chip mono">Desktop app</span><a class="gh mono" href="https://github.com/devyaegis/smart-sticky-note" aria-label="Smart Sticky Note on GitHub">GitHub <span aria-hidden="true">↗</span></a></div>
           </div>
-        </article><article class="pcard" id="anyo" style="--ch: #fbda26; --chd: #7a5e00; --i: 3" data-in aria-labelledby="anyo-h">
+        </article><article class="pcard" id="anyo" style="--ch: #8fc2b9; --chd: #006996; --i: 3" data-in aria-labelledby="anyo-h">
           <div class="pcard__tray"><img src="img/anyo.webp" alt="Anyo&#x27;s home page with three example forms, each shown in its own brand" width="1200" height="750" loading="lazy"><button class="pcard__try" type="button" data-app="apps/anyo/" data-title="Anyo" data-note="The real app with made-up answers. Your changes stay in this browser."><span class="run__play" aria-hidden="true"></span>Try Anyo</button></div>
           <div class="pcard__body">
-            <div class="pcard__title"><i class="pcard__icon" aria-hidden="true"></i><h3 id="anyo-h">Anyo</h3><p class="pcard__cat"><i></i>STUDY · 05/12</p></div>
+            <div class="pcard__title"><i class="pcard__icon" aria-hidden="true"></i><h3 id="anyo-h">Anyo</h3><p class="pcard__cat"><i></i>Study · 05/12</p></div>
             <p class="pcard__line">Survey forms in any brand.</p>
             <p class="pcard__goal">Form builders make every survey look the same and keep the answers on their servers. Anyo writes like a document, takes on any brand&#x27;s colours and fonts, and stores the responses with you.</p>
-            <p class="meta mono">JAVASCRIPT · NODE.JS · SQLITE <span aria-hidden="true">—</span> WEB, DESKTOP AND PHONE</p>
+            <p class="meta mono">JavaScript · Node.js · SQLite <span aria-hidden="true">—</span> Web, desktop and phone</p>
             <div class="cxs" aria-label="How Anyo connects"><span class="cx cx--solo"><i aria-hidden="true"></i>Works on its own, for now</span><a class="cx cx--map" href="#map" data-focus="anyo">Find it on the map <span aria-hidden="true">↑</span></a></div>
             <div class="pcard__links"><span class="chip chip--live mono"><i aria-hidden="true"></i>Runs on this page</span><span class="chip mono">Source private</span></div>
           </div>
         </article></div>
     </div>
   </section>
-  <section class="sec chapter" id="money" data-chapter="money" style="--ch: #b3f426; --chd: #3a6600" aria-labelledby="money-h">
+  <section class="sec chapter" id="money" data-chapter="money" style="--ch: #e0dcd3; --chd: #006996" aria-labelledby="money-h">
     <div class="wrap">
       <div class="chapter__panel" data-in>
         <div class="chapter__top"><span class="mono">+02</span><h2 id="money-h">Money</h2><span class="mono">2 projects</span></div>
@@ -386,11 +386,11 @@ Notes folder: ~/Vault/Sources
       </div>
     </div>
   </section>
-  <section class="sec proj proj--split" id="surplus" data-chapter="money" data-node style="--ch: #b3f426; --chd: #3a6600" aria-labelledby="surplus-h">
+  <section class="sec proj proj--split" id="surplus" data-chapter="money" data-node style="--ch: #e0dcd3; --chd: #006996" aria-labelledby="surplus-h">
     <div class="wrap">
       <div class="proj-head">
         <div class="proj-head__main">
-          <p class="eyebrow kicker" data-scramble><i></i>MONEY · 06/12</p>
+          <p class="eyebrow kicker" data-scramble><i></i>Money · 06/12</p>
           <h2 id="surplus-h">Surplus Planner. <span class="muted">Savings plans for Filipino pay.</span></h2>
         </div>
         <div class="proj-head__side"><div class="proj-head__links"><span class="chip chip--live mono"><i aria-hidden="true"></i>Runs on this page</span><a class="gh mono" href="https://github.com/devyaegis/finance-planner" aria-label="Surplus Planner on GitHub">GitHub <span aria-hidden="true">↗</span></a></div><p class="note" data-in>tax checked to the centavo<svg viewBox="0 0 80 64" aria-hidden="true"><path pathLength="1" d="M66 4C74 22 62 44 18 54M18 54l13-12M18 54l16 5"/></svg></p></div>
@@ -399,8 +399,8 @@ Notes folder: ~/Vault/Sources
         <div class="span-4 proj__text">
           <p class="proj__goal">Budget apps say spend less. Surplus starts from the life you want to keep, then sends every spare peso to its best use after Philippine tax and contributions, with a Discord bot for daily logging.</p>
           <ul class="proj__points"><li>Payslips, TRAIN tax, SSS, PhilHealth and Pag-IBIG</li><li>Couples split shared costs by share of pay</li><li>Tax checked against official calculators to the centavo</li></ul>
-          <p class="meta mono">JAVASCRIPT · NODE.JS · DISCORD <span aria-hidden="true">—</span> WEB AND PHONE</p>
-          <div class="cxs" aria-label="How Surplus Planner connects"><a class="cx" href="#jarvis" style="--ch: #ff9ecf; --chd: #a8326b"><i aria-hidden="true"></i><span class="cx__v">Read by</span> Jarvis</a><a class="cx cx--map" href="#map" data-focus="surplus">Find it on the map <span aria-hidden="true">↑</span></a></div>
+          <p class="meta mono">JavaScript · Node.js · Discord <span aria-hidden="true">—</span> Web and phone</p>
+          <div class="cxs" aria-label="How Surplus Planner connects"><a class="cx" href="#jarvis" style="--ch: #20a4b0; --chd: #006996"><i aria-hidden="true"></i><span class="cx__v">Read by</span> Jarvis</a><a class="cx cx--map" href="#map" data-focus="surplus">Find it on the map <span aria-hidden="true">↑</span></a></div>
         </div>
         <div class="frame frame--photo shot shot--bleed tilt span-7 start-6 shot--app" data-in>
           <img class="frame__img" src="img/surplus.webp" alt="The overview for a demo couple: ₱70,278 a month put to work, net worth and where pay goes" width="1200" height="750" loading="lazy">
@@ -412,20 +412,20 @@ Notes folder: ~/Vault/Sources
   <section class="sec cards cards--1" data-chapter="money" aria-label="More money projects">
     <div class="wrap">
       <p class="eyebrow"><i></i>Also in money</p>
-      <div class="cards__grid"><article class="pcard" id="ambag" style="--ch: #b3f426; --chd: #3a6600; --i: 0" data-in aria-labelledby="ambag-h">
+      <div class="cards__grid"><article class="pcard" id="ambag" style="--ch: #e0dcd3; --chd: #006996; --i: 0" data-in aria-labelledby="ambag-h">
           <div class="pcard__tray"><img src="img/ambag.webp" alt="A sample bill split between four people, with who pays whom beside the receipt" width="1200" height="750" loading="lazy"><button class="pcard__try" type="button" data-app="apps/ambag/" data-title="Ambag" data-note="The real app. Bills and receipt photos stay in this browser."><span class="run__play" aria-hidden="true"></span>Split a sample bill</button></div>
           <div class="pcard__body">
-            <div class="pcard__title"><i class="pcard__icon" aria-hidden="true"></i><h3 id="ambag-h">Ambag</h3><p class="pcard__cat"><i></i>MONEY · 07/12</p></div>
+            <div class="pcard__title"><i class="pcard__icon" aria-hidden="true"></i><h3 id="ambag-h">Ambag</h3><p class="pcard__cat"><i></i>Money · 07/12</p></div>
             <p class="pcard__line">Split a bill from its receipt.</p>
             <p class="pcard__goal">Splitting evenly is unfair when one person only had lugaw. Ambag reads the receipt on your device, lets you tap who had what, and shows who pays whom, with service charge and Senior or PWD discounts worked out.</p>
-            <p class="meta mono">JAVASCRIPT · TESSERACT OCR <span aria-hidden="true">—</span> WEB, DESKTOP AND PHONE</p>
+            <p class="meta mono">JavaScript · Tesseract OCR <span aria-hidden="true">—</span> Web, desktop and phone</p>
             <div class="cxs" aria-label="How Ambag connects"><span class="cx cx--solo"><i aria-hidden="true"></i>Works on its own, for now</span><a class="cx cx--map" href="#map" data-focus="ambag">Find it on the map <span aria-hidden="true">↑</span></a></div>
             <div class="pcard__links"><span class="chip chip--live mono"><i aria-hidden="true"></i>Runs on this page</span><span class="chip mono">Source private</span></div>
           </div>
         </article></div>
     </div>
   </section>
-  <section class="sec chapter" id="commute" data-chapter="commute" style="--ch: #e4572c; --chd: #b03a12" aria-labelledby="commute-h">
+  <section class="sec chapter" id="commute" data-chapter="commute" style="--ch: #0699ba; --chd: #006996" aria-labelledby="commute-h">
     <div class="wrap">
       <div class="chapter__panel" data-in>
         <div class="chapter__top"><span class="mono">+03</span><h2 id="commute-h">Commute</h2><span class="mono">2 projects</span></div>
@@ -436,11 +436,11 @@ Notes folder: ~/Vault/Sources
       </div>
     </div>
   </section>
-  <section class="sec proj proj--map" id="para" data-chapter="commute" data-node style="--ch: #e4572c; --chd: #b03a12" aria-labelledby="para-h">
+  <section class="sec proj proj--map" id="para" data-chapter="commute" data-node style="--ch: #0699ba; --chd: #006996" aria-labelledby="para-h">
     <div class="wrap">
       <div class="proj-head">
         <div class="proj-head__main">
-          <p class="eyebrow kicker" data-scramble><i></i>COMMUTE · 08/12</p>
+          <p class="eyebrow kicker" data-scramble><i></i>Commute · 08/12</p>
           <h2 id="para-h">Para PH. <span class="muted">Commute directions for Metro Manila.</span></h2>
         </div>
         <div class="proj-head__side"><div class="proj-head__links"><span class="chip chip--live mono"><i aria-hidden="true"></i>Runs on this page</span><span class="chip mono">Source private · in development</span></div><p class="note" data-in>it&#x27;s live. try a trip<svg viewBox="0 0 80 64" aria-hidden="true"><path pathLength="1" d="M66 4C74 22 62 44 18 54M18 54l13-12M18 54l16 5"/></svg></p></div>
@@ -458,7 +458,7 @@ Notes folder: ~/Vault/Sources
           <div class="para-chips" aria-label="Example trips"><button class="para-chip" type="button" data-trip='[{&quot;label&quot;: &quot;UP Diliman&quot;, &quot;at&quot;: [14.6549, 121.0646]}, {&quot;label&quot;: &quot;Quiapo Church&quot;, &quot;at&quot;: [14.5986, 120.9838]}]'>UP Diliman to Quiapo Church</button><button class="para-chip" type="button" data-trip='[{&quot;label&quot;: &quot;Cubao&quot;, &quot;at&quot;: [14.6196, 121.053]}, {&quot;label&quot;: &quot;Ayala Avenue&quot;, &quot;at&quot;: [14.5547, 121.0244]}]'>Cubao to Ayala Avenue</button><button class="para-chip" type="button" data-trip='[{&quot;label&quot;: &quot;Monumento&quot;, &quot;at&quot;: [14.6542, 120.9838]}, {&quot;label&quot;: &quot;Divisoria&quot;, &quot;at&quot;: [14.605, 120.9719]}]'>Monumento to Divisoria</button></div>
           <ul class="para-key" aria-label="Map colours"><li><i class="k-jeep"></i>Jeepney</li><li><i class="k-bus"></i>Bus</li><li><i class="k-uv"></i>UV Express</li><li><i class="k-rail"></i>Train</li><li><i class="k-walk"></i>Walk</li></ul>
           <p class="para-status" role="status" aria-live="polite">Type two places, tap the map twice, or pick an example.</p>
-          <p class="meta mono">PYTHON · AWS LAMBDA · REACT · LEAFLET <span aria-hidden="true">—</span> WEB, IN DEVELOPMENT</p>
+          <p class="meta mono">Python · AWS Lambda · React · Leaflet <span aria-hidden="true">—</span> Web, in development</p>
           <div class="cxs" aria-label="How Para PH connects"><span class="cx cx--solo"><i aria-hidden="true"></i>Works on its own, for now</span><a class="cx cx--map" href="#map" data-focus="para">Find it on the map <span aria-hidden="true">↑</span></a></div>
         </div>
         <div class="span-6 start-7 para-mapwrap"><div class="para-map" role="application" aria-label="Map of Para's jeepney, bus and train routes in Metro Manila"><img class="para-map__still" src="img/para-still.webp" srcset="img/para-still-600.webp 628w, img/para-still.webp 1256w" sizes="(max-width: 640px) 628px, (max-width: 1023px) 100vw, 628px" alt="" width="1256" height="1122" loading="lazy"></div><ol class="para-trips" aria-label="Trips"></ol></div>
@@ -468,20 +468,20 @@ Notes folder: ~/Vault/Sources
   <section class="sec cards cards--1" data-chapter="commute" aria-label="More commute projects">
     <div class="wrap">
       <p class="eyebrow"><i></i>Also in commute</p>
-      <div class="cards__grid"><article class="pcard" id="news" style="--ch: #e4572c; --chd: #b03a12; --i: 0" data-in aria-labelledby="news-h">
+      <div class="cards__grid"><article class="pcard" id="news" style="--ch: #0699ba; --chd: #006996; --i: 0" data-in aria-labelledby="news-h">
           <div class="pcard__tray"><img src="img/news-home.webp" alt="The front page with the lead mobility story" width="1200" height="750" loading="lazy"><button class="pcard__try" type="button" data-app="apps/news/" data-title="News Provider" data-note="The edition of 19 December 2026, as News Provider built it."><span class="run__play" aria-hidden="true"></span>Read this edition</button></div>
           <div class="pcard__body">
-            <div class="pcard__title"><i class="pcard__icon" aria-hidden="true"></i><h3 id="news-h">News Provider</h3><p class="pcard__cat"><i></i>COMMUTE · 09/12</p></div>
+            <div class="pcard__title"><i class="pcard__icon" aria-hidden="true"></i><h3 id="news-h">News Provider</h3><p class="pcard__cat"><i></i>Commute · 09/12</p></div>
             <p class="pcard__line">Daily news for the Philippines.</p>
             <p class="pcard__goal">Transit, national news, weather and new research are spread over a dozen sites. News Provider groups the same story from several outlets into one page twice a day, with no tracking.</p>
-            <p class="meta mono">PYTHON STANDARD LIBRARY <span aria-hidden="true">—</span> ANY COMPUTER, READ ON ANY PHONE</p>
+            <p class="meta mono">Python standard library <span aria-hidden="true">—</span> Any computer, read on any phone</p>
             <div class="cxs" aria-label="How News Provider connects"><span class="cx cx--solo"><i aria-hidden="true"></i>Works on its own, for now</span><a class="cx cx--map" href="#map" data-focus="news">Find it on the map <span aria-hidden="true">↑</span></a></div>
             <div class="pcard__links"><span class="chip chip--live mono"><i aria-hidden="true"></i>Runs on this page</span><a class="gh mono" href="https://github.com/devyaegis/news-provider" aria-label="News Provider on GitHub">GitHub <span aria-hidden="true">↗</span></a></div>
           </div>
         </article></div>
     </div>
   </section>
-  <section class="sec chapter" id="habits" data-chapter="habits" style="--ch: #ff9ecf; --chd: #a8326b" aria-labelledby="habits-h">
+  <section class="sec chapter" id="habits" data-chapter="habits" style="--ch: #20a4b0; --chd: #006996" aria-labelledby="habits-h">
     <div class="wrap">
       <div class="chapter__panel" data-in>
         <div class="chapter__top"><span class="mono">+04</span><h2 id="habits-h">Habits</h2><span class="mono">3 projects</span></div>
@@ -492,11 +492,11 @@ Notes folder: ~/Vault/Sources
       </div>
     </div>
   </section>
-  <section class="sec proj proj--split" id="jarvis" data-chapter="habits" data-node style="--ch: #ff9ecf; --chd: #a8326b" aria-labelledby="jarvis-h">
+  <section class="sec proj proj--split" id="jarvis" data-chapter="habits" data-node style="--ch: #20a4b0; --chd: #006996" aria-labelledby="jarvis-h">
     <div class="wrap">
       <div class="proj-head">
         <div class="proj-head__main">
-          <p class="eyebrow kicker" data-scramble><i></i>HABITS · 10/12</p>
+          <p class="eyebrow kicker" data-scramble><i></i>Habits · 10/12</p>
           <h2 id="jarvis-h">Jarvis. <span class="muted">An AI assistant app for your own PC.</span></h2>
         </div>
         <div class="proj-head__side"><div class="proj-head__links"><span class="chip mono">Desktop app</span><a class="gh mono" href="https://github.com/devyaegis/project-jarvis" aria-label="Jarvis on GitHub">GitHub <span aria-hidden="true">↗</span></a></div><p class="note" data-in>the AI runs on this PC, not a server<svg viewBox="0 0 80 64" aria-hidden="true"><path pathLength="1" d="M66 4C74 22 62 44 18 54M18 54l13-12M18 54l16 5"/></svg></p></div>
@@ -505,8 +505,8 @@ Notes folder: ~/Vault/Sources
         <div class="span-4 proj__text">
           <p class="proj__goal">Cloud assistants keep your calendar, money and habits on someone else&#x27;s server. Jarvis runs a small local model that can only act through a fixed list of tools you can read.</p>
           <ul class="proj__points"><li>Agenda, to-dos and Google Calendar sync</li><li>Money answers from Surplus, habits from Habit Tracker</li><li>Locked-down containers with an allowlist proxy</li></ul>
-          <p class="meta mono">PYTHON · OLLAMA · DOCKER · QT <span aria-hidden="true">—</span> LINUX</p>
-          <div class="cxs" aria-label="How Jarvis connects"><a class="cx" href="#surplus" style="--ch: #b3f426; --chd: #3a6600"><i aria-hidden="true"></i><span class="cx__v">Reads</span> Surplus Planner</a><a class="cx" href="#habits" style="--ch: #ff9ecf; --chd: #a8326b"><i aria-hidden="true"></i><span class="cx__v">Reads</span> Habit Tracker</a><a class="cx" href="#greeter" style="--ch: #ff9ecf; --chd: #a8326b"><i aria-hidden="true"></i><span class="cx__v">Read by</span> Personal Greeter</a><a class="cx cx--map" href="#map" data-focus="jarvis">Find it on the map <span aria-hidden="true">↑</span></a></div>
+          <p class="meta mono">Python · Ollama · Docker · Qt <span aria-hidden="true">—</span> Linux</p>
+          <div class="cxs" aria-label="How Jarvis connects"><a class="cx" href="#surplus" style="--ch: #e0dcd3; --chd: #006996"><i aria-hidden="true"></i><span class="cx__v">Reads</span> Surplus Planner</a><a class="cx" href="#habits" style="--ch: #20a4b0; --chd: #006996"><i aria-hidden="true"></i><span class="cx__v">Reads</span> Habit Tracker</a><a class="cx" href="#greeter" style="--ch: #20a4b0; --chd: #006996"><i aria-hidden="true"></i><span class="cx__v">Read by</span> Personal Greeter</a><a class="cx cx--map" href="#map" data-focus="jarvis">Find it on the map <span aria-hidden="true">↑</span></a></div>
         </div>
         <div class="frame frame--photo shot shot--bleed tilt span-7 start-6" data-in>
           <img class="frame__img" src="img/jarvis.webp" alt="The Tools view running the seven-day agenda without the AI" width="1200" height="750" loading="lazy">
@@ -517,24 +517,24 @@ Notes folder: ~/Vault/Sources
   <section class="sec cards cards--2" data-chapter="habits" aria-label="More habits projects">
     <div class="wrap">
       <p class="eyebrow"><i></i>Also in habits</p>
-      <div class="cards__grid"><article class="pcard" id="habits" style="--ch: #ff9ecf; --chd: #a8326b; --i: 0" data-in aria-labelledby="habits-h">
+      <div class="cards__grid"><article class="pcard" id="habits" style="--ch: #20a4b0; --chd: #006996; --i: 0" data-in aria-labelledby="habits-h">
           <div class="pcard__tray"><img src="img/habit-widget.webp" alt="The desktop widget in its large, small and medium sizes with a year of demo habits" width="1200" height="948" loading="lazy"></div>
           <div class="pcard__body">
-            <div class="pcard__title"><i class="pcard__icon" aria-hidden="true"></i><h3 id="habits-h">Habit Tracker</h3><p class="pcard__cat"><i></i>HABITS · 11/12</p></div>
+            <div class="pcard__title"><i class="pcard__icon" aria-hidden="true"></i><h3 id="habits-h">Habit Tracker</h3><p class="pcard__cat"><i></i>Habits · 11/12</p></div>
             <p class="pcard__line">GitHub-style grids for habits.</p>
             <p class="pcard__goal">Habits are easier to keep when you can see them. Each check-in darkens that day&#x27;s square, so a year of consistency, or a missed week, shows at a glance.</p>
-            <p class="meta mono">PYTHON · QML <span aria-hidden="true">—</span> LINUX AND KDE PLASMA</p>
-            <div class="cxs" aria-label="How Habit Tracker connects"><a class="cx" href="#jarvis" style="--ch: #ff9ecf; --chd: #a8326b"><i aria-hidden="true"></i><span class="cx__v">Read by</span> Jarvis</a><a class="cx" href="#greeter" style="--ch: #ff9ecf; --chd: #a8326b"><i aria-hidden="true"></i><span class="cx__v">Read by</span> Personal Greeter</a><a class="cx cx--map" href="#map" data-focus="habits">Find it on the map <span aria-hidden="true">↑</span></a></div>
+            <p class="meta mono">Python · QML <span aria-hidden="true">—</span> Linux and KDE Plasma</p>
+            <div class="cxs" aria-label="How Habit Tracker connects"><a class="cx" href="#jarvis" style="--ch: #20a4b0; --chd: #006996"><i aria-hidden="true"></i><span class="cx__v">Read by</span> Jarvis</a><a class="cx" href="#greeter" style="--ch: #20a4b0; --chd: #006996"><i aria-hidden="true"></i><span class="cx__v">Read by</span> Personal Greeter</a><a class="cx cx--map" href="#map" data-focus="habits">Find it on the map <span aria-hidden="true">↑</span></a></div>
             <div class="pcard__links"><span class="chip mono">Desktop app</span><a class="gh mono" href="https://github.com/devyaegis/habit-tracker" aria-label="Habit Tracker on GitHub">GitHub <span aria-hidden="true">↗</span></a></div>
           </div>
-        </article><article class="pcard" id="greeter" style="--ch: #ff9ecf; --chd: #a8326b; --i: 1" data-in aria-labelledby="greeter-h">
+        </article><article class="pcard" id="greeter" style="--ch: #20a4b0; --chd: #006996; --i: 1" data-in aria-labelledby="greeter-h">
           <div class="pcard__tray"><img src="img/greeter.webp" alt="The lock screen with today&#x27;s events, habits, reminders and to-dos under the password box" width="1200" height="675" loading="lazy"></div>
           <div class="pcard__body">
-            <div class="pcard__title"><i class="pcard__icon" aria-hidden="true"></i><h3 id="greeter-h">Personal Greeter</h3><p class="pcard__cat"><i></i>HABITS · 12/12</p></div>
+            <div class="pcard__title"><i class="pcard__icon" aria-hidden="true"></i><h3 id="greeter-h">Personal Greeter</h3><p class="pcard__cat"><i></i>Habits · 12/12</p></div>
             <p class="pcard__line">A lock screen app for your day.</p>
             <p class="pcard__goal">The lock screen is the screen you see most, and it only shows a clock. Personal Greeter adds today&#x27;s events, habits and weather, and keeps private things behind More.</p>
-            <p class="meta mono">QML · PYTHON · QT <span aria-hidden="true">—</span> KDE PLASMA 6</p>
-            <div class="cxs" aria-label="How Personal Greeter connects"><a class="cx" href="#jarvis" style="--ch: #ff9ecf; --chd: #a8326b"><i aria-hidden="true"></i><span class="cx__v">Reads</span> Jarvis</a><a class="cx" href="#habits" style="--ch: #ff9ecf; --chd: #a8326b"><i aria-hidden="true"></i><span class="cx__v">Reads</span> Habit Tracker</a><a class="cx cx--map" href="#map" data-focus="greeter">Find it on the map <span aria-hidden="true">↑</span></a></div>
+            <p class="meta mono">QML · Python · Qt <span aria-hidden="true">—</span> KDE Plasma 6</p>
+            <div class="cxs" aria-label="How Personal Greeter connects"><a class="cx" href="#jarvis" style="--ch: #20a4b0; --chd: #006996"><i aria-hidden="true"></i><span class="cx__v">Reads</span> Jarvis</a><a class="cx" href="#habits" style="--ch: #20a4b0; --chd: #006996"><i aria-hidden="true"></i><span class="cx__v">Reads</span> Habit Tracker</a><a class="cx cx--map" href="#map" data-focus="greeter">Find it on the map <span aria-hidden="true">↑</span></a></div>
             <div class="pcard__links"><span class="chip mono">Desktop app</span><a class="gh mono" href="https://github.com/devyaegis/personal-greeter" aria-label="Personal Greeter on GitHub">GitHub <span aria-hidden="true">↗</span></a></div>
           </div>
         </article></div>
@@ -555,7 +555,7 @@ Notes folder: ~/Vault/Sources
     <div class="closing__links">
       <div class="grid">
         <div class="span-4 stack-4">
-          <a class="nav__logo" href="#top"><span class="mark" data-mark="arc" aria-hidden="true"></span>Gabriel Cascolan</a>
+          <a class="nav__logo" href="#top"><svg class="gc" viewBox="0 0 94 100" width="32" height="34" aria-hidden="true"><path fill="#e0dcd3" d="M94 0H50A50 50 0 0 0 50 100H53V74H50A24 24 0 0 1 50 26H94z"/><path fill="#8fc2b9" d="M58 100V62a18 18 0 0 1 36 0V100z"/></svg><span class="nm">Gabriel<br>Cascolan</span></a>
           <p class="footer__lede">Sociologist and analyst building software about people and technology.</p>
         </div>
         <div class="span-2 footer__col"><h3>Study</h3><ul><li><a href="#adobo">Adobo Suite</a></li><li><a href="#library">Library</a></li><li><a href="#gallery">Idea Gallery</a></li><li><a href="#sticky">Smart Sticky Note</a></li><li><a href="#anyo">Anyo</a></li></ul></div><div class="span-2 footer__col"><h3>Money and commute</h3><ul><li><a href="#surplus">Surplus Planner</a></li><li><a href="#ambag">Ambag</a></li><li><a href="#para">Para PH</a></li><li><a href="#news">News Provider</a></li></ul></div><div class="span-2 footer__col"><h3>Habits</h3><ul><li><a href="#jarvis">Jarvis</a></li><li><a href="#habits">Habit Tracker</a></li><li><a href="#greeter">Personal Greeter</a></li></ul></div>
@@ -567,6 +567,7 @@ Notes folder: ~/Vault/Sources
       </div>
     </div>
   </div>
+<div class="waves" aria-hidden="true"></div>
 </footer>
 
 <dialog class="appdlg" aria-labelledby="appdlg-t">

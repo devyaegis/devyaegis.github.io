@@ -34,7 +34,7 @@ h2{font-size:clamp(50px,7.4vw,112px)}p{margin:0;max-width:46ch;color:var(--dim)}
 /* top bar, progress, menu, intro */
 .bar{position:fixed;z-index:20;inset:0 0 auto;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:14px max(2vw,16px);background:linear-gradient(#000a,transparent)}
 .bar a,.bar button{display:inline-flex;align-items:center;gap:12px;min-height:44px;text-decoration:none;background:none;border:0;color:var(--w);cursor:pointer}.bar button{justify-self:end}
-.bar svg{width:42px;display:block}.bar i{width:20px;height:9px;border-block:1.5px solid var(--w);transition:.4s var(--e)}
+.bar svg{width:28px;display:block}.bar i{width:20px;height:9px;border-block:1.5px solid var(--w);transition:.4s var(--e)}
 #prog{position:fixed;z-index:20;left:16px;right:16px;bottom:12px;height:1px;background:rgb(255 255 255/.16)}#prog::after{content:"";position:absolute;inset:-.5px 0;background:#fff;transform:scaleX(var(--s,0));transform-origin:0 0}
 #menu{position:fixed;inset:0;z-index:10;display:grid;align-content:center;justify-items:center;background:none;visibility:hidden;opacity:0;transition:opacity .5s,visibility 0s .5s}
 #menu a{font-family:Figtree,Arial,sans-serif;font-size:min(17vw,calc(var(--vh)*.165));line-height:.98;letter-spacing:-.03em;text-decoration:none;color:#ffdcd9;filter:blur(12px);transform:translateY(30px);transition:filter .8s var(--e),transform .8s var(--e),color .3s}#menu a:hover{color:#fff;letter-spacing:0}
@@ -48,7 +48,7 @@ main{position:relative;z-index:1;background:#000;transition:clip-path .8s var(--
 <script>if(!matchMedia('(prefers-reduced-motion:reduce)').matches)document.documentElement.classList.add('js')</script>
 </head><body>
 <div id="intro" aria-hidden="true"><p class="t">One job title. Six jobs.<br>Thirteen months at Motorist.</p></div>
-<div class="bar"><a class="t" href="../#work">All work</a><a href="#top" aria-label="Back to top"><svg viewBox="0 0 60 28"><path fill="#f2f1ed" d="M2 26 24 2h10L15 26zM26 26 38 11l12 15H40l-4-6-3 6z"/></svg></a><button class="t" id="nav" aria-expanded="false" aria-controls="menu">Navigate <i></i></button></div>
+<div class="bar"><a class="t" href="../#work">All work</a><a href="#top" aria-label="Back to top"><svg class="gc" viewBox="0 0 94 100" width="28" height="30" aria-hidden="true"><path fill="#f2f1ed" d="M94 0H50A50 50 0 0 0 50 100H53V74H50A24 24 0 0 1 50 26H94z"/><path fill="#f2f1ed" d="M58 100V62a18 18 0 0 1 36 0V100z"/></svg></a><button class="t" id="nav" aria-expanded="false" aria-controls="menu">Navigate <i></i></button></div>
 <div id="prog" aria-hidden="true"></div>
 <nav id="menu" aria-label="Sections"><a href="#latest">Latest</a><a href="#jobs">Six Jobs</a><a href="#results">Results</a><a href="#pitches">Pitches</a><a href="#contact">Contact</a></nav>
 

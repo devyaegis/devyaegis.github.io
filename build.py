@@ -173,13 +173,13 @@ MOCKS = {"GISA": GISA, "SAHOG": SAHOG, "DAHON": DAHON}
 # ---------------------------------------------------------------- chapters, flagships, marginalia
 # each chapter: a full-bleed colour band (jeepney paint), one flagship shown large, the rest as cards
 CHAPTERS = [
-    dict(id="study", n="01", name="Study", color="#fbda26", dark="#7a5e00", sticker="Plain Markdown",
+    dict(id="study", n="01", name="Study", color="#8fc2b9", dark="#006996", sticker="Plain Markdown",
          premise="Answers, highlights, sources and notes get lost between apps. These keep them on your own computer, most of them as plain Markdown."),
-    dict(id="money", n="02", name="Money", color="#b3f426", dark="#3a6600", sticker="To the centavo",
+    dict(id="money", n="02", name="Money", color="#e0dcd3", dark="#006996", sticker="To the centavo",
          premise="Budget advice rarely starts from a Filipino payslip, or a Filipino receipt. These do, down to the centavo."),
-    dict(id="commute", n="03", name="Commute", color="#e4572c", dark="#b03a12", sticker="Para po!",
+    dict(id="commute", n="03", name="Commute", color="#0699ba", dark="#006996", sticker="Para po!",
          premise="Jeepney routes live in people's heads, and transit news is spread over a dozen sites."),
-    dict(id="habits", n="04", name="Habits", color="#ff9ecf", dark="#a8326b", sticker="Don't break the chain",
+    dict(id="habits", n="04", name="Habits", color="#20a4b0", dark="#006996", sticker="Don't break the chain",
          premise="Your calendar, money and habits usually sit on someone else's server. These run on your own PC."),
 ]
 # portfolios of paid work, each on its own page in its own folder; add a dict to add a card
@@ -251,11 +251,11 @@ def connections(p):
 
 def kicker(p):
     i = PROJECTS.index(p) + 1
-    return f'{p["group"].upper()} · {i:02d}/{len(PROJECTS)}'
+    return f'{p["group"]} · {i:02d}/{len(PROJECTS)}'
 
 
 def meta(p):
-    return f'<p class="meta mono">{e(p["stack"].upper().replace(", ", " · "))} <span aria-hidden="true">—</span> {e(p["runs"].upper())}</p>'
+    return f'<p class="meta mono">{e(p["stack"].replace(", ", " · "))} <span aria-hidden="true">—</span> {e(p["runs"])}</p>'
 
 
 def runs_where(p):
@@ -449,7 +449,7 @@ def work():
             <div class="pcard__title"><i class="pcard__icon" aria-hidden="true"></i><h3 id="{p["id"]}-h">{e(p["name"])}</h3><p class="pcard__cat"><i></i>{e(p["place"])}</p></div>
             <p class="pcard__line">{e(p["line"])}</p>
             <p class="pcard__goal">{e(p["goal"])}</p>
-            <p class="meta mono">{e(p["role"].upper())} <span aria-hidden="true">—</span> {e(p["when"].upper())}</p>
+            <p class="meta mono">{e(p["role"])} <span aria-hidden="true">—</span> {e(p["when"])}</p>
             <div class="pcard__links"><a class="btn btn--primary" href="{p["url"]}">{e(p["label"])}{ARROW}</a></div>
           </div>
         </article>""")
@@ -467,7 +467,7 @@ def work():
 
 def marquee():
     words = ["Local-first", "Open source", "Made in the Philippines", "Plain files"]
-    stickers = [("₱ to the centavo", "#fbda26", -8), ("51 jeepney routes", "#ff9ecf", 6), ("37-day streak", "#b3f426", -5), ("Runs on your PC", "#f5eed6", 7)]
+    stickers = [("₱ to the centavo", "#8fc2b9", -8), ("51 jeepney routes", "#20a4b0", 6), ("37-day streak", "#ffffff", -5), ("Runs on your PC", "#e0dcd3", 7)]
     run = "".join(f'<span class="marquee__w">{w}</span><b class="sticker" style="--c: {c}; --r: {r}deg">{t}</b>'
                   for w, (t, c, r) in zip(words, stickers))
     return f'<div class="marquee__run">{run}</div><div class="marquee__run">{run}</div>'
@@ -502,7 +502,7 @@ def sysmap():
     nodes = []
     for i, (nid, (x, y)) in enumerate(MAP_NODES.items()):
         if nid == "vault":
-            label, c, href = "Markdown vault", "#fbda26", None
+            label, c, href = "Markdown vault", "#8fc2b9", None
         else:
             p = names[nid]
             label, c, href = p["name"], color(p), f"#{nid}"
