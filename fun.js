@@ -233,7 +233,7 @@ if (dlg) {
   });
 }
 
-// Who I am: wind over sand. Low ripples creep along while loose grains blow across them in slow gusts.
+// Who I am: wind over sand. Loose grains blow across in slow gusts.
 // It draws only while the section is on screen; under reduced motion it is one still frame.
 const sand = document.querySelector('.sand');
 if (sand) {
@@ -249,20 +249,9 @@ if (sand) {
     grains = Array.from({ length: n }, (_, i) => ({ x: Math.random() * W, y: Math.random() * H, r: .6 + Math.random() * 1.1, v: 9 + Math.random() * 26, p: Math.random() * 6.3, c: TONES[i % 3] }));
     draw(0);
   };
-  // the height of a ripple at x: three slow waves, so no two crests match
-  const crest = (x, k) => Math.sin(x * .0052 + k * .9 + t * .16) * 13 + Math.sin(x * .0127 - k * 1.7 + t * .11) * 6 + Math.sin(x * .0021 + k * .35 - t * .07) * 20;
   const draw = dt => {
     t += dt;
     g.clearRect(0, 0, W, H);
-    const gap = 58;
-    for (let k = -1; k * gap < H + 40; k++) {
-      const y0 = k * gap;
-      for (const [off, col, w] of [[3, 'rgb(205 164 82 / .07)', 16], [1, 'rgb(205 164 82 / .08)', 7], [-7, 'rgb(255 251 240 / .22)', 8]]) {
-        g.beginPath();
-        for (let x = -20; x <= W + 20; x += 20) g.lineTo(x, y0 + off + crest(x, k));
-        g.strokeStyle = col; g.lineWidth = w; g.stroke();
-      }
-    }
     const gust = .65 + .5 * Math.sin(t * .35) + .25 * Math.sin(t * .83);
     for (const s of grains) {
       s.x += s.v * gust * dt;
