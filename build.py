@@ -190,12 +190,12 @@ WORK = [
               "and AI prompts. This portfolio walks through all six, with the playbook I wrote for my successor.",
          url="motorist/", label="Open the Motorist portfolio",
          shot=("motorist.webp", "The opening of the Motorist portfolio: Gabriel Cascolan's name over a dark red gradient")),
-    dict(id="gigil", name="GIGIL", role="Social Analytics Intern", place="Philippines", when="2025", color="#ff3db0",
-         line="What is everyone talking about?",
+    dict(id="gigil", name="GIGIL", role="Social Analytics Intern", place="Philippines", when="2025", color="#ff1fa9",
+         line="Everyone was talking. I was listening.",
          goal="I interned at GIGIL, an ad agency, where I made over 60 trend scans, along with campaign reports and strategy research. "
               "This portfolio shows how I tracked trends, listened on Meltwater and studied Times Square for Jollibee.",
          url="gigil/", label="Open the GIGIL portfolio",
-         shot=("gigil.webp", "The opening of the GIGIL portfolio: the question What is everyone talking about, with trend stickers around it")),
+         shot=("gigil.webp", "The opening of the GIGIL portfolio: GIGIL in large pink letters with the word Portfolio over it, on a black and charcoal gradient")),
 ]
 CH = {c["name"]: c for c in CHAPTERS}
 FLAGSHIPS = {"adobo", "surplus", "para", "jarvis"}
