@@ -42,12 +42,13 @@ main{position:relative;z-index:1;background:#000;transition:clip-path .8s var(--
 @keyframes out{to{opacity:0;visibility:hidden}}@keyframes foc{from{opacity:0;filter:blur(12px);letter-spacing:.5em}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}#intro{display:none}}
 </style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Sans+Condensed:wght@400;800&family=Urbanist:wght@500..700&display=swap"><link rel="stylesheet" href="../frame.css">
 <script>if(!matchMedia('(prefers-reduced-motion:reduce)').matches)document.documentElement.classList.add('js')</script>
 </head><body>
 <div id="intro" aria-hidden="true"><p class="t">Gabriel Camilo Cascolan<br>GIGIL, 2025</p></div>
-<div class="bar"><a class="t" href="../#work">All work</a><a href="#top" aria-label="Back to top"><svg viewBox="0 0 24 24"><path fill="#ff1fa9" d="M2.5 21.5V12a9.5 9.5 0 0 1 19 0v9.5h-6V12a3.5 3.5 0 0 0-7 0v9.5z"/></svg></a><button class="t" id="nav" aria-expanded="false" aria-controls="menu">Navigate <i></i></button></div>
+<div class="bar fr"><a class="me" href="../" aria-label="Gabriel Cascolan, main site"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 21.5V12a9.5 9.5 0 0 1 19 0v9.5h-6V12a3.5 3.5 0 0 0-7 0v9.5z"/></svg>Gabriel Cascolan</a><nav aria-label="Portfolios"><a href="../">Main site</a><a href="../motorist/">Motorist</a><a href="#top" aria-current="page">GIGIL</a></nav><div class="rt"><button id="nav" aria-expanded="false" aria-controls="menu">Menu <i></i></button><a class="em" href="mailto:cascolangabriel@gmail.com"><span>Email Gabriel</span><b><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M5 2l5 5-5 5"/></svg></b></a></div></div>
 <div id="prog" aria-hidden="true"></div>
-<nav id="menu" aria-label="Sections"><a href="#scans">Trend Scans</a><a href="#jobs">Five Skills</a><a href="#listening">Meltwater</a><a href="#jollibee">Jollibee</a><a href="#lesson">Lesson</a><a href="#contact">Contact</a></nav>
+<nav id="menu" aria-label="Sections"><a href="#scans">Trend scans</a><a href="#jobs">Five skills</a><a href="#listening">Meltwater</a><a href="#jollibee">Jollibee</a><a href="#lesson">Lesson</a><a href="#contact">Contact</a></nav>
 <main id="top">
 <style>
 .hero{height:calc(var(--vh)*2)}.hero .pin{display:grid;justify-items:center;grid-template-rows:1fr auto 1fr;text-align:center;background:#000}
@@ -137,12 +138,7 @@ main{position:relative;z-index:1;background:#000;transition:clip-path .8s var(--
 <section class="lesson" id="lesson" data-p><div class="pin"><div class="gr"></div><div class="reel"><div class="say"><h2>My greatest <em class="bd">lesson</em></h2><p>At GIGIL I learned to turn social research into useful insights, and found out how fun and creative the process can be. From tracking trends to crafting narratives, I grew confident coming up with ideas in a collaborative, inspiring place.</p></div>
 <img src="team.webp" style="--h:.7" width="900" height="1200" alt="Gabriel and three teammates posing in front of GIGIL’s award shelf"><img src="friends.webp" style="--h:.46" width="1000" height="750" alt="Gabriel and a teammate smiling at a table"><img src="office.webp" style="--h:.7" width="536" height="850" alt="Gabriel standing in the office, with the caption Flex lang namin and a trophy"><img src="mural.webp" style="--h:.5" width="1000" height="750" alt="Gabriel and two teammates in front of a bright mural"><img src="photobooth.webp" style="--h:.7" width="760" height="1351" alt="A hand holding a photo booth strip beside a wall of other strips"></div></div></section>
 
-<style>
-#contact{position:relative;z-index:1;min-height:var(--vh);text-align:center;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:1fr auto auto 1fr auto;justify-items:center}#contact h2{margin:16px 0 4px;font-size:clamp(56px,9.4vw,150px)}#contact>.t{align-self:end}.go{display:flex;flex-wrap:wrap;gap:0 14px;justify-content:center}.go .btn{letter-spacing:.14em}.go .m{text-transform:none;letter-spacing:.02em;font-size:15px;line-height:1.2}
-#contact>*:not(.gr){position:relative}#contact small{grid-row:5;width:100%;padding:22px max(5vw,20px) 44px;font-size:13.5px;color:#ffffffa6}
-</style>
-<section id="contact"><div class="gr pk2"></div><span class="t rv">Gabriel Camilo Cascolan</span><h2 class="rv">Want to <em class="bd">connect?</em></h2><div class="go pad"><a class="btn m" href="mailto:cascolangabriel@gmail.com">cascolangabriel@gmail.com</a><a class="btn t" href="https://www.linkedin.com/in/gabriel-camilo-cascolan-062549282">LinkedIn</a><a class="btn t" href="../motorist/">Next: Motorist</a></div>
-<small>This is a personal portfolio and is not published by GIGIL or its clients. Campaign images belong to their owners. The mentions chart is redrawn from my Meltwater search.</small></section>
+<footer class="ff" id="contact"><h2>Tell me what needs doing</h2><p>Research, reports, campaigns or code. If I don’t know it yet, I’ll learn it.</p><a class="em" href="mailto:cascolangabriel@gmail.com"><span>Email Gabriel</span><b><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M5 2l5 5-5 5"/></svg></b></a><ul><li><a href="../">Main site</a></li><li><a href="../motorist/">Motorist</a></li><li><a href="../gigil/">GIGIL</a></li><li><a href="https://github.com/devyaegis">GitHub</a></li><li><a href="https://www.linkedin.com/in/gabriel-camilo-cascolan-062549282">LinkedIn</a></li><li><a href="https://www.instagram.com/gab.cscln">Instagram</a></li><li><a href="https://www.facebook.com/gab.cscln/">Facebook</a></li></ul><small>This is a personal portfolio and is not published by GIGIL or its clients. Campaign images belong to their owners. The mentions chart is redrawn from my Meltwater search.</small></footer>
 </main>
 <script>{
 const $=i=>document.getElementById(i),R=document.documentElement;
@@ -152,7 +148,7 @@ const ps=[...document.querySelectorAll('[data-p]')].map(el=>({el,v:0}));let run=
 const tick=()=>{run=0;let more=0;const H=innerHeight;for(const o of ps){const r=o.el.getBoundingClientRect(),t=Math.min(1,Math.max(0,-r.top/(r.height-H)));o.v+=(t-o.v)*(still?1:.14);if(Math.abs(t-o.v)<.0006)o.v=t;else more=1;o.el.style.setProperty('--p',o.v.toFixed(4))}
 R.style.setProperty('--s',scrollY/Math.max(1,R.scrollHeight-H));if(more)go()};
 const go=()=>{if(!run)run=requestAnimationFrame(tick)};addEventListener('scroll',go,{passive:true});addEventListener('resize',go);go();
-const M=document.querySelector('main'),B=$('nav'),set=o=>{const h=M.offsetHeight,y=scrollY;M.style.setProperty('--ct',y+innerHeight*.28+'px');M.style.setProperty('--cb',h-y-innerHeight*.72+'px');if(o){M.style.clipPath=`inset(${y}px 0 ${h-y-innerHeight}px 0)`;M.offsetWidth;M.style.clipPath='';R.classList.add('open')}else R.classList.remove('open');B.setAttribute('aria-expanded',o);B.firstChild.data=o?'Close ':'Navigate '};
+const M=document.querySelector('main'),B=$('nav'),set=o=>{const h=M.offsetHeight,y=scrollY;M.style.setProperty('--ct',y+innerHeight*.28+'px');M.style.setProperty('--cb',h-y-innerHeight*.72+'px');if(o){M.style.clipPath=`inset(${y}px 0 ${h-y-innerHeight}px 0)`;M.offsetWidth;M.style.clipPath='';R.classList.add('open')}else R.classList.remove('open');B.setAttribute('aria-expanded',o);B.firstChild.data=o?'Close ':'Menu '};
 B.onclick=()=>set(!R.classList.contains('open'));$('menu').onclick=e=>{if(e.target.closest('a')||e.target===$('menu'))set(false)};addEventListener('keydown',e=>{if(e.key==='Escape')set(false)});
 }</script>
 </body></html>

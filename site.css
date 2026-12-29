@@ -93,6 +93,7 @@ main > section.hero.hz { height: auto; min-height: 100vh; min-height: 100svh; pa
 main > section.hero.hz > .wrap { display: flex; flex-direction: column; align-items: center; height: auto; gap: var(--s-6); }
 .hz__title { position: relative; width: min(100%, 1120px); }
 .hz h1 { position: relative; z-index: 1; font-size: clamp(46px, 7.4vw, 118px); line-height: .88; letter-spacing: -.02em; text-align: center; text-wrap: balance; }
+@media (max-width: 767px) { .hz h1 .wide { display: none; } }
 .hz__links { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
 .hz__links path { fill: none; stroke: rgb(245 238 214 / .45); stroke-width: 1.5; stroke-dasharray: 5 7; }
 html.fx .hz__links path { animation: hzmarch 1.4s linear infinite; }
@@ -105,8 +106,9 @@ html.fx .hz__links path { animation: hzmarch 1.4s linear infinite; }
 .hz__tag--study { left: -3%; top: -8%; }
 .hz__tag--money { right: -1%; top: 30%; flex-direction: row-reverse; }
 .hz__tag--money .hz__cur, .hz__tag--habits .hz__cur { transform: scaleX(-1); }
-.hz__tag--commute { left: -2%; top: 64%; }
-.hz__tag--habits { right: 4%; top: 96%; flex-direction: row-reverse; }
+.hz__tag--commute { left: 3%; top: 104%; }
+.hz__tag--work { left: 27%; top: 114%; }
+.hz__tag--habits { right: 4%; top: 108%; flex-direction: row-reverse; }
 html.fx .hz__tag { animation: bob 4s ease-in-out infinite; animation-delay: calc(var(--k) * -1.1s); }
 @keyframes bob { 50% { translate: 0 -8px; } }
 .hz__foot { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: end; gap: var(--s-6); width: 100%; margin-top: var(--s-7); }

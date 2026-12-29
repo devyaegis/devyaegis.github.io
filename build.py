@@ -189,7 +189,7 @@ WORK = [
          goal="I ran media campaigns at Motorist, and the role grew to cover reporting, car data, client pitches, training guides "
               "and AI prompts. This portfolio walks through all six, with the playbook I wrote for my successor.",
          url="motorist/", label="Open the Motorist portfolio",
-         shot=("motorist.webp", "The opening of the Motorist portfolio: Gabriel Cascolan's name over a dark red gradient")),
+         shot=("motorist.webp", "The opening of the Motorist portfolio: Motorist in large red letters with the word Portfolio over it, on a dark red gradient")),
     dict(id="gigil", name="GIGIL", role="Social Analytics Intern", place="Philippines", when="2025", color="#ff1fa9",
          line="Everyone was talking. I was listening.",
          goal="I interned at GIGIL, an ad agency, where I made over 60 trend scans, along with campaign reports and strategy research. "
@@ -458,7 +458,7 @@ def work():
     <div class="wrap">
       <div class="sec-head">
         <h2 id="work-h">Work portfolios</h2>
-        <p class="sec-head__p">What I did in my jobs, one page for each.</p>
+        <p class="sec-head__p">What I did at each place, on a page in that company’s own style.</p>
       </div>
       <div class="cards__grid">{"".join(out)}</div>
     </div>
@@ -545,7 +545,8 @@ for i in range(COLS * ROWS):
 page = page.replace("<!--GRID-->", "".join(cells))
 page = page.replace("<!--SYSMAP-->", sysmap())
 page = page.replace("<!--MARQUEE-->", marquee())
-page = page.replace("<!--PROJECTS-->", "".join(chapter(c) for c in CHAPTERS) + work())
+page = page.replace("<!--PROJECTS-->", "".join(chapter(c) for c in CHAPTERS))
+page = page.replace("<!--WORK-->", work())
 page = page.replace("<!--FOOTCOLS-->", foot_col(["Study"], "Study") + foot_col(["Money", "Commute"], "Money and commute") + foot_col(["Habits"], "Habits"))
 page = page.replace("{ARROW}", ARROW).replace("{EMAIL}", EMAIL).replace("{GH}", GH)
 # stamp the page's own CSS and JS with a hash so a browser never keeps a stale copy
