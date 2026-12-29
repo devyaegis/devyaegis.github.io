@@ -477,3 +477,6 @@ main > section.sec.chapter#commute :is(h2, .chapter__p) { color: #f7e6bc !import
 .waves { height: clamp(76px, 8vw, 100px); background: #006996 url("img/gc-pattern.svg?v=2") 50% 0 / clamp(70px, 8vw, 100px) auto; }
 footer.closing { padding-bottom: 0 !important; } .footer__legal { padding-bottom: 28px; }
 @media (min-width: 768px) { .hz__tag--study { top: -20%; } .hz__tag--money { right: 1%; top: -16%; } }
+/* Who I am: wind over sand (fun.js draws it). It sits behind the text and fades out toward the dome's edge */
+.sand { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; pointer-events: none; -webkit-mask-image: linear-gradient(transparent, #000 22%, #000 88%, transparent); mask-image: linear-gradient(transparent, #000 22%, #000 88%, transparent); }
+.statement > .wrap { position: relative; z-index: 1; }

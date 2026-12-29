@@ -232,3 +232,58 @@ if (dlg) {
     opener?.focus();
   });
 }
+
+// Who I am: wind over sand. Low ripples creep along while loose grains blow across them in slow gusts.
+// It draws only while the section is on screen; under reduced motion it is one still frame.
+const sand = document.querySelector('.sand');
+if (sand) {
+  const g = sand.getContext('2d');
+  let W = 0, H = 0, grains = [], raf = 0, last = 0, t = 0;
+  const TONES = ['#d9b566', '#c79d4b', '#fffaf0'];
+  const size = () => {
+    const d = Math.min(devicePixelRatio || 1, 1.5);
+    W = sand.clientWidth; H = sand.clientHeight;
+    sand.width = W * d; sand.height = H * d;
+    g.setTransform(d, 0, 0, d, 0, 0);
+    const n = Math.min(900, Math.round(W * H / 1150));
+    grains = Array.from({ length: n }, (_, i) => ({ x: Math.random() * W, y: Math.random() * H, r: .6 + Math.random() * 1.1, v: 9 + Math.random() * 26, p: Math.random() * 6.3, c: TONES[i % 3] }));
+    draw(0);
+  };
+  // the height of a ripple at x: three slow waves, so no two crests match
+  const crest = (x, k) => Math.sin(x * .0052 + k * .9 + t * .16) * 13 + Math.sin(x * .0127 - k * 1.7 + t * .11) * 6 + Math.sin(x * .0021 + k * .35 - t * .07) * 20;
+  const draw = dt => {
+    t += dt;
+    g.clearRect(0, 0, W, H);
+    const gap = 58;
+    for (let k = -1; k * gap < H + 40; k++) {
+      const y0 = k * gap;
+      for (const [off, col, w] of [[3, 'rgb(205 164 82 / .07)', 16], [1, 'rgb(205 164 82 / .08)', 7], [-7, 'rgb(255 251 240 / .22)', 8]]) {
+        g.beginPath();
+        for (let x = -20; x <= W + 20; x += 20) g.lineTo(x, y0 + off + crest(x, k));
+        g.strokeStyle = col; g.lineWidth = w; g.stroke();
+      }
+    }
+    const gust = .65 + .5 * Math.sin(t * .35) + .25 * Math.sin(t * .83);
+    for (const s of grains) {
+      s.x += s.v * gust * dt;
+      s.y += Math.sin(t * .9 + s.p) * 3.2 * dt;
+      if (s.x > W + 4) { s.x = -4; s.y = Math.random() * H; }
+      if (s.x < -6) s.x = W;
+      g.globalAlpha = .42 + .28 * Math.sin(t * .7 + s.p);
+      g.fillStyle = s.c;
+      g.beginPath(); g.ellipse(s.x, s.y, s.r * 1.5, s.r, 0, 0, 6.3); g.fill();
+    }
+    g.globalAlpha = 1;
+  };
+  const step = now => {
+    raf = requestAnimationFrame(step);
+    if (now - last < 30) return;                       // about 30 frames a second is plenty for sand
+    draw(Math.min((now - last) / 1000, .06));
+    last = now;
+  };
+  new ResizeObserver(size).observe(sand);
+  if (fx) new IntersectionObserver(([e]) => {
+    cancelAnimationFrame(raf);
+    if (e.isIntersecting) { last = performance.now(); raf = requestAnimationFrame(step); }
+  }).observe(sand);
+}
