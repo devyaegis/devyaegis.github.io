@@ -45,11 +45,10 @@ main{position:relative;z-index:1;background:#000;transition:clip-path .8s var(--
 @keyframes out{to{opacity:0;visibility:hidden}}@keyframes foc{from{opacity:0;filter:blur(12px);letter-spacing:.5em}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}#intro{display:none}}
 </style>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Sans+Condensed:wght@400;800&family=Urbanist:wght@500..700&display=swap"><link rel="stylesheet" href="../frame.css">
 <script>if(!matchMedia('(prefers-reduced-motion:reduce)').matches)document.documentElement.classList.add('js')</script>
 </head><body>
 <div id="intro" aria-hidden="true"><p class="t">One job title. Six jobs.<br>Thirteen months at Motorist.</p></div>
-<div class="bar fr"><a class="me" href="../" aria-label="Gabriel Cascolan, main site"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 21.5V12a9.5 9.5 0 0 1 19 0v9.5h-6V12a3.5 3.5 0 0 0-7 0v9.5z"/></svg>Gabriel Cascolan</a><nav aria-label="Portfolios"><a href="../">Main site</a><a href="#top" aria-current="page">Motorist</a><a href="../gigil/">GIGIL</a></nav><div class="rt"><button id="nav" aria-expanded="false" aria-controls="menu">Navigate <i></i></button><a class="em" href="mailto:cascolangabriel@gmail.com"><span>Email Gabriel</span><b><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M5 2l5 5-5 5"/></svg></b></a></div></div>
+<div class="bar"><a class="t" href="../#work">All work</a><a href="#top" aria-label="Back to top"><svg viewBox="0 0 60 28"><path fill="#f2f1ed" d="M2 26 24 2h10L15 26zM26 26 38 11l12 15H40l-4-6-3 6z"/></svg></a><button class="t" id="nav" aria-expanded="false" aria-controls="menu">Navigate <i></i></button></div>
 <div id="prog" aria-hidden="true"></div>
 <nav id="menu" aria-label="Sections"><a href="#latest">Latest</a><a href="#jobs">Six Jobs</a><a href="#results">Results</a><a href="#pitches">Pitches</a><a href="#contact">Contact</a></nav>
 
@@ -143,7 +142,12 @@ main{position:relative;z-index:1;background:#000;transition:clip-path .8s var(--
 <style>#pitches{position:relative;z-index:1;background:#000;padding-block:calc(var(--vh)*.18)}#pitches ul{list-style:none;margin:56px 0 0;padding:0}#pitches li{display:inline;font:600 clamp(34px,5.2vw,80px)/1.16 Figtree,Arial,sans-serif;letter-spacing:-.025em;color:#ffffff73;transition:color .5s}#pitches li:hover{color:#ff3a41}#pitches li:nth-child(3n+1){color:var(--w)}#pitches li:not(:last-child)::after{content:" / ";color:#e3211a}</style>
 <section id="pitches" class="pad"><div class="wrap"><span class="t rv">Businesses I built proposals for</span><ul id="names"></ul></div></section>
 
-<footer class="ff" id="contact"><span class="lb">Are you looking for</span><h2>A Generalist With Range</h2><a class="em" href="mailto:cascolangabriel@gmail.com"><span>Email Gabriel</span><b><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M5 2l5 5-5 5"/></svg></b></a><ul><li><a href="../">Main site</a></li><li><a href="../motorist/">Motorist</a></li><li><a href="../gigil/">GIGIL</a></li><li><a href="https://github.com/devyaegis">GitHub</a></li><li><a href="https://www.linkedin.com/in/gabriel-camilo-cascolan-062549282">LinkedIn</a></li><li><a href="https://www.instagram.com/gab.cscln">Instagram</a></li><li><a href="https://www.facebook.com/gab.cscln/">Facebook</a></li></ul><small>Campaign figures come from the post-campaign reports I prepared between December 2025 and November 2026. Prospecting totals are as of 15 December 2026. This is a personal portfolio and is not published by Motorist or its clients.</small></footer>
+<style>
+#contact{position:relative;z-index:1;min-height:var(--vh);background:radial-gradient(60% 40% at 50% 80%,#3a0408,transparent),#000;text-align:center;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:1fr auto auto auto 1fr auto;justify-items:center}#contact h2{margin:16px 0 4px;font-size:clamp(56px,10vw,160px)}#contact>.t{align-self:end}.go{display:flex;flex-wrap:wrap;gap:0 14px;justify-content:center}.go .btn{letter-spacing:.14em}.go .m{text-transform:none;letter-spacing:.02em;font-size:15px;line-height:1.2}
+#contact>*:not(.gr){position:relative}#contact small{grid-row:6;width:100%;padding:22px max(5vw,20px) 44px;font-size:13.5px;color:#ffffff9c}
+</style>
+<section id="contact"><div class="gr"></div><span class="t rv" style="grid-row:1">Are you looking for</span><h2 class="rv">A Generalist<br>With Range</h2><div class="go pad"><a class="btn m" href="mailto:cascolangabriel@gmail.com">cascolangabriel@gmail.com</a><a class="btn t" href="https://www.linkedin.com/in/gabriel-camilo-cascolan-062549282">LinkedIn</a><a class="btn t" href="../">Other work</a></div>
+<small>Campaign figures come from the post-campaign reports I prepared between December 2025 and November 2026. Prospecting totals are as of 15 December 2026. This is a personal portfolio and is not published by Motorist or its clients.</small></section>
 </main>
 <style>
 #pb{width:100%;max-width:none;height:100%;max-height:none;margin:0;padding:0;border:0;background:#0b0909;color:var(--w);overflow:auto;overscroll-behavior:contain}#pb::backdrop{background:#000}#pb[open]{animation:pbin .8s var(--e)}@keyframes pbin{from{clip-path:inset(42%);filter:blur(10px)}to{clip-path:inset(0)}}

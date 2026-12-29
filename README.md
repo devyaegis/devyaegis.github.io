@@ -8,8 +8,7 @@ project list in `build.py` (`python build.py`; needs Pillow to read image sizes)
 use demo data only.
 
 The Work portfolios section links to a page for each job, from the `WORK` list in `build.py`. The Motorist and
-GIGIL pages are hand-written files, `motorist/index.html` and `gigil/index.html`; edit them directly. Both
-share the header and footer in `frame.css`, so the site keeps one brand around each company's own look.
+GIGIL pages are hand-written files, `motorist/index.html` and `gigil/index.html`; edit them directly.
 
 Ambag and Anyo run on the page from copies in `apps/`. `node apps/sync.mjs` refreshes them from their own repos,
 checked out beside this one. Neither has a server: Anyo's demo keeps its forms in the visitor's browser (`apps/anyo/demo.js`).
