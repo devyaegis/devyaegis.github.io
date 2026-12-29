@@ -16,7 +16,8 @@
 @media (max-width: 900px) { .bar.fr { grid-template-columns: 1fr auto; } .fr nav, .bar.fr .em { display: none; } }
 .ff { position: relative; z-index: 2; margin-top: clamp(60px, 9vw, 150px); background: #204c39; color: #f5eed6; text-align: center; padding: clamp(40px, 7vh, 80px) max(5vw, 20px) 54px; font: 500 17px/1.5 Urbanist, system-ui, sans-serif; letter-spacing: 0; }
 .ff::before { content: ""; position: absolute; z-index: -1; left: 50%; top: calc(-1 * clamp(50px, 7vw, 120px)); width: max(1500px, 135vw); height: clamp(200px, 22vw, 400px); border-radius: 50%; translate: -50% 0; background: #204c39; }
-.ff h2 { max-width: 13ch; margin: 0 auto 16px; font: 800 clamp(46px, 7vw, 104px)/.9 "Fira Sans Condensed", "Arial Narrow", sans-serif; letter-spacing: -.02em; text-transform: uppercase; color: #f5eed6; }
+.ff h2 { max-width: 13ch; margin: 0 auto 30px; font: 800 clamp(46px, 7vw, 104px)/.9 "Fira Sans Condensed", "Arial Narrow", sans-serif; letter-spacing: -.02em; text-transform: uppercase; color: #f5eed6; }
+.ff .lb { display: block; margin-bottom: 14px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; font-size: 15px; }
 .ff p { max-width: 44ch; margin: 0 auto 28px; color: #d5dcc6; }
 .ff .em { min-height: 60px; font-size: 19px; } .ff .em b { width: 52px; } .ff .em span { padding: 0 24px; }
 .ff ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 26px; margin: 56px 0 0; padding: 22px 0 0; list-style: none; border-top: 1px solid #f5eed63d; }

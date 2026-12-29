@@ -458,7 +458,7 @@ def work():
     <div class="wrap">
       <div class="sec-head">
         <h2 id="work-h">Work portfolios</h2>
-        <p class="sec-head__p">What I did at each place, on a page in that company’s own style.</p>
+        <p class="sec-head__p">What I did in my jobs, one page for each.</p>
       </div>
       <div class="cards__grid">{"".join(out)}</div>
     </div>
