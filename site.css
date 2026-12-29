@@ -480,3 +480,5 @@ footer.closing { padding-bottom: 0 !important; } .footer__legal { padding-bottom
 /* Who I am: wind over sand (fun.js draws it). It sits behind the text and fades out toward the dome's edge */
 .sand { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; pointer-events: none; -webkit-mask-image: linear-gradient(transparent, #000 22%, #000 88%, transparent); mask-image: linear-gradient(transparent, #000 22%, #000 88%, transparent); }
 .statement > .wrap { position: relative; z-index: 1; }
+/* the white areas: pale limewashed shore, with flecks of sand, seafoam and lagoon (img/shore.webp tiles seamlessly) */
+body, main > section.sec:not(.ground-inverse):not(.statement), .marquee.dome::before { background: #fffefb url("img/shore.webp") 0 0 / 700px; }
