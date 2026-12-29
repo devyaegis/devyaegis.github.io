@@ -7,7 +7,8 @@ A static page with no build step on the server. `index.html` is generated from `
 project list in `build.py` (`python build.py`; needs Pillow to read image sizes). Screenshots in `img/`
 use demo data only.
 
-The Work portfolios section links to a page for each job, from the `WORK` list in `build.py`.
+The Work portfolios section links to a page for each job, from the `WORK` list in `build.py`. The Motorist page is one
+hand-written file, `motorist/index.html`; edit it directly.
 
 Ambag and Anyo run on the page from copies in `apps/`. `node apps/sync.mjs` refreshes them from their own repos,
 checked out beside this one. Neither has a server: Anyo's demo keeps its forms in the visitor's browser (`apps/anyo/demo.js`).

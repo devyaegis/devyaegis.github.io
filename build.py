@@ -182,13 +182,13 @@ CHAPTERS = [
     dict(id="habits", n="04", name="Habits", color="#ff9ecf", dark="#a8326b", sticker="Don't break the chain",
          premise="Your calendar, money and habits usually sit on someone else's server. These run on your own PC."),
 ]
-# portfolios of paid work, each on its own page; add a dict to add a card
+# portfolios of paid work, each on its own page in its own folder; add a dict to add a card
 WORK = [
     dict(id="motorist", name="Motorist", role="Media Campaign Management Executive", place="Singapore", when="Nov 2025 to Dec 2026",
          line="One job title. Six jobs.",
          goal="I ran media campaigns at Motorist, and the role grew to cover reporting, car data, client pitches, training guides "
               "and AI prompts. This portfolio walks through all six, with the playbook I wrote for my successor.",
-         url="https://claude.ai/artifact/ERi9nnXcbzUaSN9x4BVC6k", label="Open the Motorist portfolio",
+         url="motorist/", label="Open the Motorist portfolio",
          shot=("motorist.webp", "The opening of the Motorist portfolio: Gabriel Cascolan's name over a dark red gradient")),
 ]
 CH = {c["name"]: c for c in CHAPTERS}
@@ -444,7 +444,7 @@ def work():
             <p class="pcard__line">{e(p["line"])}</p>
             <p class="pcard__goal">{e(p["goal"])}</p>
             <p class="meta mono">{e(p["role"].upper())} <span aria-hidden="true">—</span> {e(p["when"].upper())}</p>
-            <div class="pcard__links"><a class="btn btn--primary" href="{p["url"]}" target="_blank" rel="noopener">{e(p["label"])}{ARROW}</a></div>
+            <div class="pcard__links"><a class="btn btn--primary" href="{p["url"]}">{e(p["label"])}{ARROW}</a></div>
           </div>
         </article>""")
     return f"""
