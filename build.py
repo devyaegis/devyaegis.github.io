@@ -182,6 +182,15 @@ CHAPTERS = [
     dict(id="habits", n="04", name="Habits", color="#ff9ecf", dark="#a8326b", sticker="Don't break the chain",
          premise="Your calendar, money and habits usually sit on someone else's server. These run on your own PC."),
 ]
+# portfolios of paid work, each on its own page; add a dict to add a card
+WORK = [
+    dict(id="motorist", name="Motorist", role="Media Campaign Management Executive", place="Singapore", when="Nov 2025 to Dec 2026",
+         line="One job title. Six jobs.",
+         goal="I ran media campaigns at Motorist, and the role grew to cover reporting, car data, client pitches, training guides "
+              "and AI prompts. This portfolio walks through all six, with the playbook I wrote for my successor.",
+         url="https://claude.ai/artifact/ERi9nnXcbzUaSN9x4BVC6k", label="Open the Motorist portfolio",
+         shot=("motorist.webp", "The opening of the Motorist portfolio: Gabriel Cascolan's name over a dark red gradient")),
+]
 CH = {c["name"]: c for c in CHAPTERS}
 FLAGSHIPS = {"adobo", "surplus", "para", "jarvis"}
 NOTES = {
@@ -422,6 +431,34 @@ def chapter(c):
     return band + "".join(flagship(p) for p in ps if p["id"] in FLAGSHIPS) + cards(c, [p for p in ps if p["id"] not in FLAGSHIPS])
 
 
+def work():
+    """The work portfolios: a card per job, linking out to that job's own page."""
+    out = []
+    for i, p in enumerate(WORK):
+        file, alt = p["shot"]
+        w, h = size(file)
+        out.append(f"""<article class="pcard" id="{p["id"]}" style="--i: {i}" data-in aria-labelledby="{p["id"]}-h">
+          <div class="pcard__tray"><img src="img/{file}" alt="{e(alt)}" width="{w}" height="{h}" loading="lazy"></div>
+          <div class="pcard__body">
+            <div class="pcard__title"><i class="pcard__icon" aria-hidden="true"></i><h3 id="{p["id"]}-h">{e(p["name"])}</h3><p class="pcard__cat"><i></i>{e(p["place"])}</p></div>
+            <p class="pcard__line">{e(p["line"])}</p>
+            <p class="pcard__goal">{e(p["goal"])}</p>
+            <p class="meta mono">{e(p["role"].upper())} <span aria-hidden="true">—</span> {e(p["when"].upper())}</p>
+            <div class="pcard__links"><a class="btn btn--primary" href="{p["url"]}" target="_blank" rel="noopener">{e(p["label"])}{ARROW}</a></div>
+          </div>
+        </article>""")
+    return f"""
+  <section class="sec cards cards--{len(WORK)} work" id="work" data-chapter="work" aria-labelledby="work-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="work-h">Work portfolios</h2>
+        <p class="sec-head__p">What I did in my jobs, one page for each.</p>
+      </div>
+      <div class="cards__grid">{"".join(out)}</div>
+    </div>
+  </section>"""
+
+
 def marquee():
     words = ["Local-first", "Open source", "Made in the Philippines", "Plain files"]
     stickers = [("₱ to the centavo", "#fbda26", -8), ("51 jeepney routes", "#ff9ecf", 6), ("37-day streak", "#b3f426", -5), ("Runs on your PC", "#f5eed6", 7)]
@@ -502,7 +539,7 @@ for i in range(COLS * ROWS):
 page = page.replace("<!--GRID-->", "".join(cells))
 page = page.replace("<!--SYSMAP-->", sysmap())
 page = page.replace("<!--MARQUEE-->", marquee())
-page = page.replace("<!--PROJECTS-->", "".join(chapter(c) for c in CHAPTERS))
+page = page.replace("<!--PROJECTS-->", "".join(chapter(c) for c in CHAPTERS) + work())
 page = page.replace("<!--FOOTCOLS-->", foot_col(["Study"], "Study") + foot_col(["Money", "Commute"], "Money and commute") + foot_col(["Habits"], "Habits"))
 page = page.replace("{ARROW}", ARROW).replace("{EMAIL}", EMAIL).replace("{GH}", GH)
 # stamp the page's own CSS and JS with a hash so a browser never keeps a stale copy

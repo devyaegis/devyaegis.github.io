@@ -349,6 +349,11 @@ main > section.sec.cards { padding-top: clamp(32px, 4vw, 56px); }
 html.fx .pcard[data-in] { opacity: 0; translate: 0 48px; transition: opacity .7s var(--ease), translate .8s cubic-bezier(.2, .9, .2, 1);
   transition-delay: calc(var(--i) * 110ms); }
 html.fx .pcard[data-in].in { opacity: 1; translate: 0 0; }
+/* six menu links: on narrow laptops GitHub gives way (it is also in the hero and the footer) */
+@media (min-width: 1024px) and (max-width: 1180px) { .nav__actions > .nav__link { display: none; } }
+/* work portfolios: the projects' card in its own blue */
+.work { --ch: #8fd0ff; --chd: #14608f; }
+main > section.sec.work { padding-top: clamp(88px, 9vw, 136px); padding-bottom: clamp(150px, 15vw, 240px); }
 @media (max-width: 1023px) { .cards__grid { --cols: 2; } .cards--1 .pcard { grid-template-columns: minmax(0, 1fr); gap: var(--s-4); } }
 @media (max-width: 639px) { .cards__grid { --cols: 1; } .pcard__cat { display: none; } }
 
