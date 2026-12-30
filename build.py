@@ -78,7 +78,7 @@ PROJECTS = [
          points=["Receipts are read on your device, never uploaded", "Shares add up to the centavo"],
          stack="JavaScript, Tesseract OCR", runs="Web, desktop and phone",
          shots=[("ambag.webp", "A sample bill split between four people, with who pays whom beside the receipt")]),
-    dict(id="para", group="Commute", name="Para PH", layout="map", repo=None,
+    dict(id="para", group="Commute", name="Para PH", layout="map", repo="ParaOrg/Para",
          line="Commute directions for Metro Manila.",
          goal="Jeepney and bus routes mostly live in people's heads. Para finds the quickest trip across 853 jeepney, bus and "
               "UV Express routes and three train lines, with each ride's fare. This is its routing engine, running in your browser.",
@@ -274,7 +274,7 @@ def runs_where(p):
 
 def source(p):
     if p["repo"]:
-        return (f'<a class="gh mono" href="{GH}/{p["repo"]}" aria-label="{e(p["name"])} on GitHub">GitHub '
+        return (f'<a class="gh mono" href="{GH.rsplit("/", 1)[0] if "/" in p["repo"] else GH}/{p["repo"]}" aria-label="{e(p["name"])} on GitHub">GitHub '
                 f'<span aria-hidden="true">↗</span></a>')
     return f'<span class="chip mono">Source private{" · in development" if "in development" in p["runs"] else ""}</span>'
 
@@ -475,7 +475,7 @@ def work():
 
 def marquee():
     words = ["Local-first", "Open source", "Made in the Philippines", "Plain files"]
-    stickers = [("₱ to the centavo", "#8fc2b9", -8), ("51 jeepney routes", "#20a4b0", 6), ("37-day streak", "#ffffff", -5), ("Runs on your PC", "#f7e6bc", 7)]
+    stickers = [("₱ to the centavo", "#8fc2b9", -8), ("33 jeepney routes", "#20a4b0", 6), ("37-day streak", "#ffffff", -5), ("Runs on your PC", "#f7e6bc", 7)]
     run = "".join(f'<span class="marquee__w">{w}</span><b class="sticker" style="--c: {c}; --r: {r}deg">{t}</b>'
                   for w, (t, c, r) in zip(words, stickers))
     return f'<div class="marquee__run">{run}</div><div class="marquee__run">{run}</div>'
