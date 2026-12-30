@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Salin: convert and shrink files in your browser</title>
+<meta name="description" content="Turn any document into Markdown, convert files between formats and make them smaller. Files stay on your device.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data: blob:; connect-src 'self' blob: data:; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="page">
+<header>
+<svg viewBox="0 0 94 100" aria-hidden="true"><path fill="#006996" d="M94 0H50A50 50 0 0 0 50 100H53V74H50A24 24 0 0 1 50 26H94z"/><path fill="#0699BA" d="M58 100V62a18 18 0 0 1 36 0V100z"/></svg>
+<h1>Salin</h1><p>Your files never leave this device.</p>
+</header>
+<section class="door" aria-label="Add files">
+<h2>Drop files here</h2>
+<p id="doorsay"></p>
+<button class="pick" id="pick">Choose files</button>
+<input type="file" id="file" multiple hidden>
+</section>
+<main class="work">
+<div class="tools" role="tablist" aria-label="Tool"><button role="tab" data-tool="md">Markdown</button><button role="tab" data-tool="any">Any format</button><button role="tab" data-tool="small">Smaller</button></div>
+<p class="say" id="say"></p>
+<div class="panel">
+<div class="none" id="none"><h2>Nothing here yet</h2><p>Your files will be listed here, ready to convert. The originals are never changed.</p></div>
+<div id="some" hidden>
+<div class="all">
+<label id="fm"><input type="checkbox" id="frontmatter"> Add title and date for Obsidian</label>
+<label id="allto">All to <select id="every" aria-label="Format for every file"></select></label>
+<label id="mg"><input type="checkbox" id="merge"> Join into one PDF</label>
+<label id="lv">How much <select id="level"><option value="light">light</option><option value="normal" selected>normal</option><option value="strong">strong</option></select></label>
+<label id="un">or fit under <input id="under" inputmode="decimal" placeholder="no limit" aria-label="Largest size in MB"> MB</label>
+<button class="plain" id="zip" hidden>Save all</button>
+<button class="go" id="go">Convert</button>
+<button class="stop" id="stop" hidden>Stop</button>
+</div>
+<p class="note bad" id="oops" role="alert" style="padding:0 24px" hidden></p>
+<div id="joined" style="padding:0 24px"></div>
+<ul id="list"></ul>
+</div>
+</div>
+<p id="live" role="status" class="note" style="min-height:1.5em"></p>
+</main>
+<p class="foot">Everything happens in your browser, so nothing is uploaded. The first file of each kind takes longer, because the part that handles it is downloaded once. Built with open source tools, <a href="LICENSES.txt">listed here</a>.</p>
+</div>
+<script type="module" src="js/page.js"></script>
+</body>
+</html>

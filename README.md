@@ -1,6 +1,6 @@
 # devyaegis.github.io
 
-Portfolio of Gabriel Cascolan: twelve software projects for studying, money, commuting and daily habits.
+Portfolio of Gabriel Cascolan: thirteen software projects for studying, money, commuting and daily habits.
 Live at https://devyaegis.github.io.
 
 A static page with no build step on the server. `index.html` is generated from `page.html` and the
@@ -12,6 +12,10 @@ GIGIL pages are hand-written files, `motorist/index.html` and `gigil/index.html`
 
 Ambag and Anyo run on the page from copies in `apps/`. `node apps/sync.mjs` refreshes them from their own repos,
 checked out beside this one. Neither has a server: Anyo's demo keeps its forms in the visitor's browser (`apps/anyo/demo.js`).
+
+Salin runs in the browser from `apps/salin/`, the built copy of the `web/` folder in its own repo: run `npm install && npm run build`
+there, then replace `apps/salin/` with its `dist/`. Its engines (`apps/salin/engines/`, WebAssembly) are fetched only when a file needs them,
+and it reads scans with Ambag's copy of Tesseract in `apps/ambag/vendor/`. Licences are in `apps/salin/LICENSES.txt`.
 
 The Para PH section runs Para's routing engine in the browser (`para.js`): the shortest-trip search
 of its AWS Lambda, ported to JavaScript, on the Lambda's network of 853 jeepney, bus and UV Express

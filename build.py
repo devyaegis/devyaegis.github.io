@@ -56,6 +56,13 @@ PROJECTS = [
          points=["Questions that show only after certain answers", "Charts, a table and CSV export"],
          stack="JavaScript, Node.js, SQLite", runs="Web, desktop and phone",
          shots=[("anyo.webp", "Anyo's home page with three example forms, each shown in its own brand")]),
+    dict(id="salin", group="Study", name="Salin", layout="pair", repo=None,
+         line="Convert and shrink any file.",
+         goal="Online converters want your files uploaded first. Salin turns documents into Markdown, changes files from one "
+              "format to another and makes them smaller, all on your own device. Salin is Filipino for pouring from one container to another.",
+         points=["Documents, pictures, audio, video and ebooks", "Makes a file fit under a size you choose"],
+         stack="Python, JavaScript, WebAssembly", runs="Web, Windows and Linux",
+         shots=[("salin.webp", "Salin with four files converted: a Word file, a spreadsheet, a video and a photo, each ready to save")]),
     dict(id="surplus", group="Money", name="Surplus Planner", layout="split", repo="finance-planner",
          line="Savings plans for Filipino pay.",
          goal="Budget apps say spend less. Surplus starts from the life you want to keep, then sends every spare peso to its "
@@ -211,6 +218,7 @@ APPS = {
     "surplus": dict(src="apps/surplus/", label="Run Surplus here", note="The real app with example numbers. What you type stays in this browser."),
     "anyo": dict(src="apps/anyo/", label="Try Anyo", note="The real app with made-up answers. Your changes stay in this browser."),
     "ambag": dict(src="apps/ambag/", label="Split a sample bill", note="The real app. Bills and receipt photos stay in this browser."),
+    "salin": dict(src="apps/salin/", label="Convert a file", note="The real app. Files stay on your device."),
     "gallery": dict(src="apps/idea-gallery/", label="Try Idea Gallery", note="The real front end on a demo vault. Changes stay in this tab."),
     "news": dict(src="apps/news/", label="Read this edition", note="The edition of 19 December 2026, as News Provider built it."),
 }
@@ -475,7 +483,7 @@ def marquee():
 
 # ---------------------------------------------------------------- the system map: which app reads which
 MAP_NODES = {  # id: (x, y)
-    "adobo": (130, 140), "library": (345, 140), "gallery": (130, 410), "sticky": (345, 410), "vault": (237, 275), "anyo": (237, 465),
+    "adobo": (130, 140), "library": (345, 140), "gallery": (130, 410), "sticky": (345, 410), "vault": (237, 275), "anyo": (155, 465), "salin": (320, 465),
     "surplus": (605, 140), "ambag": (570, 215), "para": (585, 360), "news": (610, 430),
     "jarvis": (875, 275), "habits": (1065, 140), "greeter": (1065, 410),
 }
@@ -518,7 +526,7 @@ def sysmap():
     labels = "".join(f'<text class="mlabel" x="{x}" y="{y}" style="--c: {CH[n]["color"]}">{CH[n]["n"]} {n.upper()}</text>'
                      for n, x, y in MAP_LABELS)
     aside = '<text class="mnote" x="735" y="402">no line? it works alone,</text><text class="mnote" x="735" y="430">for now</text>'
-    return f"""<svg viewBox="0 0 1200 500" role="group" aria-label="How the twelve projects connect: Adobo Suite, Library, Idea Gallery and Smart Sticky Note share one Markdown vault; Jarvis reads Surplus Planner and Habit Tracker; Personal Greeter reads Jarvis and Habit Tracker; Anyo, Ambag, Para PH and News Provider stand alone">
+    return f"""<svg viewBox="0 0 1200 500" role="group" aria-label="How the thirteen projects connect: Adobo Suite, Library, Idea Gallery and Smart Sticky Note share one Markdown vault; Jarvis reads Surplus Planner and Habit Tracker; Personal Greeter reads Jarvis and Habit Tracker; Anyo, Salin, Ambag, Para PH and News Provider stand alone">
           {labels}{"".join(edges)}{"".join(nodes)}{aside}
         </svg>"""
 
