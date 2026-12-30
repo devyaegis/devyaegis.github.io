@@ -17,6 +17,9 @@ Salin runs in the browser from `apps/salin/`, the built copy of the `web/` folde
 there, then replace `apps/salin/` with its `dist/`. Its engines (`apps/salin/engines/`, WebAssembly) are fetched only when a file needs them,
 and it reads scans with Ambag's copy of Tesseract in `apps/ambag/vendor/`. Licences are in `apps/salin/LICENSES.txt`.
 
+The 51 jeepney routes in the numbers are the ones traced for the first Para app (`geojson_data/1routes.geojson` in ParaOrg/para.v2),
+not the count on today's published map.
+
 The Para PH section runs Para's routing engine in the browser (`para.js`): the shortest-trip search
 of its AWS Lambda, ported to JavaScript, on the Lambda's network of 853 jeepney, bus and UV Express
 routes plus LRT-1, LRT-2 and MRT-3 (`data/para-net.json`). Each boarding costs a wait, and each ride

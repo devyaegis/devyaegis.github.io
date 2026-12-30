@@ -475,7 +475,7 @@ def work():
 
 def marquee():
     words = ["Local-first", "Open source", "Made in the Philippines", "Plain files"]
-    stickers = [("₱ to the centavo", "#8fc2b9", -8), ("33 jeepney routes", "#20a4b0", 6), ("37-day streak", "#ffffff", -5), ("Runs on your PC", "#f7e6bc", 7)]
+    stickers = [("₱ to the centavo", "#8fc2b9", -8), ("51 jeepney routes", "#20a4b0", 6), ("37-day streak", "#ffffff", -5), ("Runs on your PC", "#f7e6bc", 7)]
     run = "".join(f'<span class="marquee__w">{w}</span><b class="sticker" style="--c: {c}; --r: {r}deg">{t}</b>'
                   for w, (t, c, r) in zip(words, stickers))
     return f'<div class="marquee__run">{run}</div><div class="marquee__run">{run}</div>'
