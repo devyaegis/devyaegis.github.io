@@ -480,29 +480,18 @@ footer.closing { padding-bottom: 0 !important; } .footer__legal { padding-bottom
 /* the white areas: pale limewashed shore, with flecks of sand, seafoam and lagoon (img/shore.webp tiles seamlessly) */
 body, main > section.sec:not(.ground-inverse):not(.statement), .marquee.dome::before { background: #fffefb url("img/shore.webp") 0 0 / 700px; }
 
-/* ---------------------------------------------------------------- the cloth: bands drawn by weave.py */
-:root { --thread: clamp(1.5px, .19vw, 2.4px); }                  /* one thread; the drawings have 6px to a thread */
-.waves { height: calc(91 * var(--thread)); background: url("img/weave-wide.webp?v=c7adc2") 50% 0 / calc(48 * var(--thread)) auto; }
-/* under the hero the whole cloth hangs, its fringe over the sand */
-main > section.hero.hz { z-index: 2; overflow: visible; padding-bottom: calc(91 * var(--thread) + clamp(48px, 6vw, 88px)); }
-.hero.hz::after { content: ""; position: absolute; z-index: 3; left: 0; right: 0; bottom: calc(-11 * var(--thread)); height: calc(102 * var(--thread));
-  background: url("img/weave-wide.webp?v=c7adc2") 50% 0 / calc(48 * var(--thread)) auto repeat-x; filter: drop-shadow(0 3px 3px rgb(0 48 73 / .28)); pointer-events: none; }
-footer .waves { margin-top: 8px; }
-html.fx .hero.hz::after { animation: unroll 1.5s cubic-bezier(.6, 0, .15, 1) .25s both; }
-@keyframes unroll { from { clip-path: inset(0 100% -20px 0); } to { clip-path: inset(0 0 -20px 0); } }
+/* ---------------------------------------------------------------- the weave: patterns drawn by weave.py */
+/* the blue is woven, faintly, and fades out behind the words; the sand climbs into it as a stepped zigzag */
+main > section.hero.hz { padding-bottom: clamp(150px, 14vw, 190px); background: linear-gradient(#006996 30%, rgb(0 105 150 / 0) 88%), url("img/weave-light.svg?v=728ba1") 50% 100% / 132px auto #006996; }
+.hero.hz::after { content: ""; position: absolute; z-index: 0; left: 0; right: 0; bottom: -1px; height: 65px; background: url("img/weave-edge.svg?v=85482b") 50% 100% / 120px 65px repeat-x; pointer-events: none; }
 #about.dome::before { display: none; }
 main > section#about.sec.dome { padding-top: clamp(80px, 9vw, 128px); }
-/* the four numbers sit between two selvages */
-.stats { border: 0; padding-block: calc(9 * var(--thread)); --edge: linear-gradient(#1e1a22 0 11%, #f6eedd 0 22%, #1e1a22 0 33%, #b0202c 0 56%, #e8ab30 0 67%, #b0202c 0 100%);
-  background: var(--edge) 0 0 / 100% calc(9 * var(--thread)) no-repeat, linear-gradient(#b0202c 0 33%, #e8ab30 0 44%, #b0202c 0 67%, #1e1a22 0 78%, #f6eedd 0 89%, #1e1a22 0) 0 100% / 100% calc(9 * var(--thread)) no-repeat; }
-/* each part of daily life has a motif of its own, woven under its name */
-.chapter__top { border-bottom: 0; padding-bottom: calc(var(--s-5) + 29 * var(--cw)); --cw: 1.8px;
-  background: var(--weave) 50% 100% / calc(24 * var(--cw)) auto repeat-x; }
-#study { --weave: url("img/weave-minatmata.webp?v=8a4dc3"); } #money { --weave: url("img/weave-terraces.webp?v=175b33"); }
-#commute { --weave: url("img/weave-shukyong.webp?v=a62226"); } #habits { --weave: url("img/weave-tinitiko.webp?v=62df70"); }
-@media (min-width: 1280px) {
-  /* the line down the side weaves itself as you read */
-  .rail { width: 17px; translate: -50% 0; background: none; }
-  .rail i { background: url("img/weave-strip.webp?v=839d8c") 0 0 / 17px auto; transform: none; clip-path: inset(0 0 calc(100% - var(--prog, 0) * 100%) 0); }
+/* each chapter's heading wears it in its own colour, clear of the name */
+.chapter__top { --on: var(--ch); --weave: url("img/weave-dark.svg?v=f8f371"); padding-block: 34px;
+  background: radial-gradient(closest-side, var(--on) 55%, transparent) 50% 50% / 46% 220% no-repeat, var(--weave) 50% 0 / 110px auto var(--on); }
+#commute .chapter__top { --on: #006996; --weave: url("img/weave-light.svg?v=728ba1"); }
+footer.closing { padding-bottom: 132px !important; background: linear-gradient(#006996 calc(100% - 170px), rgb(0 105 150 / 0) calc(100% - 90px)), url("img/weave-light.svg?v=728ba1") 50% 100% / 132px auto #006996; }
+@media (max-width: 767px) {
+  .hero.hz::after { height: 52px; background-size: 96px 52px; }
+  .chapter__top { padding-block: var(--s-4); background: linear-gradient(90deg, var(--on) 45%, transparent), var(--weave) 100% 0 / 96px auto var(--on); }
 }
-@media (prefers-reduced-motion: reduce) { .hero.hz::after { animation: none; } }

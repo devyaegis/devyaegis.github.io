@@ -17,7 +17,7 @@ Salin runs in the browser from `apps/salin/`, the built copy of the `web/` folde
 there, then replace `apps/salin/` with its `dist/`. Its engines (`apps/salin/engines/`, WebAssembly) are fetched only when a file needs them,
 and it reads scans with Ambag's copy of Tesseract in `apps/ambag/vendor/`. Licences are in `apps/salin/LICENSES.txt`.
 
-The woven bands are drawn by `weave.py` (needs Pillow) after everyday Bontoc motifs: tinitiko, minatmata and shukyong. The black-and-white
+The woven patterns are drawn by `weave.py` in the site's own colours, after everyday Bontoc motifs: tinitiko, minatmata and shukyong. The black-and-white
 burial blankets of the Cordillera are left out on purpose; please keep it that way.
 
 The 51 jeepney routes in the numbers are the ones traced for the first Para app (`geojson_data/1routes.geojson` in ParaOrg/para.v2),
