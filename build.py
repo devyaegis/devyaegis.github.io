@@ -70,7 +70,7 @@ PROJECTS = [
          points=["Payslips, TRAIN tax, SSS, PhilHealth and Pag-IBIG", "Couples split shared costs by share of pay",
                  "Tax checked against official calculators to the centavo"],
          stack="JavaScript, Node.js, Discord", runs="Web and phone",
-         shots=[("surplus.webp", "The overview for a demo couple: ₱70,278 a month put to work, net worth and where pay goes")]),
+         shots=[("surplus.webp", "Surplus as a Philippine wall calendar: a demo couple can spend ₱3,901 a day, with each day's spending, paydays and holidays on the month")]),
     dict(id="ambag", group="Money", name="Ambag", layout="pair", repo=None,
          line="Split a bill from its receipt.",
          goal="Splitting evenly is unfair when one person only had lugaw. Ambag reads the receipt on your device, lets you tap who "
@@ -101,7 +101,7 @@ PROJECTS = [
          points=["Agenda, to-dos and Google Calendar sync", "Money answers from Surplus, habits from Habit Tracker",
                  "Locked-down containers with an allowlist proxy"],
          stack="Python, Ollama, Docker, Qt", runs="Linux",
-         shots=[("jarvis.webp", "The Tools view running the seven-day agenda without the AI")]),
+         shots=[("jarvis.webp", "Jarvis' home deck as a Philippine wall calendar with plans, holidays and moon phases, beside this month's budget and to-dos")]),
     dict(id="habits", group="Habits", name="Habit Tracker", layout="pair", repo="habit-tracker",
          line="GitHub-style grids for habits.",
          goal="Habits are easier to keep when you can see them. Each check-in darkens that day's square, so a year of "
