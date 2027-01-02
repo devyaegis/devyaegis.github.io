@@ -6,12 +6,12 @@
   'use strict';
   const C = FP.calc = {};
 
-  // Rates checked December 2026. They change: each can be overridden, and the pages say so.
+  // Rates checked January 2, 2027. They change: each can be overridden, and the pages say so.
   C.RATES = {
     mp2: { rate: 7.12, note: 'MP2 dividend for 2025 (declared Feb 2026; 2024 was 7.10%). Not guaranteed: declared each year after it ends.' },
     sss: { rate: 8, months: 24, fee: 1, label: 'SSS salary loan', note: '8% a year on the diminishing balance, 1% service fee taken from the proceeds, 24 monthly payments (SSS cut it from 10% in 2025; renewals after a penalty condonation are 10%).' },
     mpl: { rate: 10.5, months: 24, fee: 0, label: 'Pag-IBIG multi-purpose loan', note: '10.5% a year, 12, 24 or 36 months, up to 80-90% of your total Pag-IBIG savings (check Virtual Pag-IBIG for your exact limit).' },
-    housing: { months: 360, fee: 0, label: 'Pag-IBIG housing loan', note: 'Promo rates for applications until Dec 31, 2026: 4.5% up to ₱2.5M, 5.75% above, fixed 3 years, then repriced; socialized housing 3%. Payments are usually capped around 35% of gross pay.' },
+    housing: { rate: 6.25, months: 360, fee: 0, label: 'Pag-IBIG housing loan', note: 'Regular rate, 6.25% fixed for 3 years, then repriced (5.75% fixed 1 year, up to 9.75% fixed 30 years); socialized housing 3%. The 4.5% and 5.75% promo ended for applications after Dec 31, 2026 unless Pag-IBIG extends it. Ask for your rate. Payments are usually capped around 35% of gross pay.' },
     bank: { months: 60, fee: 0, label: 'Bank or car loan', note: 'Use the rate the bank quotes. Car loans often quote an add-on rate: tick it, and the equivalent diminishing-balance rate is shown.' }
   };
   C.amort = (P, ratePct, n) => { const r = ratePct / 100 / 12; return r ? P * r / (1 - Math.pow(1 + r, -n)) : P / n; };
@@ -231,7 +231,7 @@
     if (!(P > 0)) fail('Give the loan amount.');
     const months = +o.months || (+o.years ? +o.years * 12 : d.months);
     let rate = o.rate != null && o.rate !== '' ? +o.rate : null;
-    if (rate == null) rate = kind === 'housing' ? (P <= 2500000 ? 4.5 : 5.75) : d.rate;
+    if (rate == null) rate = d.rate;
     if (rate == null) fail('Give the bank\'s interest rate.');
     if (kind === 'mpl' && ![12, 24, 36].includes(months)) fail('Pag-IBIG multi-purpose loans are 12, 24 or 36 months.');
     if (kind === 'housing' && months > 360) fail('Pag-IBIG housing loans go up to 30 years.');

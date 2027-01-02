@@ -42,8 +42,8 @@
     try { state.bot = await request('GET', 'api/status'); } catch (e) { /* older bot: no status */ }
   }
 
-  async function poll() {
-    refreshStatus();
+  async function poll(quick) {
+    if (!quick) refreshStatus();
     try {
       const remote = await request('GET', 'api/state');
       state.error = null;
@@ -67,7 +67,14 @@
       await refreshStatus();
       // Send back anything this device had that the bot didn't (first connection seeds the bot).
       if (!(remote && remote.profile) || adopt(remote)) FP.pushSync(getState(), true);
-      setInterval(poll, 20000);
+      // Every 20 seconds; every 3 while the deck is on screen, so it follows along live.
+      let n = 0, busy = false;
+      setInterval(async () => {
+        const deck = !document.hidden && /^#deck/.test(location.hash);
+        if (busy || (++n % 7 && !deck)) return;
+        busy = true;
+        try { await poll(deck && n % 7); } finally { busy = false; }
+      }, 3000);
       document.addEventListener('visibilitychange', () => { if (!document.hidden) poll(); });
     } catch (e) {
       state.error = e.message;

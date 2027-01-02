@@ -43,10 +43,10 @@
 
   // Merchant and word cues -> words that tend to appear in budget item names.
   const CUES = [
-    { cue: ['fairprice', 'ntuc', 'giant', 'cold storage', 'sheng siong', 'supermarket', 'grocer', 'market', 'safeway', 'walmart', 'costco', 'trader joe', 'whole foods', 'kroger', 'aldi', 'puregold', 'sm hypermarket', 'sm supermarket', 'savemore', 'palengke', 'wet market', 'alfamart', 'all day', 'robinsons supermarket', 'landmark', 'redmart', 'groceries'], names: ['grocer', 'market', 'food at home', 'supermarket'] },
-    { cue: ['foodpanda', 'grabfood', 'grab food', 'deliveroo', 'doordash', 'ubereats', 'uber eats', 'delivery'], names: ['delivery'] },
-    { cue: ['restaurant', 'cafe', 'café', 'coffee', 'starbucks', 'mcdonald', 'kfc', 'jollibee', 'bistro', 'kopitiam', 'hawker', 'bar ', 'grill', 'dining', 'eatery', 'food court', 'toast box', 'ya kun', 'chowking', 'mang inasal', 'greenwich', 'max\'s', 'samgyup', 'milk tea', 'chipotle', 'lunch', 'dinner', 'brunch', 'breakfast', 'drinks'], names: ['dining', 'eat', 'restaurant', 'dates', 'food out', 'meals'] },
-    { cue: ['grab', 'gojek', 'uber', 'lyft', 'taxi', 'cab', 'mrt', 'lrt', 'bus', 'ez-link', 'simplygo', 'shell', 'esso', 'caltex', 'petron', 'chevron', 'parking', 'toll', 'erp', 'comfortdelgro', 'tada', 'angkas', 'joyride', 'jeep', 'tricycle', 'move it', 'beep card', 'autosweep', 'easytrip', 'fuel', 'petrol', 'gas station', 'train', 'metro'], names: ['transport', 'transit', 'car', 'commute', 'ride', 'fuel', 'petrol'] },
+    { cue: ['fairprice', 'ntuc', 'giant', 'cold storage', 'sheng siong', 'supermarket', 'grocer', 'market', 'safeway', 'walmart', 'costco', 'trader joe', 'whole foods', 'kroger', 'aldi', 'puregold', 'sm hypermarket', 'sm supermarket', 'savemore', 'palengke', 'wet market', 'alfamart', 'all day', 'robinsons supermarket', 'landmark', 'redmart', 'groceries'], names: ['grocer', 'market', 'food at home', 'supermarket'], soft: ['food'] },
+    { cue: ['foodpanda', 'grabfood', 'grab food', 'deliveroo', 'doordash', 'ubereats', 'uber eats', 'delivery'], names: ['delivery'], soft: ['food', 'dining', 'eating'] },
+    { last: ['fun', 'leisure', 'lifestyle', 'entertainment'], cue: ['food', 'eating out', 'eat out', 'breakfast', 'lunch', 'dinner', 'merienda', 'snack', 'milk tea', 'takeout', 'donut', 'samgyup', 'restaurant', 'cafe', 'café', 'coffee', 'starbucks', 'mcdonald', 'kfc', 'jollibee', 'bistro', 'kopitiam', 'hawker', 'bar ', 'grill', 'dining', 'eatery', 'food court', 'toast box', 'ya kun', 'chowking', 'mang inasal', 'greenwich', 'max\'s', 'samgyup', 'milk tea', 'chipotle', 'lunch', 'dinner', 'brunch', 'breakfast', 'drinks', 'merienda', 'donut', 'doughnut', 'j.co', 'jco ', 'krispy kreme', 'dunkin', 'bakery', 'bakeshop', 'bread', 'pizza', 'shakey', 'burger', 'ramen', 'sushi', 'shawarma', 'pares', 'lugaw', 'carinderia', 'karinderya', 'ice cream', 'tea house'], names: ['dining', 'eat', 'restaurant', 'dates', 'food out', 'meals'], soft: ['food'] },
+    { not: ['grabfood', 'grab food', 'grabmart', 'grab mart'], cue: ['grab', 'gojek', 'uber', 'lyft', 'taxi', 'cab', 'mrt', 'lrt', 'bus', 'ez-link', 'simplygo', 'shell', 'esso', 'caltex', 'petron', 'chevron', 'parking', 'toll', 'erp', 'comfortdelgro', 'tada', 'angkas', 'joyride', 'jeep', 'tricycle', 'move it', 'beep card', 'autosweep', 'easytrip', 'fuel', 'petrol', 'gas station', 'train', 'metro'], names: ['transport', 'transit', 'car', 'commute', 'ride', 'fuel', 'petrol'] },
     { cue: ['singtel', 'starhub', 'sp group', 'meralco', 'pldt', 'globe', 'converge', 'maynilad', 'manila water', 'sky fiber', 'dito', 'load', 'verizon', 'at&t', 'comcast', 'electric', 'water bill', 'internet', 'utility', 'utilities', 'phone bill'], names: ['utilit', 'electric', 'phone', 'internet', 'water'] },
     { cue: ['netflix', 'spotify', 'disney', 'youtube', 'apple.com', 'icloud', 'google one', 'prime video', 'subscription', 'hbo', 'chatgpt', 'claude'], names: ['subscription', 'streaming'] },
     { cue: ['shopee', 'lazada', 'amazon', 'uniqlo', 'zara', 'h&m', 'ikea', 'target', 'mall', 'shopping', 'clothes', 'shoes'], names: ['shopping', 'clothes'] },
@@ -71,10 +71,13 @@
       let score = 0;
       for (const w of words(name)) {
         if (tw.has(w)) score += 4;
-        else if ([...tw].some(x => x.length >= 4 && (x.startsWith(w.slice(0, 5)) || w.startsWith(x.slice(0, 5))))) score += 2;
+        else if ([...tw].some(x => x.length >= 4 && ((w.length >= 4 && x.startsWith(w.slice(0, 5))) || w.startsWith(x.slice(0, 5))))) score += 2;   // "fund" isn't Fun
       }
       for (const c of CUES) {
-        if (c.cue.some(k => t.includes(k)) && c.names.some(n => name.includes(n))) score += 3;
+        if (!c.cue.some(k => t.includes(k)) || (c.not || []).some(k => t.includes(k))) continue;
+        if (c.names.some(n => name.includes(n))) score += 3;
+        else if ((c.soft || []).some(n => words(name).includes(n))) score += 2;   // one plain "Food" item for all of it
+        else if ((c.last || []).some(n => words(name).includes(n))) score += 1;   // no food item at all: eating out is fun money
       }
       if (score > bestScore) { best = e; bestScore = score; }
     }
@@ -212,9 +215,11 @@ If the image is not a receipt, reply {"merchant": null, "total": null}.`;
     const out = JSON.parse(JSON.stringify(newer));
     const deleted = new Set([...(a.deletedTx || []), ...(b.deletedTx || [])]);
     // Ledgers (spending, money added to goals) are unioned; deletes win.
-    for (const key of ['transactions', 'goalTx']) {
+    for (const key of ['transactions', 'goalTx', 'transfers']) {
       const byId = new Map();
-      for (const t of [...(a[key] || []), ...(b[key] || [])]) if (t && t.id && !deleted.has(t.id)) byId.set(t.id, t);
+      // The same entry on both sides: the one edited last, else the newer copy's.
+      const older = newer === b ? a : b, stamp = t => Date.parse(t.updatedAt || 0) || 0;
+      for (const t of [...(older[key] || []), ...(newer[key] || [])]) if (t && t.id && !deleted.has(t.id) && !(byId.has(t.id) && stamp(byId.get(t.id)) > stamp(t))) byId.set(t.id, t);
       out[key] = [...byId.values()].sort((x, y) => (x.date + (x.createdAt || '')).localeCompare(y.date + (y.createdAt || '')));
     }
     // Payslips: unioned too; an edited copy (confirmed, moved to the other person) wins by its own stamp.
@@ -288,6 +293,20 @@ If the image is not a receipt, reply {"merchant": null, "total": null}.`;
       noSpendDays: past.filter(d => d.total === 0).length, overDays: past.filter(d => d.total > sm.target / n * 1.05).length, biggest: top && top.total > 0 ? top : null };
   }
 
+  // Bills are paid in one go (rent, Wi-Fi, load), so they say nothing about the pace of the rest of the month.
+  // Known by name, or by being paid about once a month in the last three months.
+  const BILL = /\brent\b|mortgage|amorti[sz]|condo|\bdues\b|electric|meralco|veco|\bwater\b|internet|wi-?fi|broadband|fib(er|re)|phone|mobile|postpaid|\bload\b|insur|\bhmo\b|tuition|\bloan\b|subscri|netflix|spotify|\bgym\b/i;
+  const NOT_BILL = /grocer|food|market|transport|grab|dining|\bfun\b|shopping|allowance/i;
+  function billItems(state, month) {
+    const seen = {}, months = new Set(), from = new Date(Date.UTC(+month.slice(0, 4), +month.slice(5) - 4, 1)).toISOString().slice(0, 7);
+    for (const t of state.transactions || []) {
+      const mo = String(t.date).slice(0, 7);
+      if (mo >= month || mo < from || !t.expenseId) continue;
+      months.add(mo); seen[t.expenseId] = (seen[t.expenseId] || 0) + 1;
+    }
+    return new Set((state.expenses || []).filter(e => !NOT_BILL.test(e.name) && (BILL.test(e.name) || (e.type === 'essential' && months.size >= 2 && seen[e.id] && seen[e.id] <= months.size))).map(e => e.id));
+  }
+
   function monthSummary(state, month, today) {
     today = today || localParts().date;
     month = month || today.slice(0, 7);
@@ -314,13 +333,23 @@ If the image is not a receipt, reply {"merchant": null, "total": null}.`;
     const day = isCurrent ? +today.slice(8, 10) : (month < today.slice(0, 7) ? dim : 0);
     const elapsed = day / dim;
     const daysLeft = isCurrent ? dim - day + 1 : 0;
+    // Bills count in full once paid and are kept aside until then; only the rest is spread over the days.
+    const bill = billItems(state, month), rest = all.filter(x => !bill.has(x.id));
+    const bills = all.filter(x => bill.has(x.id)), billsDue = isCurrent ? bills.filter(x => !x.count && x.target > 0).map(x => ({ id: x.id, name: x.name, amount: round2(x.target) })) : [];
+    const due = billsDue.reduce((s, x) => s + x.amount, 0), sum = (xs, f) => xs.reduce((s, x) => s + f(x), 0);
+    const restSpent = sum(rest, x => x.spent), restTarget = sum(rest, x => x.target), freeLeft = round2(target - spent - due);
+    // The first days say little (one big grocery run), so ten days of normal spending are mixed in, and days 1 to 4 make no forecast.
+    const early = isCurrent && day < 5, perDay = (restSpent + restTarget / dim * 10) / (day + 10);
+    const weekAhead = sum(bills, x => (x.count ? Math.min(x.spent, x.target) : 0)) + restTarget * Math.max(elapsed, 7 / dim);
+    const expectedByNow = isCurrent ? round2(sum(bills, x => (x.count ? Math.min(x.spent, x.target) : 0)) + restTarget * elapsed) : round2(target * elapsed);
     return {
       month, items: all, spent, target: round2(target), left: round2(target - spent),
-      pace: elapsed, expectedByNow: round2(target * elapsed),
-      projected: elapsed > 0 ? round2(spent / elapsed) : 0,
-      perDayLeft: daysLeft ? round2(Math.max(0, target - spent) / daysLeft) : 0,
+      pace: elapsed, expectedByNow,
+      early, projected: early ? round2(Math.max(target, spent + due)) : isCurrent ? round2(spent + due + perDay * (dim - day)) : elapsed > 0 ? round2(spent / elapsed) : 0,
+      billsDue, billsDueTotal: round2(due), freeLeft,
+      perDayLeft: daysLeft ? round2(Math.max(0, freeLeft) / daysLeft) : 0,   // after the bills still due
       daysLeft, byType, byPerson, byDay, count: tx.length,
-      status: spent > target ? 'critical' : spent > target * Math.max(elapsed, 0.05) * 1.1 ? 'warning' : 'good'
+      status: spent > target ? 'critical' : spent > (isCurrent ? weekAhead : target) * 1.1 ? 'warning' : 'good'
     };
   }
 

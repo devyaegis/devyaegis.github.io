@@ -120,7 +120,7 @@
       [(st.accounts || []).length > 0, 'Add what you have', 'Savings, e-wallets, investments and any debt, so the plan knows where you start.', '#accounts', 'Accounts']
     ];
     const next = steps.findIndex(s => !s[0]);
-    return { done: next === -1, html: `<ol class="setup-steps">${steps.map(([ok, title, detail, href, page], i) => `<li class="${ok ? 'ok' : ''}">
+    return { done: next === -1, steps, html: `<ol class="setup-steps">${steps.map(([ok, title, detail, href, page], i) => `<li class="${ok ? 'ok' : ''}">
       <span class="step-n" aria-hidden="true">${ok ? '✓' : i + 1}</span><h3>${title}${ok ? '<span class="sr-only"> (done)</span>' : ''}</h3><p>${detail}</p>
       <a class="btn${i === next ? ' primary' : ''}" href="${href}">${ok ? `Edit ${page}` : `Open ${page}`}</a></li>`).join('')}</ol>` };
   }
@@ -130,7 +130,7 @@
       const ex = S.state.isExample;
       const setup = setupSteps(ctx);
       if (!ex && !(ctx.cur.tax.takeHome > 0)) {
-        return `<div class="page-head"><span class="eyebrow">${esc(FP.RULES[J()].taxYearLabel)}</span><h1>Three steps to your plan</h1>
+        return `<div class="page-head"><h1>Three steps to your plan</h1>
             <p>Surplus works out where your pay goes, then sends what's spare to the most useful place first, without touching the life you ${couple() ? 'share' : 'have'}. It takes about ten minutes. Everything stays in this browser.</p></div>
           ${setup.html}
           <div class="banner"><p>Want to look around first? Load example numbers and switch back to a blank sheet any time.</p>
@@ -139,7 +139,12 @@
       return `
         ${ex ? `<div class="banner"><p><strong>These are example numbers for a couple, Alex and Sam, in Metro Manila.</strong> Replace them in Income &amp; tax, Budget and Accounts, or start from a blank sheet. Planning alone? Untick \"Plan as a couple\" on Income &amp; tax.</p>
           <div class="actions"><button data-action="blank" class="primary">Start blank</button><button data-action="load-ph">Couple example</button><button data-action="load-ph-single">Single example</button></div></div>` : ''}
-        ${!ex && !setup.done ? `<section class="stack" aria-label="Finish setting up"><h2>Finish setting up</h2>${setup.html}</section>` : ''}
+        ${slot('month', '', 'section')}
+        ${S.state.expenses.length ? `<form class="home-log" id="quick" autocomplete="off"><label for="q-text">Log something</label>
+          <div class="quick-row"><input id="q-text" class="quick-input" placeholder="120 grab home" enterkeyhint="done"><button type="submit" class="primary">Add</button></div>
+          <div id="q-preview" class="q-preview small muted">An amount and a word or two. <a href="#spend">Scan a receipt or see everything</a></div></form>` : ''}
+        ${!ex && !setup.done ? `<div class="banner" role="note"><p><strong>Still to do:</strong> ${setup.steps.filter(x => !x[0]).map(x => x[1].toLowerCase()).join(' and ')}. ${setup.steps.find(x => !x[0])[2]}</p><a class="btn primary" href="${setup.steps.find(x => !x[0])[3]}">${setup.steps.find(x => !x[0])[1]}</a></div>` : ''}
+        ${slot('glance', 'glance')}
         ${slot('hero', 'hero', 'section')}
         ${slot('kpis', 'kpis')}
         <div class="card"><div class="card-head"><h2>Where your pay goes each year</h2><p>Today versus with the plan</p></div>
@@ -154,11 +159,21 @@
         ${slot('deadline')}`;
     },
     slots: {
+      month() { return wallMonth(FP.monthSummary(S.state, null, todayISO())); },
+      glance({ plan, checks }) {
+        const sm = FP.monthSummary(S.state, null, todayISO()), out = [], put = (h, big, text, href, link) => out.push(`<div><h3>${h}</h3><p class="glance-big">${big}</p><p class="small">${text}</p><a href="${href}">${link}</a></div>`);
+        if (sm.target > 0) put('Bills still due', sm.billsDue.length ? m(sm.billsDueTotal) : 'None', sm.billsDue.length ? sm.billsDue.map(x => `${esc(x.name)} ${m(x.amount)}`).join(', ') : 'Everything you pay monthly is logged.', '#spend', 'Log a payment');
+        const ef = checks.find(c => c.label === 'Emergency fund');
+        if (ef && (S.state.accounts || []).length) put('Emergency fund', esc(ef.value), `${m(plan.balances.cash)} in cash. ${esc(ef.detail)}.`, '#accounts', 'Update balances');
+        const g = FP.goalsSummary(S.state, plan, todayISO()).goals.find(x => !x.done);
+        if (g) put('Next goal', `${pct(g.pct, 0)} there`, `${esc(g.name)}: ${m(g.saved)} of ${m(g.target)}${g.requiredMonthly ? `, ${m(g.requiredMonthly)} a month` : ''}.`, '#goals', 'See goals');
+        else put('Your ratios', 'Live deck', 'Needs, wants, savings and every graph, updating as you log.', '#deck', 'Open the deck');
+        return out.join('');
+      },
       hero({ plan }) {
         const s = S.state.settings;
         if (plan.deficit > 0) {
-          return `<span class="eyebrow">${esc(FP.RULES[J()].taxYearLabel)}</span>
-            <h1>Your spending runs <span class="hl">${pm(plan.deficit)}</span> a month ahead of take-home pay</h1>
+          return `<h2>Your budget is ${pm(plan.deficit)} a month more than you take home</h2>
             <p>The plan can't add savings until the budget balances. Move some lifestyle items to Flexible, raise the trim on the Plan page, or review essentials on the Budget page.</p>`;
         }
         const inv = planInvested(plan);
@@ -166,8 +181,7 @@
         if (plan.spend.trimmed > 0) parts.push(`flexible spending trims by ${Math.round(s.flexTrimPct * 100)}% (${pm(plan.spend.trimmed)} a month)`);
         if (plan.buffer > 0) parts.push(`${pm(plan.buffer)} a month stays unassigned as guilt-free money`);
         const tax = plan.taxSaved > 1 ? ` The tax relief alone is worth <strong>${m(plan.taxSaved)}</strong> a year.` : '';
-        return `<span class="eyebrow">${esc(FP.RULES[J()].taxYearLabel)}</span>
-          <h1>Put <span class="hl">${pm(inv)}</span> a month to work and keep the life you ${couple() ? 'share' : 'have'}</h1>
+        return `<h2>Put ${pm(inv)} a month to work and keep the life you ${couple() ? 'share' : 'have'}</h2>
           <p>In this plan ${parts.join(', ')}.${tax}</p>`;
       },
       who({ plan }) { return whoTable(plan, false); },
@@ -223,12 +237,35 @@
             x: { stacked: true, ticks: { callback: v => compact(v) }, grid: { color: cssVar('--grid') }, border: { display: false } },
             y: { stacked: true, grid: { display: false }, border: { display: false } }
           },
-          plugins: { legend: { position: 'bottom', labels: { boxWidth: 10, boxHeight: 10, useBorderRadius: true, borderRadius: 3 } },
+          plugins: { legend: { position: 'bottom', labels: { boxWidth: 10, boxHeight: 10, borderRadius: 0 } },
             tooltip: { callbacks: { label: c => `${c.dataset.label}: ${m(c.raw)} (${pm(c.raw)}/mo)` } } }
         }
       });
     }
   };
+
+  // The month as a wall calendar: red Sundays and holidays, paydays marked, and what went out printed on each day.
+  function wallMonth(sm) {
+    if (!(sm.target > 0)) return '';
+    const last = FP.daysInMonth(sm.month), now = last - sm.daysLeft + 1, [y, mo] = sm.month.split('-').map(Number), two = d => String(d).padStart(2, '0');
+    const end = Cal.MONTHS[mo - 1], over = sm.left < 0, short = !over && sm.freeLeft < 0, big = x => `<span class="amt">${m(x)}</span>`;
+    const title = over ? `You're ${big(-sm.left)} over budget for ${end}` : short ? `Your bills need ${big(-sm.freeLeft)} more than what's left` : sm.daysLeft === 1 ? `You can spend ${big(sm.perDayLeft)} today` : `You can spend ${big(sm.perDayLeft)} a day until ${end} ends`;
+    const text = over ? `${m(sm.spent)} spent of ${m(sm.target)}.${sm.billsDueTotal ? ` ${m(sm.billsDueTotal)} of bills are still due.` : ''}` : `${m(sm.left)} left of ${m(sm.target)}.${sm.billsDueTotal ? ` ${m(sm.billsDueTotal)} of that is set aside for bills.` : ''}`;
+    const pays = FP.paydayList((S.state.settings || {}).paydays).map(d => Math.min(d, last));
+    const used = Math.max(0, Math.min(100, sm.spent / sm.target * 100)), hol = Cal.holidays(y).days;
+    const lead = Cal.weekday(y, mo, 1), blanks = n => '<li class="wm-blank" aria-hidden="true"></li>'.repeat(n);
+    const cells = Array.from({ length: last }, (_, i) => {
+      const d = i + 1, spent = sm.byDay[`${sm.month}-${two(d)}`] || 0, h = hol[`${two(mo)}-${two(d)}`], pay = pays.includes(d);
+      return `<li class="wm-day${Cal.red(y, mo, d) ? ' red' : ''}${d === now ? ' today' : d > now ? ' ahead' : ''}"${d === now ? ' aria-current="date"' : ''}>${pay ? '<span class="wm-pay">Payday</span>' : ''}
+        <span class="d">${d}</span>${h ? `<span class="wm-hol">${esc(h[0])}</span>` : ''}${spent ? `<span class="wm-out" title="${m(spent)} spent"><span class="sr-only">spent </span>${compact(spent, true)}</span>` : ''}</li>`;
+    }).join('');
+    return `<div class="wall${over || short ? ' low' : ''}">
+      <div class="wm-banner" aria-hidden="true"><span>${y}</span><strong>${end}</strong><span>${y}</span></div>
+      <div class="wm-body"><div class="wm-say"><h1>${title}</h1><p>${text}</p>
+        <div class="wm-left" role="img" aria-label="${Math.round(used)}% of the month's budget spent"><i style="width:${used.toFixed(1)}%"></i></div>
+        <p class="wm-scale"><span>${m(sm.spent)} spent</span><span>${m(sm.target)} budget</span></p></div>
+        <ol class="wm-grid" aria-label="${end} ${y}">${Cal.DAYS.map((x, i) => `<li class="wm-dow${i ? '' : ' red'}" aria-hidden="true">${x.slice(0, 3)}</li>`).join('')}${blanks(lead)}${cells}${blanks((7 - (lead + last) % 7) % 7)}</ol></div></div>`;
+  }
 
   function flowRows(plan, cur) {
     const sp = cur.spend;
@@ -278,8 +315,8 @@
           ${work(pre)}
           ${incomeFields(pre, incPre)}</div></div>`;
       return `
-        <div class="page-head"><span class="eyebrow">${esc(FP.RULES[j].taxYearLabel)}</span><h1>Income &amp; tax</h1>
-          <p>${two ? 'Both of your payslips' : 'Your payslip'}: income tax under the TRAIN law, and SSS, PhilHealth and Pag-IBIG from the 2026 contribution tables. Withholding follows the BIR method: tax for the year, divided by 12.</p></div>
+        <div class="page-head"><h1>Income &amp; tax</h1>
+          <p>Enter basic pay before deductions. Tax, SSS, PhilHealth and Pag-IBIG are worked out for ${two ? 'both of you' : 'you'}.</p></div>
         <div class="grid g-side">
           <div class="stack">
             <div class="card"><h2>${two ? 'Your household' : 'About you'}</h2><div class="form">
@@ -305,8 +342,10 @@
       actualPay() {
         const s = S.state;
         const all = s.payslips || [];
+        const hints = (couple() ? ['a', 'b'] : ['a']).map(w => FP.payFromDeposits(s, w, { today: FP.localParts().date })).filter(Boolean).map(h => `<div class="callout"><span>${couple() ? `${esc(N(h.who === 'b' ? 1 : 0))}: your` : 'Your'} deposits show pay of <strong>${m(h.net, 2)}</strong> a month${h.times === 2 ? ` (${h.each.map(x => m(x, 2)).join(' + ')})` : ''}. That's about <strong>${m(h.basic)}</strong> basic before tax and contributions${h.current ? `; this page has ${m(h.current)}` : ''}. An estimate: a payslip gives the exact figure.</span>
+          <button type="button" class="btn" data-action="pay-use" data-who="${h.who}">Use ${m(h.basic)}</button><button type="button" class="ghost" data-action="pay-no" data-who="${h.who}">Not now</button></div>`).join('');
         if (!all.length) {
-          return `<div class="card"><div class="card-head"><h2>Actual pay</h2><p>From your payslips</p></div>
+          return `<div class="card"><div class="card-head"><h2>Actual pay</h2><p>From your payslips</p></div>${hints}
             <p class="small muted">Post a payslip (PDF or photo) in the Discord channel, use <code>/payslip</code>, or drop it into the <code>Payslips</code> folder next to your data. What was really paid then shows here against the figures on this page.</p></div>`;
         }
         const whos = couple() ? ['a', 'b'] : ['a'];
@@ -329,9 +368,9 @@
             <div class="table-wrap"><table><thead><tr><th>Month</th><th class="n">Payslips</th><th class="n">Take-home</th><th class="n">Expected</th><th class="n">Difference</th></tr></thead><tbody>${rows}</tbody></table></div>
             ${c && c.off ? `<div class="callout"><span>The latest payslip shows basic pay of <strong>${m(c.fromSlip)}</strong> a month; this page has <strong>${m(c.inSurplus)}</strong>.</span><button type="button" class="btn" data-action="slip-salary" data-who="${w}">Use ${m(c.fromSlip)}</button></div>` : ''}
             ${open.length ? `<ul class="plain small">${open.map(p => `<li>Not confirmed: ${esc(p.payDate)}, net ${m(p.net || 0, 2)} <button type="button" class="ghost-link" data-action="slip-ok" data-id="${p.id}">Confirm</button> · <button type="button" class="ghost-link" data-action="slip-del" data-id="${p.id}">Delete</button></li>`).join('')}</ul>` : ''}
-            ${y.count ? `<p class="small muted">${FP.localParts().date.slice(0, 4)} so far: ${y.count} payslip${y.count === 1 ? '' : 's'}, gross ${m(y.gross)}, tax withheld ${m(y.tax)}, SSS/PhilHealth/Pag-IBIG ${m(y.contributions)}, take-home ${m(y.net)}.</p>` : ''}`;
+            ${y.count ? `<p class="small muted">${FP.localParts().date.slice(0, 4)} so far: ${y.count} payslip${y.count === 1 ? '' : 's'}${y.count > y.noted ? `, gross ${m(y.gross)}, tax withheld ${m(y.tax)}, SSS/PhilHealth/Pag-IBIG ${m(y.contributions)}` : ''}, take-home ${m(y.net)}${y.noted ? ` (${y.noted} written down by hand)` : ''}.</p>` : ''}`;
         }).join('');
-        return `<div class="card"><div class="card-head"><h2>Actual pay</h2><p>From your payslips, against this page</p></div>${body}</div>`;
+        return `<div class="card"><div class="card-head"><h2>Actual pay</h2><p>From your payslips, against this page</p></div>${hints}${body}</div>`;
       },
       taxTable({ plan, cur }) {
         const a = cur.tax, b = plan.taxPlan;
@@ -473,8 +512,8 @@
       const typeOpts = Object.entries(FP.EXPENSE_TYPES).map(([k, v]) => [k, v.label]);
       const ownerCell = (x, list) => couple() ? `<td class="owner"><select aria-label="Whose" data-list="${list}" data-id="${x.id}" data-field="owner">${OWNERS().map(([k, l]) => `<option value="${k}" ${k === (x.owner || 'joint') ? 'selected' : ''}>${esc(l)}</option>`).join('')}</select></td>` : '';
       return `
-        <div class="page-head"><span class="eyebrow">Monthly spending</span><h1>Budget</h1>
-          <p>${couple() ? `Tag each item as shared or ${esc(N(0))}'s or ${esc(N(1))}'s, and by how much it matters. ` : 'Tag each item by how much it matters to you. '}The plan never touches Essential or Protected lifestyle items; it only trims Flexible ones, by the percentage you set on the Plan page.</p></div>
+        <div class="page-head"><h1>Budget</h1>
+          <p>What a normal month costs${couple() ? `, shared or in ${esc(N(0))}'s or ${esc(N(1))}'s name` : ''}. The plan only ever trims items marked Flexible.</p></div>
         ${slot('summary', 'card')}
         <div class="card"><div class="card-head"><h2>Items</h2><p>Monthly amounts; divide annual bills by 12</p></div>
           <div class="table-wrap"><table class="edit-table"><thead><tr><th>Item</th><th class="n">Per month</th><th>Type</th>${couple() ? '<th>Whose</th>' : ''}<th></th></tr></thead><tbody>
@@ -515,8 +554,8 @@
       const j = J();
       const kinds = Object.entries(FP.ACCOUNT_KINDS);
       return `
-        <div class="page-head"><span class="eyebrow">Balances</span><h1>Accounts</h1>
-          <p>Everything you own and owe${couple() ? ', shared or in either name' : ''}. The type decides how the account is taxed in projections. For debts, enter the interest rate so the plan can rank payoff against investing.</p></div>
+        <div class="page-head"><h1>Accounts</h1>
+          <p>Everything you own and owe${couple() ? ', shared or in either name' : ''}. Update the balances once a month.</p></div>
         ${slot('summary', 'kpis')}
         <div class="card"><div class="card-head"><h2>Accounts</h2><p>Update balances monthly on the Monitor page</p></div>
           <div class="table-wrap"><table class="edit-table"><thead><tr><th>Name</th><th>Type</th><th class="n">Balance</th><th class="n">Rate</th>${couple() ? '<th>Whose</th>' : ''}<th></th></tr></thead><tbody>
@@ -531,9 +570,22 @@
           </tbody></table></div>
           <div class="actions"><button data-action="add-account" class="primary">Add account</button></div>
         </div>
+        ${slot('transfers')}
         ${slot('statements')}`;
     },
     slots: {
+      transfers() {
+        const all = FP.transfersOf(S.state), shown = S.allMoves ? all : all.slice(0, 10);
+        const head = '<div class="card-head"><h2>Money moved</h2><p>Between your accounts and goals</p></div>';
+        if (!all.length) return `<div class="card">${head}<p class="small muted">Nothing yet. On Home, in Discord or to Jarvis, say "transfer 1000 from BPI to GCash" with your own account names. Both balances change, and the move is listed here.</p></div>`;
+        return `<div class="card">${head}<ul class="money-moved">${shown.map(t => `<li>
+            <div><strong>${t.from && t.to ? `${esc(t.from.name)} <span aria-label="to">→</span> ${esc(t.to.name)}` : t.to ? `Added to ${esc(t.to.name)}` : `Taken out of ${esc(t.from ? t.from.name : 'an account')}`}</strong>
+              <span class="small muted">${esc(fmtDay(t.date))}${couple() && (t.by === 'a' || t.by === 'b') ? `, by ${esc(N(t.by === 'b' ? 1 : 0))}` : ''}</span></div>
+            <span class="num">${m(t.amount, t.amount % 1 ? 2 : 0)}</span>
+            <button class="ghost" data-action="undo-move" data-id="${esc(t.id)}" aria-label="Undo this move of ${esc(m(t.amount))}">Undo</button></li>`).join('')}</ul>
+          ${all.length > 10 ? `<div class="actions"><button data-action="all-moves">${S.allMoves ? 'Show the last 10' : `Show all ${all.length}`}</button></div>` : ''}
+          <p class="small muted">Undo puts the money back. Balances you typed in yourself aren't listed.</p></div>`;
+      },
       statements() {
         const s = S.state;
         const all = (s.statements || []).slice().sort((a, b) => String(b.periodEnd || '').localeCompare(String(a.periodEnd || '')));
@@ -543,15 +595,16 @@
             <p class="small muted">Post a statement (PDF or CSV from the bank or e-wallet app, or a screenshot) in the Discord channel, use <code>/statement</code>, or drop it into the <code>Statements</code> folder next to your data. The account's balance is set from it, spending you already logged is matched, and the rest waits here for you to add.</p>
             <p class="small muted">Password-protected PDFs open with passwords saved on the PC only (<code>node passwords.js add gcash</code> in the bot folder). Never send a password in Discord.</p></div>`;
         }
-        const st = all.find(x => x.id === S.stmt) || all.find(x => x.txns.some(t => t.status === 'new')) || all[0];
+        const waits = x => x.balanceOnly && !x.accountId;
+        const st = all.find(x => x.id === S.stmt) || all.find(x => waits(x) || x.txns.some(t => t.status === 'new')) || all[0];
         const day = d => (d ? new Date(`${d}T12:00:00`).toLocaleDateString('en', { month: 'short', day: 'numeric' }) : '?');
         const name = x => `${esc(x.bank || 'Bank')}${x.card ? ' card' : ''}${x.last4 ? ` ••${esc(x.last4)}` : ''}`;
         const acctOf = x => (s.accounts || []).find(a => a.id === x.accountId);
         const list = all.slice(0, 8).map(x => {
           const n = x.txns.filter(t => t.status === 'new').length;
           return `<tr class="${x.id === st.id ? 'hl' : ''}"><td><button type="button" class="ghost-link" data-action="stmt-open" data-id="${x.id}">${name(x)}</button></td>
-            <td>${day(x.periodStart)} – ${day(x.periodEnd)}</td><td>${acctOf(x) ? esc(acctOf(x).name) : '<span class="muted">not linked</span>'}</td>
-            <td class="n">${x.closing != null ? m(x.closing, 2) : '–'}</td><td class="n">${n ? `<span class="chip warning">${n} to review</span>` : '<span class="muted">done</span>'}</td></tr>`;
+            <td>${day(x.periodStart)} – ${day(x.periodEnd)}</td><td>${acctOf(x) ? esc(acctOf(x).name) : `<span class="muted">${x.list ? 'your list' : 'not linked'}</span>`}</td>
+            <td class="n">${x.closing != null ? m(x.closing, 2) : '–'}</td><td class="n">${waits(x) ? '<span class="chip warning">confirm</span>' : n ? `<span class="chip warning">${n} to review</span>` : '<span class="muted">done</span>'}</td></tr>`;
         }).join('');
         const sum = FP.summarizeStatement(st);
         const acct = acctOf(st);
@@ -566,14 +619,26 @@
             <td class="nowrap">${day(t.date)}</td><td>${esc(t.desc)}<span class="st-inline"><span class="chip ${cls}">${label}</span></span></td><td class="n ${t.amount > 0 ? 'delta-good' : ''}">${t.amount > 0 ? '+' : '−'}${m(Math.abs(t.amount), 2)}</td>
             <td class="st-col"><span class="chip ${cls}">${label}</span></td><td>${item}</td></tr>`;
         }).join('');
-        const conf = st.confidence === 'high' ? 'Opening, money in and out add up to the closing balance.' : st.confidence === 'medium' ? 'The balances couldn\'t be cross-checked: look over the amounts.' : 'The balances don\'t add up: some lines may be misread, so check the amounts before adding.';
+        const table = `<div class="table-wrap"><table><thead><tr><th>Statement</th><th>Period</th><th>Account</th><th class="n">Closing</th><th class="n">Review</th></tr></thead><tbody>${list}</tbody></table></div>`;
+        if (st.balanceOnly) {
+          const pick = acct ? acct.id : st.suggestId;
+          return `<div class="card">${head}${table}
+            <h3>${name(st)}: ${m(st.closing, 2)} on your screenshot</h3>
+            <p class="small muted">${acct ? `${esc(acct.name)} was set from this on ${day(st.periodEnd)}.` : 'Nothing is saved until you confirm the amount and the account.'}</p>
+            ${acct ? '' : `<div class="form"><div class="field"><label for="stmt-bal">Which account?</label><select id="stmt-bal">
+              ${(s.accounts || []).map(a => `<option value="${a.id}" ${a.id === pick ? 'selected' : ''}>${esc(a.name)} (now ${m(+a.balance || 0, 2)})</option>`).join('')}<option value="new" ${pick ? '' : 'selected'}>New account: ${name(st)}</option></select></div></div>`}
+            <div class="actions">${acct ? '' : `<button type="button" class="primary" data-action="stmt-balance" data-id="${st.id}">Set balance to ${m(st.closing, 2)}</button>`}
+              <button type="button" class="ghost" data-action="stmt-del" data-id="${st.id}">Delete</button></div></div>`;
+        }
+        const byItem = st.list ? FP.statementSpending(s, st).map(x => `${esc(x.name)} ${m(x.amount, 2)}`).join(' · ') : '';
+        const conf = st.list ? `Your own list, by budget item: ${byItem}. Change any label below; Surplus remembers it for next time.${(st.notes || []).length ? ' ' + esc(st.notes.join(' ')) : ''}<br>` : st.confidence === 'high' ? 'Opening, money in and out add up to the closing balance.' : st.confidence === 'medium' ? 'The balances couldn\'t be cross-checked: look over the amounts.' : 'The balances don\'t add up: some lines may be misread, so check the amounts before adding.';
         return `<div class="card">${head}
-          <div class="table-wrap"><table><thead><tr><th>Statement</th><th>Period</th><th>Account</th><th class="n">Closing</th><th class="n">Review</th></tr></thead><tbody>${list}</tbody></table></div>
+          ${table}
           <h3>${name(st)}, ${day(st.periodStart)} – ${day(st.periodEnd)}</h3>
           <p class="small ${st.confidence === 'low' ? 'warn-ink' : 'muted'}">${conf} ${st.card ? `Spent ${m(st.moneyOut)}, paid ${m(st.moneyIn)}` : `In ${m(st.moneyIn)}, out ${m(st.moneyOut)}`}.${sum.logged.length ? ` ${sum.logged.length} already logged.` : ''}</p>
-          <div class="form"><div class="field"><label for="stmt-acct">Surplus account</label><select id="stmt-acct" data-stmt-acct="${st.id}">
+          ${st.list ? '' : `<div class="form"><div class="field"><label for="stmt-acct">Surplus account</label><select id="stmt-acct" data-stmt-acct="${st.id}">
             ${acct ? '' : '<option value="" selected>Pick the account…</option>'}<option value="new">New account: ${name(st)}</option>
-            ${(s.accounts || []).map(a => `<option value="${a.id}" ${acct && a.id === acct.id ? 'selected' : ''}>${esc(a.name)}</option>`).join('')}</select></div></div>
+            ${(s.accounts || []).map(a => `<option value="${a.id}" ${acct && a.id === acct.id ? 'selected' : ''}>${esc(a.name)}</option>`).join('')}</select></div></div>`}
           ${acct ? `<p class="small muted">${st.balanceApplied ? `Balance set to ${m(+acct.balance || 0, 2)} from this statement.` : 'A newer statement set this account\'s balance.'}</p>` : ''}
           <div class="table-wrap"><table class="stmt-txns"><thead><tr><th></th><th>Date</th><th>Description</th><th class="n">Amount</th><th class="st-col">Status</th><th>Budget item</th></tr></thead><tbody>${rows}</tbody></table></div>
           <div class="actions">${sum.fresh.length ? `<button type="button" class="primary" data-action="stmt-add" data-id="${st.id}">Add selected to spending</button>
@@ -633,8 +698,8 @@
       cur.push(numField('current.investMonthly', couple() ? 'Investing per month (both of you)' : 'Investing per month (taxable)', { prefix: sym(), step: 50 }));
       cur.push(numField('current.extraDebtMonthly', 'Extra debt payments per month', { prefix: sym(), step: 50, hint: 'Above the minimums in your budget' }));
       return `
-        <div class="page-head"><span class="eyebrow">Savings order of operations</span><h1>Plan</h1>
-          <p>Set how much lifestyle you're willing to give up (it can be none). The plan sends all your spare money to the next most valuable place, using tax relief before taxable investing.</p></div>
+        <div class="page-head"><h1>Plan</h1>
+          <p>Choose how much to trim, even nothing. The plan then sends what's spare to the most useful place first.</p></div>
         <div class="grid g2">
           <div class="card"><h2>Lifestyle guardrails</h2><div class="stack">
             ${sliderField('settings.flexTrimPct', 'Trim flexible spending by', 0, 0.5, 0.05, 'pct', 'Essential and protected lifestyle items are never trimmed.')}
@@ -718,8 +783,8 @@
     render() {
       const j = J();
       return `
-        <div class="page-head"><span class="eyebrow">In today's money</span><h1>Future</h1>
-          <p>Year-by-year projection of the plan against your current path, after inflation. Shaded band: the middle 80% of ${300} simulated market paths.</p></div>
+        <div class="page-head"><h1>Future</h1>
+          <p>Your plan against carrying on as you are, in today's money. The shaded band holds 8 in 10 of ${300} simulated markets.</p></div>
         ${couple() ? `<div class="seg who-seg" role="group" aria-label="Whose future">${[['', 'Together'], ['a', N(0)], ['b', N(1)]].map(([k, l]) => `<button type="button" data-action="future-who" data-who="${k}" ${(S.futureWho || '') === k ? 'aria-pressed="true" class="on"' : 'aria-pressed="false"'}>${esc(l)}</button>`).join('')}</div>
           ${fWho() ? `<p class="small muted">${esc(N(fWho() === 'b' ? 1 : 0))}'s own pay, personal accounts and goals, plus ${Math.round((FP.personalState(S.state, fWho()).share || 0.5) * 100)}% of everything shared (${S.state.household.split === 'equal' ? 'you split costs equally' : 'their share of take-home pay'}). Retirement is in the same year as the household plan.</p>` : ''}
           ${slot('people')}` : ''}
@@ -787,7 +852,7 @@
             { label: '90th percentile', data: mcP.p90, borderWidth: 0, pointRadius: 0, fill: '+1', backgroundColor: hexA(s1, 0.14), order: 3 },
             { label: '10th percentile', data: mcP.p10, borderWidth: 0, pointRadius: 0, fill: false, order: 3 },
             { label: 'Plan', data: prP.rows.map(r => r.total), borderColor: s1, backgroundColor: s1, borderWidth: 2, pointRadius: 0, pointHoverRadius: 5, tension: 0.25, order: 1 },
-            { label: 'Current path', data: prC.rows.map(r => r.total), borderColor: cssVar('--s2'), backgroundColor: cssVar('--s2'), borderWidth: 2, borderDash: [5, 4], pointRadius: 0, pointHoverRadius: 5, tension: 0.25, order: 2 }
+            { label: 'Current path', data: prC.rows.map(r => r.total), borderColor: cssVar('--line-b'), backgroundColor: cssVar('--line-b'), borderWidth: 2, borderDash: [5, 4], pointRadius: 0, pointHoverRadius: 5, tension: 0.25, order: 2 }
           ]
         },
         options: {
@@ -945,8 +1010,8 @@
       ensureEvents();
       const plans = (S.state.jarvisPlans && S.state.jarvisPlans.plans) || [];
       return `
-        <div class="page-head"><span class="eyebrow">In today's money</span><h1>Roadmap</h1>
-          <p>What to do at each stage of life, worked out from your pay, spending, savings and the purchases you plan. Ages are ${couple() ? esc(N(0)) + "'s" : 'yours'}.</p></div>
+        <div class="page-head"><h1>Roadmap</h1>
+          <p>Big purchases and life stages, in today's money. Ages are ${couple() ? esc(N(0)) + "'s" : 'yours'}.</p></div>
         ${slot('stats', 'kpis')}
         <div class="card"><div class="card-head"><h2>Net worth over time</h2><p>Check-ins so far, then the plan with your purchases. Homes and cars count at their value, less the loan.</p></div>
           <div class="chart-box tall"><canvas id="ch-roadmap" aria-label="Net worth by year, with life stages"></canvas></div>
@@ -1078,7 +1143,7 @@
             labels: months.map(mo => new Date(`${mo}-15T12:00:00`).toLocaleDateString('en', { month: 'short' })),
             datasets: [
               { label: `A: ${a.name}`, data: run(ra), borderColor: s1, backgroundColor: s1, borderWidth: 2, pointRadius: 0, tension: 0.2 },
-              { label: `B: ${b.name}`, data: run(rb), borderColor: cssVar('--s2'), backgroundColor: cssVar('--s2'), borderWidth: 2, borderDash: [6, 4], pointRadius: 0, tension: 0.2 }
+              { label: `B: ${b.name}`, data: run(rb), borderColor: cssVar('--line-b'), backgroundColor: cssVar('--line-b'), borderWidth: 2, borderDash: [6, 4], pointRadius: 0, tension: 0.2 }
             ]
           },
           options: {
@@ -1096,8 +1161,8 @@
           data: {
             labels: cur.rows.map(r => new Date(`${r.month}-15T12:00:00`).toLocaleDateString('en', { month: 'short' })),
             datasets: [
-              { type: 'bar', label: 'Free to save', data: cur.rows.map(r => r.free), backgroundColor: cur.rows.map(r => (r.free < 0 ? cssVar('--critical') : hexA(s1, 0.75))), borderRadius: 3, order: 2 },
-              { type: 'line', label: 'Set-aside pot', data: cur.rows.map(r => r.pot), borderColor: cssVar('--s2'), backgroundColor: cssVar('--s2'), borderWidth: 2, pointRadius: 0, tension: 0.2, order: 1 }
+              { type: 'bar', label: 'Free to save', data: cur.rows.map(r => r.free), backgroundColor: cur.rows.map(r => (r.free < 0 ? cssVar('--critical') : hexA(s1, 0.75))), borderRadius: 0, order: 2 },
+              { type: 'line', label: 'Set-aside pot', data: cur.rows.map(r => r.pot), borderColor: cssVar('--line-b'), backgroundColor: cssVar('--line-b'), borderWidth: 2, pointRadius: 0, tension: 0.2, order: 1 }
             ]
           },
           options: {
@@ -1139,8 +1204,8 @@
       const chipIds = recentIds.concat(S.state.expenses.filter(e => e.type !== 'essential' || /grocer|transport|market/i.test(e.name)).map(e => e.id))
         .filter((id, i, a) => a.indexOf(id) === i && S.state.expenses.some(e => e.id === id)).slice(0, 8);
       return `
-        <div class="page-head"><span class="eyebrow">${esc(fmtMonth(sm.month))} · ${sm.daysLeft} days left</span><h1>Spend</h1>
-          <p>Log spending in a few keystrokes or snap a receipt. Each entry counts against that budget item's monthly target.</p></div>
+        <div class="page-head"><h1>Spend</h1>
+          <p>Type an amount and a word or two. Surplus picks the budget item.</p></div>
         <div class="grid g-side">
             <form class="card log-card" id="quick" autocomplete="off"><div class="card-head"><h2>Log spending</h2><p>Enter to save</p></div>
             <div class="quick-row"><label class="sr-only" for="q-text">What did you spend?</label>
@@ -1178,10 +1243,10 @@
       drawChart('ch-days', {
         type: 'bar',
         data: { labels: lbl, datasets: [
-          ...['essential', 'lifestyle', 'flexible'].map(k => ({ type: 'bar', label: FP.EXPENSE_TYPES[k].label, data: ds.days.map(d => (d.future ? null : d.byType[k] || null)), backgroundColor: col[k], stack: 'day', yAxisID: 'y', borderRadius: 2, maxBarThickness: 22, order: 2 })),
+          ...['essential', 'lifestyle', 'flexible'].map(k => ({ type: 'bar', label: FP.EXPENSE_TYPES[k].label, data: ds.days.map(d => (d.future ? null : d.byType[k] || null)), backgroundColor: col[k], stack: 'day', yAxisID: 'y', borderRadius: 0, maxBarThickness: 22, order: 2 })),
           { type: 'line', label: 'Daily budget', data: ds.days.map(() => Math.round(ds.perDay)), borderColor: cssVar('--ink-2') || '#888', borderWidth: 1.5, borderDash: [6, 5], pointRadius: 0, yAxisID: 'y', order: 1 },
-          { type: 'line', label: 'Running total', data: ds.days.map(d => d.cumulative), borderColor: cssVar('--s1'), backgroundColor: cssVar('--s1'), borderWidth: 2, pointRadius: 0, tension: 0.2, yAxisID: 'y2', order: 0 },
-          { type: 'line', label: 'Even pace', data: ds.days.map(d => d.pace), borderColor: hexA(cssVar('--s1'), 0.45), borderWidth: 1.5, borderDash: [3, 4], pointRadius: 0, yAxisID: 'y2', order: 0 }
+          { type: 'line', label: 'Running total', data: ds.days.map(d => d.cumulative), borderColor: cssVar('--line-b'), backgroundColor: cssVar('--line-b'), borderWidth: 2, pointRadius: 0, tension: 0.2, yAxisID: 'y2', order: 0 },
+          { type: 'line', label: 'Even pace', data: ds.days.map(d => d.pace), borderColor: hexA(cssVar('--line-b'), 0.45), borderWidth: 1.5, borderDash: [3, 4], pointRadius: 0, yAxisID: 'y2', order: 0 }
         ] },
         options: {
           interaction: { mode: 'index', intersect: false },
@@ -1203,12 +1268,12 @@
       month() {
         const sm = FP.monthSummary(S.state, null, todayISO());
         const tile = (label, value, sub) => `<div class="kpi"><span class="label">${label}</span><span class="value">${value}</span><span class="sub">${sub}</span></div>`;
-        const label = { good: 'On track', warning: 'Running hot', critical: 'Over target' }[sm.status];
+        const label = { good: 'On track', warning: 'Ahead of pace', critical: 'Over budget' }[sm.status];
         const tiles = [
           tile('Spent this month', m(sm.spent), `of ${m(sm.target)} target · <span class="chip ${sm.status}">${label}</span>`),
-          tile('Left to spend', m(sm.left), sm.daysLeft ? `${m(sm.perDayLeft)} a day for ${sm.daysLeft} days` : 'Month closed'),
-          tile('Where you should be', m(sm.expectedByNow), `${pct(sm.pace, 0)} of the month gone`),
-          tile('On this pace', m(sm.projected), sm.projected > sm.target ? `<span class="chip critical">${m(sm.projected - sm.target)} over</span>` : `<span class="chip good">${m(sm.target - sm.projected)} under</span>`)
+          tile('Free to spend', m(Math.max(0, sm.freeLeft)), sm.daysLeft ? `${m(sm.perDayLeft)} a day for ${sm.daysLeft} days${sm.billsDueTotal ? `, after ${m(sm.billsDueTotal)} of bills still due` : ''}` : 'Month closed'),
+          tile('Expected by now', m(sm.expectedByNow), `Bills paid, plus ${pct(sm.pace, 0)} of the rest`),
+          tile('Likely by month end', sm.early ? 'Too early' : m(sm.projected), sm.early ? 'A forecast starts on the 5th' : sm.projected > sm.target ? `<span class="chip critical">${m(sm.projected - sm.target)} over</span>` : `<span class="chip good">${m(sm.target - sm.projected)} under</span>`)
         ];
         if (couple()) tiles.push(tile(`Logged by ${esc(N(0))}`, m(sm.byPerson.a), `${esc(N(1))}: ${m(sm.byPerson.b)}`));
         const st = FP.streak(S.state, todayISO());
@@ -1411,8 +1476,8 @@
     render() {
       const nextYear = FP.addMonths(todayISO(), 12);
       return `
-        <div class="page-head"><span class="eyebrow">Saving up</span><h1>Goals</h1>
-          <p>Trips, a wedding, a home deposit, a car. Each goal gets a monthly amount in the plan, sized to arrive on time, and you can see whether you're on track.</p></div>
+        <div class="page-head"><h1>Goals</h1>
+          <p>What you're saving for, how much a month it takes, and whether you'll get there on time.</p></div>
         ${slot('summary', 'kpis')}
         ${slot('strategy')}
         <div class="grid g-side">
@@ -1510,8 +1575,8 @@
       const logged = FP.monthSummary(S.state, month, FP.localParts().date);
       const fromLog = logged.count > 0;
       return `
-        <div class="page-head"><span class="eyebrow">Monthly check-in</span><h1>Monitor</h1>
-          <p>Once a month, update balances and what you actually spent. Tracking the trend matters more than any single month.</p></div>
+        <div class="page-head"><h1>Monitor</h1>
+          <p>Once a month, update your balances here. That's what draws your net worth over time.</p></div>
         ${slot('trend', 'kpis')}
         <div class="card"><div class="card-head"><h2>Net worth over time</h2><p>From your check-ins</p></div>
           <div class="chart-box short"><canvas id="ch-nw" aria-label="Net worth by month"></canvas></div></div>
@@ -1619,8 +1684,8 @@
     render() {
       ensureMarket();
       return `
-        <div class="page-head"><span class="eyebrow">Watch and compare</span><h1>Investments</h1>
-          <p>Track stocks and funds you're considering (PSE, US and global), see how each has behaved, and how it fits your plan. Prices come through your bot: PSE closing prices from Phisix, the rest from Yahoo Finance.</p></div>
+        <div class="page-head"><h1>Investments</h1>
+          <p>Watch stocks and funds before you buy. Prices come from Phisix for the PSE and Yahoo Finance for the rest.</p></div>
         ${slot('ready')}
         <div class="card"><div class="card-head"><h2>Watchlist</h2><p>Ranked by a screening score. Click a row for its chart.</p></div>
           <form class="link-row" id="watch-form" autocomplete="off"><input id="watch-sym" placeholder="Add a symbol: BDO, ALI, JFC, PSEI, VOO, AAPL, BTC" maxlength="20" aria-label="Symbol to watch"><button type="submit">Watch</button>
@@ -1718,8 +1783,8 @@
         type: 'line',
         data: { labels: pts.map(p => fmtDay(p.date)), datasets: [
           { label: q.symbol, data: pts.map(p => p.close), borderColor: s1, backgroundColor: s1, borderWidth: 2, pointRadius: 0, tension: 0.15 },
-          { label: weekly ? '10-week average' : '50-day average', data: avg(weekly ? 10 : 50), borderColor: cssVar('--s2'), borderWidth: 1.5, pointRadius: 0, borderDash: [4, 3] },
-          { label: weekly ? '40-week average' : '200-day average', data: avg(weekly ? 40 : 200), borderColor: cssVar('--s3') || '#999', borderWidth: 1.5, pointRadius: 0, borderDash: [2, 3] }
+          { label: weekly ? '10-week average' : '50-day average', data: avg(weekly ? 10 : 50), borderColor: cssVar('--line-b'), borderWidth: 1.5, pointRadius: 0, borderDash: [4, 3] },
+          { label: weekly ? '40-week average' : '200-day average', data: avg(weekly ? 40 : 200), borderColor: cssVar('--s7') || '#999', borderWidth: 1.5, pointRadius: 0, borderDash: [2, 3] }
         ] },
         options: {
           interaction: { mode: 'index', intersect: false },
@@ -1784,7 +1849,7 @@
         c.fillRect(x0, top, x1 - x0, bottom - top);
         c.fillStyle = hexA(b.color, 0.9);
         c.fillRect(x0, top, x1 - x0, 3);
-        if (x1 - x0 > 48) { c.fillStyle = cssVar('--ink-2'); c.fillText(b.label.toUpperCase(), x0 + 6, top + 16); }
+        if (x1 - x0 > 48) { c.fillStyle = cssVar('--ink-2'); c.fillText(b.label, x0 + 6, top + 16); }
       }
       c.strokeStyle = cssVar('--muted');
       c.setLineDash([2, 3]);
@@ -1825,7 +1890,7 @@
     const el = document.getElementById(id);
     if (!el) return;
     // Nothing but zeros: say so, instead of drawing empty axes.
-    const vals = config.data.datasets.flatMap(d => d.data || []).map(v => (v && typeof v === 'object' ? v.y : v)).filter(v => v != null && isFinite(v));
+    const vals = config.data.datasets.flatMap(d => d.data || []).flat().map(v => (v && typeof v === 'object' ? v.y : v)).filter(v => v != null && isFinite(v));
     let ph = el.parentElement.querySelector('.empty-chart');
     if (!vals.some(v => Math.abs(v) >= 1)) {
       if (S.charts[id]) { S.charts[id].destroy(); delete S.charts[id]; }
@@ -1839,6 +1904,7 @@
     Chart.defaults.color = cssVar('--ink-2');
     Chart.defaults.font.family = cssVar('--font-body');
     Chart.defaults.font.size = 12;
+    Chart.defaults.font.weight = 600;
     Chart.defaults.borderColor = cssVar('--grid');
     if (S.charts[id] && S.charts[id].canvas === el) {
       const ch = S.charts[id];
@@ -1984,14 +2050,14 @@
       const server = (FP.syncState && FP.syncState.on) || (/^https?:$/.test(location.protocol) && window.self === window.top && !FP.syncState.error);
       const two = couple();
       return `
-        <div class="page-head"><span class="eyebrow">Upload &amp; tools</span><h1>Bring in your documents</h1>
-          <p>Payslips and bank or e-wallet statements go straight into Surplus: payslips show under Income &amp; tax, statements under Accounts, where the balance is set and spending you haven't logged waits for you. The same reader as Discord and the PC folders, with no AI.</p></div>
+        <div class="page-head"><h1>Bring in your documents</h1>
+          <p>Upload a payslip, a statement or a screenshot of a balance, and Surplus reads it. No AI is used.</p></div>
         <div class="card">
-          <div class="card-head"><h2>Upload</h2><p>PDF, CSV or a photo · several at once</p></div>
+          <div class="card-head"><h2>Upload</h2><p>PDF, CSV, a Numbers sheet or a photo · several at once</p></div>
           ${server ? `<label class="drop" id="up-drop" for="up-file">
-              <input id="up-file" type="file" multiple accept=".pdf,.csv,application/pdf,text/csv,image/*">
+              <input id="up-file" type="file" multiple accept=".pdf,.csv,.numbers,application/pdf,text/csv,application/vnd.apple.numbers,application/x-iwork-numbers-sffnumbers,image/*">
               <strong>Drop files here or choose them</strong>
-              <span class="small muted">Payslips, bank statements (BDO, BPI, Metrobank, credit cards…), GCash and Maya statements</span></label>
+              <span class="small muted">Payslips, bank statements (BDO, BPI, Metrobank, credit cards…), GCash and Maya statements, a screenshot of a balance, or your own list of spending (Date, Item, Cost)</span></label>
             <div class="form">
               <div class="field"><label for="up-want">It's a</label><select id="up-want"><option value="">Work it out</option><option value="payslip">Payslip</option><option value="statement">Bank or e-wallet statement</option></select></div>
               ${two ? `<div class="field"><label for="up-who">Payslip of</label><select id="up-who"><option value="">Work it out from the name</option><option value="a">${esc(N(0))}</option><option value="b">${esc(N(1))}</option></select></div>` : ''}
@@ -2041,8 +2107,8 @@
   async function uploadFiles(files) {
     const want = (document.getElementById('up-want') || {}).value || null;
     const who = (document.getElementById('up-who') || {}).value || null;
-    const ok = [...files].filter(f => /\.(pdf|csv|png|jpe?g|webp|heic)$/i.test(f.name) || /^image\/|pdf|csv/.test(f.type));
-    if (ok.length < files.length) toast('Skipped files that aren\'t a PDF, CSV or photo');
+    const ok = [...files].filter(f => /\.(pdf|csv|numbers|png|jpe?g|webp|heic)$/i.test(f.name) || /^image\/|pdf|csv/.test(f.type));
+    if (ok.length < files.length) toast('Skipped files that aren\'t a PDF, CSV, Numbers sheet or photo');
     const items = ok.map(file => ({ name: file.name, file, want, who, status: 'working' }));
     S.uploads = items.concat(S.uploads).slice(0, 30);
     for (const u of items) await uploadOne(u);   // one at a time: the server reads each fully
@@ -2083,10 +2149,10 @@
     if (view.charts) view.charts(ctx);
   }
 
-  // Twelve pages in five sections: the top bar (a bottom bar on phones) picks the section,
+  // Fourteen pages in five sections: the top bar (a bottom bar on phones) picks the section,
   // the row under it picks the page.
   const GROUPS = [
-    ['overview', [['overview', 'Overview']]],
+    ['overview', [['overview', 'Overview'], ['deck', 'Deck'], ['help', 'Cheat sheet']]],
     ['spend', [['spend', 'Spend']]],
     ['money', [['income', 'Income & tax'], ['budget', 'Budget'], ['accounts', 'Accounts']]],
     ['plan', [['plan', 'Plan'], ['goals', 'Goals'], ['future', 'Future'], ['roadmap', 'Roadmap']]],
@@ -2120,6 +2186,9 @@
       }
     }
   }
+
+  V.help = FP.cheatsView({ S, esc, toast });
+  V.deck = FP.deckView({ S, esc, m, sym, cssVar, hexA, drawChart, couple, today: todayISO, refresh: () => fillSlots(V.deck, S.ctx) });
 
   function render() {
     const view = V[S.tab] || V.overview;
@@ -2241,8 +2310,10 @@
   app.addEventListener('input', e => {
     if (e.target.id !== 'q-text') return;
     const el = document.getElementById('q-preview');
-    const q = quickPreview(e.target.value);
     if (!el) return;
+    const r = FP.savingWords(JSON.parse(JSON.stringify(S.state)), e.target.value, { date: todayISO() });
+    if (r) { el.textContent = r.error || `If you press Add: ${FP.asideText(r, x => m(x))}`; return; }
+    const q = quickPreview(e.target.value);
     el.innerHTML = q.amount > 0
       ? `<strong>${m(q.amount, 2)}</strong> → ${esc(itemName(q.expenseId))}${couple() ? ` · paid by ${esc(q.by === 'b' ? N(1) : N(0))}` : ''} · ${esc(fmtDay(q.date))}${q.expenseId ? '' : ' <span class="muted">(tap an item below to file it)</span>'}`
       : 'Start with an amount, like “12.50 lunch”.';
@@ -2309,7 +2380,7 @@
     }
     if (el.dataset.tx) {
       const t = (S.state.transactions || []).find(x => x.id === el.dataset.tx);
-      if (t) { t[el.dataset.txField] = el.value || null; S.state.updatedAt = new Date().toISOString(); commit(false); }
+      if (t) { t[el.dataset.txField] = el.value || null; t.updatedAt = S.state.updatedAt = new Date().toISOString(); commit(false); }
     }
   });
   app.addEventListener('change', e => { if (e.target.tagName === 'SELECT' || e.target.type === 'checkbox' || e.target.dataset.full) onEdit(e); });
@@ -2370,7 +2441,11 @@
       const g = st.goals.find(x => x.id === btn.dataset.id);
       toast(r && r.milestones.length ? (r.milestones[0] >= 1 ? `🎉 ${g.name} reached!` : `${g.name}: ${Math.round(r.milestones[0] * 100)}% there`) : `Added ${m(amt, 2)} to ${g.name}`);
     }
-    if (a === 'goal-undo') { st.goalTx = (st.goalTx || []).filter(t => t.id !== btn.dataset.id); st.deletedTx = (st.deletedTx || []).concat(btn.dataset.id); commit(true); toast('Removed'); }
+    if (a === 'all-moves') { S.allMoves = !S.allMoves; render(); }
+    if (a === 'undo-move') { const r = FP.undoTransfer(st, btn.dataset.id); if (r.error) toast(r.error); else { commit(true); toast('Undone. The money is back where it was.'); } }
+    if (a === 'goal-undo' && (st.transfers || []).some(t => (t.goalTx || []).includes(btn.dataset.id))) {
+      const r = FP.undoTransfer(st, st.transfers.find(t => t.goalTx && t.goalTx.includes(btn.dataset.id)).id); if (r.error) toast(r.error); else { commit(true); toast('Removed'); }
+    } else if (a === 'goal-undo') { st.goalTx = (st.goalTx || []).filter(t => t.id !== btn.dataset.id); st.deletedTx = (st.deletedTx || []).concat(btn.dataset.id); commit(true); toast('Removed'); }
     if (a === 'goal-up' || a === 'goal-down') {
       const list = FP.sortedGoals(st);
       const i = list.findIndex(g => g.id === btn.dataset.id);
@@ -2407,6 +2482,21 @@
       if (a === 'stmt-add') { const r = FP.approveStatement(st, btn.dataset.id, { ids }); commit(true); toast(`Added ${r.added.length} to spending (${m(r.total)})`); }
       else { const n = FP.setStatementStatus(st, btn.dataset.id, ids, 'skipped'); commit(true); toast(`${n} marked not spending`); }
       return;
+    }
+    if (a === 'stmt-balance') {
+      const v = document.getElementById('stmt-bal').value, x = (st.statements || []).find(z => z.id === btn.dataset.id);
+      if (!x) return;
+      S.stmt = x.id;
+      const r = FP.linkStatementAccount(st, x.id, v === 'new' ? null : v, { newName: v === 'new' ? `${x.bank || 'Bank'}${x.last4 ? ` ••${x.last4}` : ''}` : null, today: FP.localParts().date });
+      commit(true); if (r) toast(r.applied ? `${r.account.name}: balance set to ${m(r.applied.to, 2)}` : `${r.account.name} has a newer balance already, so it stays`);
+      return;
+    }
+    if (a === 'pay-use' || a === 'pay-no') {
+      const h = FP.payFromDeposits(st, btn.dataset.who, { today: FP.localParts().date });
+      if (!h) { render(); return; }
+      if (a === 'pay-use') { (h.who === 'b' ? st.partner : st.income).salary = h.basic * 12; toast(`Basic pay set to ${m(h.basic)} a month`); }
+      else st.payHints = Object.assign({}, st.payHints, { [h.who]: h.net });
+      commit(true); return;
     }
     if (a === 'stmt-del') {
       if (!confirm('Delete this statement? Spending already added from it stays.')) return;
@@ -2471,11 +2561,13 @@
     S.state.isExample = false;
     const sm = FP.monthSummary(S.state, tx.date.slice(0, 7), todayISO());
     const it = sm.items.find(x => x.id === tx.expenseId);
+    const at = window.scrollY;
     commit(true);
+    window.scrollTo(0, at);
     let msg = `Logged ${m(tx.amount, 2)} to ${itemName(tx.expenseId)}`;
     if (it && it.target) msg += it.spent > it.target ? ` · ${m(it.spent - it.target)} over target` : ` · ${m(it.target - it.spent)} left`;
     toast(msg);
-    const q = document.getElementById('q-text'); if (q) q.focus();
+    const q = document.getElementById('q-text'); if (q) q.focus({ preventScroll: true });
   }
 
   app.addEventListener('submit', e => {
@@ -2500,6 +2592,15 @@
     if (e.target.id === 'quick') {
       e.preventDefault();
       const input = document.getElementById('q-text');
+      const r = FP.savingWords(S.state, input.value, { by: getBy(), date: todayISO() });
+      if (r) {
+        if (r.error) { fieldError(input, r.error); input.focus(); return; }
+        fieldError(input, ''); S.state.isExample = false;
+        const at = window.scrollY; commit(true); window.scrollTo(0, at);
+        toast(FP.asideText(r, x => m(x)));
+        const f = document.getElementById('q-text'); if (f) f.focus({ preventScroll: true });
+        return;
+      }
       const q = quickPreview(input.value);
       if (!(q.amount > 0)) { fieldError(input, 'Start with an amount, like “12.50 lunch”'); input.focus(); return; }
       fieldError(input, '');
@@ -2555,11 +2656,14 @@
 
   /* ---------- routing & theme ---------- */
   function route() {
-    const h = location.hash.replace('#', '');
+    const [h, ...rest] = location.hash.replace('#', '').split('/');
     S.tab = V[h] ? h : 'overview';
+    if (V[S.tab].open) V[S.tab].open(rest);
     render();
     window.scrollTo(0, 0);
   }
+  // The page is drawn after loading, so an old scroll position would land in the wrong place.
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
   window.addEventListener('hashchange', route);
   try {
     window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => render());

@@ -385,6 +385,7 @@ html.fx .shot--app.is-running { animation: grow .7s cubic-bezier(.2, .9, .2, 1);
 @media (max-width: 639px) {
   .shot--app .run { padding: 48px 18px 18px; }
   .run__note { display: none; }
+  .shot__bar span { font-size: 0; }
   .shot--app.is-running { height: 80vh; margin-inline: calc(-1 * var(--gut)); border-radius: 0; }
 }
 .pcard__try { position: absolute; left: 18px; bottom: 18px; z-index: 2; min-height: 46px; padding: 0 18px 0 9px; background: #f7e6bc; color: #003049;

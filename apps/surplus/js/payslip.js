@@ -254,8 +254,15 @@
     return (state.payslips || []).find(p => p.id !== slip.id && p.who === slip.who && p.payDate === slip.payDate && Math.abs((p.net || 0) - (slip.net || 0)) < 0.01) || null;
   }
 
+  // Pay written down by hand ("12,000 from Acme"): only what arrived, with no basic pay or deductions.
+  const isNote = p => p.source === 'note';
+
   function addPayslip(state, slip) {
     state.payslips = Array.isArray(state.payslips) ? state.payslips : [];
+    if (!isNote(slip)) {                                                 // the real payslip replaces the note about it
+      const note = state.payslips.find(p => isNote(p) && p.who === slip.who && monthOf(p) === monthOf(slip) && Math.abs((p.net || 0) - (slip.net || 0)) < 0.01);
+      if (note) removePayslip(state, note.id);
+    }
     const dup = findDuplicate(state, slip);
     if (dup) return { duplicate: dup };
     state.payslips.push(slip);
@@ -291,7 +298,10 @@
     const lengths = slips.filter(p => p.periodStart && p.periodEnd).map(p => days(p.periodStart, p.periodEnd)).sort((a, b) => a - b);
     if (lengths.length) return lengths[Math.floor(lengths.length / 2)] <= 17 ? 'semi' : 'monthly';
     const perMonth = {};
-    for (const p of slips) perMonth[(p.payDate || '').slice(0, 7)] = (perMonth[(p.payDate || '').slice(0, 7)] || 0) + 1;
+    for (const p of slips) {
+      const k = (p.payDate || '').slice(0, 7) + (isNote(p) ? '|' + normName(p.employer) : '');   // two jobs isn't twice a month
+      perMonth[k] = (perMonth[k] || 0) + 1;
+    }
     return Object.values(perMonth).some(n => n >= 2) ? 'semi' : 'monthly';
   }
 
@@ -315,7 +325,8 @@
     const fmt = opts.fmt || (x => x.toFixed(2));
     const slips = (state.payslips || []).filter(p => p.who === who && monthOf(p) === month);
     const cycle = payCycle(state, who);
-    const want = cycle === 'semi' ? 2 : 1;
+    const noted = slips.some(isNote);
+    const want = Math.max(cycle === 'semi' ? 2 : 1, noted ? slips.length : 0);
     const extras = [], reductions = [], loans = [], others = [];
     for (const p of slips) {
       for (const e of p.earnings || []) (e.amount < 0 ? reductions : extras).push(e);
@@ -330,7 +341,9 @@
     const complete = slips.length >= want;
     const diff = expected && complete ? r2(actual.net - expected.net) : null;
     const parts = [];
-    if (diff != null) {
+    if (diff != null && noted) {
+      if (Math.abs(diff) > 1) parts.push({ amount: diff, text: 'in all (written down by hand, so there is no breakdown)' });
+    } else if (diff != null) {
       const add = (amount, text) => { if (Math.abs(amount) > 1) parts.push({ amount: r2(amount), text }); };
       const byLabel = (xs, sign) => {
         const by = {};
@@ -371,7 +384,7 @@
   // Pay periods with no payslip, from the first payslip up to today.
   function missingPayslips(state, who, today) {
     const slips = (state.payslips || []).filter(p => p.who === who);
-    if (!slips.length || !today) return [];
+    if (!slips.length || !today || slips.every(isNote)) return [];
     const first = slips.map(monthOf).filter(Boolean).sort()[0];
     const cycle = payCycle(state, who);
     const out = [];
@@ -393,7 +406,7 @@
   function payslipYear(state, who, year) {
     const slips = (state.payslips || []).filter(p => p.who === who && (p.payDate || '').startsWith(String(year)));
     return {
-      count: slips.length, gross: sum(slips, p => p.gross), net: sum(slips, p => p.net), tax: sum(slips, p => p.tax),
+      count: slips.length, noted: slips.filter(isNote).length, gross: sum(slips, p => p.gross), net: sum(slips, p => p.net), tax: sum(slips, p => p.tax),
       contributions: sum(slips, p => p.sss + p.philhealth + p.pagibig)
     };
   }

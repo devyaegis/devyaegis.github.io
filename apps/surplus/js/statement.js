@@ -95,7 +95,11 @@
 
   function header(lines) {
     const all = lines.join('\n');
-    const bank = (BANKS.find(([, re]) => re.test(all)) || [''])[0];
+    // The bank is named at the top. Further down, "transfer to GCash" on a BPI statement is only a transaction.
+    const firstTx = lines.findIndex(l => leadingDate(l, { year: 2026 })[0] && amountsIn(l).length);
+    const named = text => BANKS.map(([name, re]) => [name, text.search(re)]).filter(x => x[1] >= 0).sort((a, b) => a[1] - b[1]).map(x => x[0])[0] || '';
+    const rest = firstTx < 0 ? [] : lines.slice(firstTx).filter(l => !(leadingDate(l, { year: 2026 })[0] && amountsIn(l).length));
+    const bank = named(firstTx < 0 ? all : lines.slice(0, firstTx).join('\n')) || named(rest.join('\n'));
     const card = /credit card|card ?holder|minimum (amount )?due|payment due date|statement balance|credit limit/i.test(all);
     let last4 = '';
     const acct = /(?:account|acct|card|mobile)\s*(?:no\.?|number|#)?\s*[:\-]?\s*([\dX*•\- ]{4,25}\d{4})\b/i.exec(all) || /\b(09\d{2}[\s-]?\d{3}[\s-]?\d{4})\b/.exec(all);
@@ -262,6 +266,52 @@
     return finish(h, txns, []);
   }
 
+  /* ---------- your own spending list ---------- */
+  // A sheet you keep yourself (Numbers, Excel, CSV): a date, what it was, and what it cost. A category column is used
+  // when it names a budget item. rows: cells as text, numbers or Dates. Returns null when it isn't such a list.
+  const COST = /^(cost|amount|price|total|spent|paid|value|expense|php|₱|presyo|halaga|gastos)\b|^₱/i;
+  function parseSpendingList(rows, name = '') {
+    const text = c => (c == null ? '' : c instanceof Date ? c.toISOString().slice(0, 10) : String(c)).replace(/\s+/g, ' ').trim();
+    const hi = rows.findIndex(r => r.some(c => /^(date|day|when|petsa)\b/i.test(text(c))) && r.some(c => COST.test(text(c))));
+    if (hi < 0 || rows[hi].some(c => /balance|debit|credit|withdraw|deposit|money (in|out)/i.test(text(c)))) return null;
+    const head = rows[hi].map(text), col = re => head.findIndex(h => re.test(h));
+    const c = { date: col(/^(date|day|when|petsa)\b/i), cost: col(COST), item: col(/^(item|what|desc|detail|particular|name|merchant|store|shop|note|for|expense)/i), cat: col(/^(category|type|budget|group|label|tag)/i) };
+    if (c.item === c.cost) c.item = -1;
+    if (c.item < 0) c.item = head.findIndex((h, i) => h && ![c.date, c.cost, c.cat].includes(i));
+    if (c.item < 0) return null;
+    const body = rows.slice(hi + 1), dayFirst = body.some(r => /^(1[3-9]|2\d|3[01])[/.-]/.test(text(r[c.date])));
+    const txns = [], notes = [];
+    let last = null, skipped = 0;
+    for (const r of body) {
+      const item = text(r[c.item]), raw = r[c.cost];
+      if (!r.some(x => text(x)) || /^(sub-?|grand )?total\b/i.test(text(r[c.date])) || /^(sub-?|grand )?total\b/i.test(item)) continue;
+      const cost = typeof raw === 'number' ? raw : parseFloat(text(raw).replace(/[₱,\s]|php/gi, ''));
+      const day = text(r[c.date]) ? leadingDate(text(r[c.date]), { dayFirst })[0] : last;     // an empty date: same day as the row above
+      if (day) last = day;
+      if (!day || !isFinite(cost) || !cost) { skipped++; continue; }
+      txns.push(Object.assign({ date: day, desc: (item || 'Spending').slice(0, 120), amount: r2(-cost), balance: null }, c.cat >= 0 && text(r[c.cat]) ? { label: text(r[c.cat]).slice(0, 60) } : {}));
+    }
+    if (!txns.length) return null;
+    if (skipped) notes.push(`${skipped} row${skipped === 1 ? '' : 's'} had no readable date or cost and ${skipped === 1 ? 'was' : 'were'} left out.`);
+    const out = finish({ bank: 'Spending list', card: false, last4: '', opening: null, closing: null }, txns, notes);
+    return Object.assign(out, { list: true, confidence: 'medium' });
+  }
+
+  /* ---------- a screenshot of a balance ---------- */
+  // "Available balance ₱4,250.00" on an app's home screen, with no transactions. Returns null unless one amount is clearly it.
+  function parseBalanceScreen(text, { today } = {}) {
+    const lines = String(text || '').split(/\r?\n/).map(l => l.replace(/[#₽]\s?(?=\d)|\bB(?=\d{1,3}(?:,\d{3})*\.\d{2})/g, '₱').trim()).filter(Boolean);
+    const found = [];
+    lines.forEach((l, i) => {
+      if (!/balance/i.test(l) || /(opening|beginning|starting|previous|minimum|maintaining|statement)\s+balance/i.test(l)) return;
+      for (const near of [l, lines[i + 1] || '', lines[i + 2] || '']) { const a = amountsIn(near); if (a.length) { if (a.length === 1) found.push({ v: a[0].v, best: /available|total/i.test(l) }); break; } }
+    });
+    const top = found.filter(x => x.best), use = [...new Set((top.length ? top : found).map(x => x.v))];
+    if (use.length !== 1) return null;
+    const h = header(lines);
+    return { balanceOnly: true, bank: h.bank, card: h.card, last4: h.last4, periodStart: today, periodEnd: today, opening: null, closing: use[0], moneyIn: 0, moneyOut: 0, txns: [], notes: [], confidence: 'medium' };
+  }
+
   /* ---------- sorting the transactions ---------- */
 
   const TRANSFER = /\b(cash[- ]?out|cash[- ]?in|top[- ]?up|load(ed)? wallet|add money|fund transfer|own account|to (my|own)|transfer (to|from)\s+(gcash|maya|gotyme|maribank|bdo|bpi|unionbank|savings|checking)|atm withdrawal|withdrawal|withdraw|pesonet|move money|savings goal|pocket|vault|goal saving|interbank transfer to self|credit card payment|card payment|payment received|payment - thank you)\b/i;
@@ -286,7 +336,8 @@
       if (hit) { t.status = 'logged'; t.txId = hit.id; used.add(hit.id); continue; }
       if (TRANSFER.test(t.desc)) { t.status = 'transfer'; continue; }
       t.status = 'new';
-      t.expenseId = learned.get(norm(t.desc)) || ((FP.categorize && FP.categorize(t.desc, state.expenses)) || {}).id || null;
+      const own = t.label && (state.expenses || []).find(e => String(e.name).toLowerCase() === t.label.toLowerCase());
+      t.expenseId = (own && own.id) || learned.get(norm(t.desc)) || ((FP.categorize && (FP.categorize(t.desc, state.expenses) || (t.label && FP.categorize(t.label, state.expenses)))) || {}).id || null;
     }
     return summarize(st);
   }
@@ -308,19 +359,41 @@
     const now = new Date().toISOString();
     const st = Object.assign({ id: sid(), source, file: String(file).slice(0, 200), by, createdAt: now, updatedAt: now, accountId: null, balanceApplied: false }, read);
     st.txns = (read.txns || []).slice(0, 2000).map((t, i) => Object.assign({ id: `${st.id}-${i}` }, t));
-    st.accountId = ((state.statementLinks || {})[linkKey(st)]) || null;
+    st.accountId = st.list ? null : ((state.statementLinks || {})[linkKey(st)]) || null;
+    if (st.balanceOnly) { st.suggestId = st.accountId; st.accountId = null; }   // a photo of a balance waits for a yes
     return st;
   }
 
   // The same statement twice: same account, same period, same closing balance.
-  const findDuplicate = (state, st) => (state.statements || []).find(x => x.id !== st.id && linkKey(x) === linkKey(st) &&
+  const rowKey = t => `${t.date}|${String(t.desc).toLowerCase()}|${t.amount}`;
+  const rowsKey = st => (st.txns || []).map(rowKey).sort().join('\n');
+  const findDuplicate = (state, st) => (state.statements || []).find(x => x.id !== st.id && !!x.list === !!st.list && !!x.balanceOnly === !!st.balanceOnly && (!st.list || rowsKey(x) === rowsKey(st)) && linkKey(x) === linkKey(st) &&
     x.periodEnd === st.periodEnd && x.periodStart === st.periodStart && Math.abs((x.closing || 0) - (st.closing || 0)) < 0.01) || null;
+
+  // The same list again with more rows in it: rows already dealt with keep their answer, so nothing is counted twice,
+  // and rows still waiting in the older copy move to this one.
+  function seenRows(state, st) {
+    const left = new Map();
+    for (const old of state.statements || []) if (old.list) for (const t of old.txns) { const k = rowKey(t); left.set(k, (left.get(k) || []).concat({ old, t })); }
+    const keep = st.txns.map(t => (left.get(rowKey(t)) || []).shift() || null);
+    return { apply() {
+      st.txns.forEach((t, i) => {
+        const was = keep[i]; if (!was) return;
+        if (was.t.status === 'new') { t.status = 'new'; t.txId = null; t.expenseId = was.t.expenseId; was.old.txns = was.old.txns.filter(x => x !== was.t); was.old.updatedAt = new Date().toISOString(); }
+        else if (was.t.status === 'added' || was.t.status === 'logged') { t.status = 'logged'; t.txId = was.t.txId; t.expenseId = was.t.expenseId || null; }
+        else { t.status = was.t.status; t.txId = null; }
+      });
+      for (const old of (state.statements || []).filter(x => x.list && !x.txns.length)) removeStatement(state, old.id);
+    } };
+  }
 
   function addStatement(state, st) {
     state.statements = Array.isArray(state.statements) ? state.statements : [];
     const dup = findDuplicate(state, st);
     if (dup) return { duplicate: dup };
+    const before = st.list ? seenRows(state, st) : null;
     matchStatement(state, st);
+    if (before) before.apply();
     state.statements.push(st);
     state.statements.sort((a, b) => String(a.periodEnd || '').localeCompare(String(b.periodEnd || '')));
     state.updatedAt = new Date().toISOString();
@@ -397,6 +470,46 @@
     return true;
   }
 
+  /* ---------- pay, from deposits ---------- */
+  // Regular payroll deposits on the statements (or pay written down by hand), and the basic pay that would give that take-home. Only a suggestion,
+  // and only without payslips (those say the basic pay itself). null when there's nothing to suggest.
+  function payFromDeposits(state, who, { today } = {}) {
+    if (!FP.buildPlan || !FP.phPayslip || ((state.profile || {}).jurisdiction || 'PH') !== 'PH') return null;
+    const slips = (state.payslips || []).filter(p => p.who === who);
+    if (slips.some(p => p.source !== 'note')) return null;
+    const now = today || new Date().toISOString().slice(0, 10), seen = new Set(), pays = [];
+    for (const st of state.statements || []) {
+      const acct = (state.accounts || []).find(a => a.id === st.accountId);
+      if (st.card || ((acct ? acct.owner : st.by) === 'b' ? 'b' : 'a') !== who) continue;
+      for (const t of st.txns || []) {
+        const k = `${t.date}|${t.amount}`;
+        if (t.amount > 0 && /salary|payroll|sweldo|compensation/i.test(t.desc) && days(t.date, now) <= 100 && !seen.has(k)) { seen.add(k); pays.push(t); }
+      }
+    }
+    // Pay written down by hand, for the months no statement covers; only from whoever paid last.
+    const covered = new Set(pays.map(t => t.date.slice(0, 7))), from = p => String(p.employer || '').toLowerCase().trim();
+    const last = slips[slips.length - 1];
+    for (const p of slips) if (from(p) === from(last) && p.net > 0 && !covered.has(p.payDate.slice(0, 7)) && days(p.payDate, now) <= 100) pays.push({ date: p.payDate, amount: p.net });
+    if (pays.length < 2) return null;
+    const months = {};
+    for (const t of pays) (months[t.date.slice(0, 7)] = months[t.date.slice(0, 7)] || []).push(t.amount);
+    const most = Math.max(...Object.values(months).map(x => x.length));
+    const full = Object.keys(months).filter(k => months[k].length === most).sort();
+    const amounts = full.flatMap(k => months[k]);
+    if (most > 2 || (most === 1 && full.length < 2) || Math.max(...amounts) > Math.min(...amounts) * 1.15) return null;   // not regular
+    const latest = full[full.length - 1], net = r2(months[latest].reduce((s, x) => s + x, 0));
+    const p = FP.buildPlan(state).person, person = who === 'b' ? FP.partnerPerson(p) : p;
+    if (!['employed', 'kasambahay'].includes(person.residency || 'employed')) return null;
+    const netOf = basic => FP.phPayslip(Object.assign({}, person, { salary: basic * 12 })).net;
+    const current = (+person.salary || 0) / 12;
+    if (current && Math.abs(netOf(current) - net) <= net * 0.01) return null;
+    if (((state.payHints || {})[who] || 0) === net) return null;       // "not now" for this amount
+    let lo = 0, hi = 5000000;
+    for (let i = 0; i < 60; i++) { const mid = (lo + hi) / 2; if (netOf(mid) < net) lo = mid; else hi = mid; }
+    const near = Math.round(hi / 100) * 100;
+    return { who, net, month: latest, times: most, each: months[latest], basic: Math.abs(near - hi) <= 5 ? near : Math.round(hi), current: r2(current) };
+  }
+
   function removeStatement(state, id) {
     const before = (state.statements || []).length;
     state.statements = (state.statements || []).filter(x => x.id !== id);
@@ -422,7 +535,7 @@
   Object.assign(FP, {
     looksLikeStatement, parseStatementText, parseStatementCsv, matchStatement, summarizeStatement: summarize, newStatement, addStatement,
     linkStatementAccount: linkAccount, approveStatement: approve, setStatementStatus: setStatus, setStatementItem: setItem, removeStatement,
-    statementSpending, statementLinkKey: linkKey
+    statementSpending, statementLinkKey: linkKey, parseSpendingList, parseBalanceScreen, payFromDeposits, csvRows
   });
 })(typeof globalThis.FP === 'object' ? globalThis.FP : (globalThis.FP = {}));
 

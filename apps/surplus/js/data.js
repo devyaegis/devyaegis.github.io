@@ -321,7 +321,7 @@
     s.profile.jurisdiction = 'PH';
     if (!FP.RULES.PH.memberTypes[s.profile.residency]) s.profile.residency = 'employed';
     if (!FP.RULES.PH.memberTypes[s.partner.residency]) s.partner.residency = 'employed';
-    for (const k of ['expenses', 'accounts', 'snapshots', 'transactions', 'deletedTx', 'goals', 'goalTx', 'payslips', 'statements']) s[k] = Array.isArray(s[k]) ? s[k] : [];
+    for (const k of ['expenses', 'accounts', 'snapshots', 'transactions', 'deletedTx', 'goals', 'goalTx', 'transfers', 'payslips', 'statements']) s[k] = Array.isArray(s[k]) ? s[k] : [];
     s.expenses.forEach(e => { if (!e.id) e.id = id(); if (!e.owner) e.owner = 'joint'; });
     s.accounts.forEach(a => { if (!a.id) a.id = id(); if (!a.owner) a.owner = 'joint'; });
     // Investments: what you watch and what you own
